@@ -1,6 +1,6 @@
 # Scope: does refinement have anything to fix?
 
-December 3, 2026. This is a proposal. Nothing in it has run on the cluster.
+Status: Part 1 is complete on CPU. Part 2 is pending.
 
 ## The question
 
@@ -14,29 +14,34 @@ Omnimorphic refines an existing segmentation with local edits. So far we tested 
 - The BlastoSPIM paper reports F1 above 95% and PQ (panoptic quality) near 0.80 for StarDist-3D from the 8-cell to the 64-cell stage.[1]
 - The same paper reports that Cellpose and RDCNet gave many false positives, and that two U-Net variants merged nuclei at later stages.[1] Those are the error types that delete and split edits could fix.
 - Our two development images are 8-cell embryos. The threshold baseline finds all 8 nuclei on both, so there is almost nothing to fix.
-- On four later-stage training frames the same baseline does badly. It scores PQ 0.11 to 0.33 on three frames with 33 to 40 reference nuclei, and it misses 21 to 28 of them. Local edits cannot create a missing nucleus. The numbers are in `artifacts/threshold-baseline-later-stage.json`.
+- An earlier check used four training-archive frames. On the three denser frames (33 to 40 reference nuclei), the baseline scores PQ 0.11 to 0.33 and misses 21 to 28 nuclei. Local edits cannot create a missing nucleus. The numbers are in `artifacts/threshold-baseline-later-stage.json`.
 - That baseline was tuned on 8-cell frames. It shows a weak baseline, not how hard the problem is.
 - Benchmark method E3 (analytic renderer score) scored the same PQ as the unedited result on both development crops. That PQ cannot tell us whether its ranking carries signal.
 
-So both tests so far were in regimes where refinement cannot show value. At the easy stage there is nothing to fix. At later stages the baseline is too poor to repair.
+The earlier checks did not measure how much refinement can help a real segmenter. The easy frames had little to fix. On denser frames, these local edits cannot recover nuclei that the threshold baseline missed.
 
 ## Part 1: image consistency without a segmenter
 
-This part is required. It runs on a laptop CPU and needs no cluster job.
+The CPU run used three development frames and eight additional training-archive frames with the same fixed threshold baseline. The extra frames span stages. For example, `F11_065` has two reference nuclei. Each renderer scored 1,172 candidates, including keep, across 179 local regions.
 
-1. Use the baseline outputs and reference labels we already have. That is three development frames and four later-stage training frames.
-2. Generate candidates with the existing generator. For each candidate, record two numbers: the analytic renderer score (negative mean absolute error between the image and the rendered candidate), and the true local quality (PQ against the reference).
-3. Call a region informative when its candidates differ in true quality. Count them per edit type.
-4. For each edit type, report how often the top-scored option beats keep, ties it, or loses to it. Also report the rank correlation between score and true quality inside each region.
-5. Remove all gates. Gates hide the ranking, which is the thing we want to see.
+The analytic renderer converts candidate masks into images. Without gates, the candidate with the smallest mean absolute intensity error ranks first. The run compared the existing defaults with foreground and background intensities fit separately to each image and its baseline mask. Reference labels measured local PQ only.
 
-Proposed rule, for you to set: an edit type has signal if it has at least 10 informative regions and its top-scored option beats keep more often than it loses. If no edit type has signal, stop adding scorers or modalities. Fix the renderer first.
+Each edit type competed with keep, the unedited mask. A region was informative if the range of local PQ exceeded 0.01. The rule required at least 10 informative regions and more wins than losses. Mean local PQ change is relative to keep, including zero for regions where the renderer picked keep.
 
-If there are fewer than 10 informative regions for most edit types, the test is underpowered. That is the trigger for Part 2.
+| Renderer | Informative grow regions | Better / tied / worse | Mean local PQ change |
+| --- | ---: | ---: | ---: |
+| Existing default | 102 | 67 / 3 / 32 | +0.121 |
+| Per-image fit to baseline | 102 | 70 / 6 / 26 | +0.174 |
+
+Grow was the only edit type to pass across all frames, at both the 0.01 and 0.001 PQ tolerances. It did not pass on the development subset alone. A random grow edit also beat keep more often than it lost in expectation (mean local change +0.060 at 0.01). A pass on this rule is therefore weak evidence, not a test of improvement over chance.
+
+Delete and erode never outranked keep in informative regions. Split did not pass across all frames. The per-image fit picked one beneficial split among 48 informative regions on the extra archive frames at 0.01. Merge had too few informative regions (seven at 0.01, eight at 0.001). Median within-region Spearman rank correlation was 0.612 for the default and 0.712 for the fit, across 124 regions.
+
+These are local rankings, not whole-volume improvement. The run did not apply the edits together. The frames were not held out and do not establish embryo independence. See the [saved run data](../reports/image-consistency.json) and [interim summary](../reports/summary.html#image-consistency). The JSON is a copy of `artifacts/image-consistency/check.json` from `scripts/image_consistency_check.py`.
 
 ## Part 2 (optional): a real segmenter baseline
 
-Run this only if Part 1 is underpowered, or if you want a headroom number on realistic errors.
+Pending. The proposal below describes how to measure room for improvement on errors from a real segmenter.
 
 | Option | New dependency | Exposure to our frames | Cost and risk |
 | --- | --- | --- | --- |
@@ -49,7 +54,7 @@ Run this only if Part 1 is underpowered, or if you want a headroom number on rea
 3. Keep suspected same-embryo groups together. Series with consecutive time ranges and identical file sizes are likely one embryo: F22 with F23, H9 with H10, and M3 with M4. Our current "validation" and "test" images (H10_015, H9_002) are probably the same embryo.
 4. Train the U-Net on the other groups. Run it on the held-out groups.
 5. On each held-out frame, run the candidate generator and the reference oracle. Record PQ for the unedited result, PQ with the best local edits, and counts of false positives, misses, merges, and splits. Repeat Part 1 on these candidates.
-6. Run one GPU job for training and inference. Proposed limits: one B300, 48 GiB, 30 minutes, in a new run subdirectory of the existing project directory. This is an estimate, not a measurement. It needs your approval before submission.
+6. SUNK job `90` was submitted on December 3, 2026. It requests one B300, 48 GiB of RAM, and 30 minutes of run time. Slurm can choose either approved node. The job must pass a small real-input smoke test before it downloads new frames or starts the full pilot.
 
 Decision rule for Part 2, proposed. Use the mean gain from the oracle over the unedited result, across held-out groups.
 
@@ -61,7 +66,7 @@ A scorer then has to beat the unedited result across held-out groups. Report eac
 
 ## Limits
 
-- This is a feasibility test, not a benchmark. There will be few frames, and the embryo identities are unresolved.
+- Part 1 is a feasibility check, not a benchmark. The embryo identities are unresolved.
 - Part 1 uses candidates from a threshold baseline. Their errors may differ from a real segmenter's errors.
 - A U-Net trained by us may make different errors from StarDist. A Part 2 conclusion applies to U-Net-like errors only.
 - The plan named StarDist as the baseline (E0). Part 2 departs from that on purpose, for the reasons in the table.

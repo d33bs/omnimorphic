@@ -1,6 +1,8 @@
 # Model card: Omnimorphic prototype
 
-**Status:** Experimental. The program can produce smoke-only weights from synthetic data. These weights do not establish accuracy on microscopy data and are not a pretrained release.
+**Status:** Experimental. The job 69 weights run on real microscopy data but do not improve the starting masks in the development comparison. There are no released pretrained weights.
+
+**Measured development performance:** On H10_015, the job 69 direct scorer lowered panoptic quality (PQ) from 0.835 to 0.356. On H9_002, it lowered PQ from 0.744 to 0.154. The predictive scorer made no edits and matched the starting PQ on both crops. An offline test used the reference labels to pick local edits. It reached 0.864 on H10_015 and 0.755 on H9_002. The baseline configuration was tuned on these development frames. The embryo identities remain unverified. See the [development report](../reports/gpu-development-eval-job69/report.html) and [failure analysis](blastospim-split-and-failures.md).
 
 **Intended use:** Research on 3D, single-channel fluorescence images with nuclear instance labels, specifically local refinement of a supplied segmentation or internal watershed. Not for clinical or diagnostic use, tracking, multichannel prediction, or general cellular morphology modeling.
 

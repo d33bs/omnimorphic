@@ -113,3 +113,58 @@ def _diameter(points: np.ndarray) -> float:
                 maximum, float(cdist(block, points[other : other + 512]).max())
             )
     return maximum
+
+
+def error_types(
+    reference: np.ndarray,
+    prediction: np.ndarray,
+    *,
+    cover: float = 0.3,
+    phantom: float = 0.5,
+    missed: float = 0.1,
+) -> dict[str, int]:
+    """Count the kinds of mistakes a prediction makes, from voxel overlaps.
+
+    ``tp``, ``fp`` and ``fn`` use IoU matching above 0.5, as in ``instance_metrics``.
+    The rest use overlap fractions:
+
+    - ``merges``: predicted objects that cover at least ``cover`` of two or more
+      reference nuclei.
+    - ``splits``: reference nuclei that at least two predicted objects each
+      cover by ``cover`` or more.
+    - ``phantoms``: predicted objects with less than ``phantom`` of their volume
+      inside any reference nucleus. A delete edit can fix these.
+    - ``missed_entirely``: reference nuclei with less than ``missed`` of their
+      volume inside any predicted object. A local edit cannot create these.
+    """
+    reference = np.asarray(reference)
+    prediction = np.asarray(prediction)
+    matched = instance_metrics(reference, prediction)
+    ref_ids, ref_sizes = np.unique(reference[reference > 0], return_counts=True)
+    pred_ids, pred_sizes = np.unique(prediction[prediction > 0], return_counts=True)
+    both = (reference > 0) & (prediction > 0)
+    pairs, overlaps = np.unique(
+        np.stack((reference[both], prediction[both]), axis=1),
+        axis=0,
+        return_counts=True,
+    )
+    ref_index = np.searchsorted(ref_ids, pairs[:, 0])
+    pred_index = np.searchsorted(pred_ids, pairs[:, 1])
+    of_reference = overlaps / ref_sizes[ref_index]
+    of_prediction = overlaps / pred_sizes[pred_index]
+    covering = of_reference >= cover
+    merges = int(
+        np.sum(np.bincount(pred_index[covering], minlength=len(pred_ids)) >= 2)
+    )
+    splits = int(np.sum(np.bincount(ref_index[covering], minlength=len(ref_ids)) >= 2))
+    inside = np.bincount(pred_index, weights=of_prediction, minlength=len(pred_ids))
+    covered = np.bincount(ref_index, weights=of_reference, minlength=len(ref_ids))
+    return {
+        "tp": int(matched["tp"]),
+        "fp": int(matched["fp"]),
+        "fn": int(matched["fn"]),
+        "merges": merges,
+        "splits": splits,
+        "phantoms": int(np.sum(inside < phantom)),
+        "missed_entirely": int(np.sum(covered < missed)),
+    }

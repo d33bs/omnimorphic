@@ -1,0 +1,205 @@
+import base64
+import importlib.util
+import io
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+
+_SPEC = importlib.util.spec_from_file_location(
+    "build_interim_summary",
+    Path(__file__).parents[1] / "scripts/build_interim_summary.py",
+)
+assert _SPEC is not None and _SPEC.loader is not None
+summary = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(summary)
+
+PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+)
+VIEWER = "window.OfflineLocalView={load:function(){}};"
+
+
+def _scene(object_id: str, root: str) -> str:
+    """A minimal vtk.js scene archive with one surface and one crop outline."""
+    renderer = {
+        "id": f"{root}-renderer",
+        "type": "vtkOpenGLRenderer",
+        "calls": [],
+        "dependencies": [
+            {
+                "id": key,
+                "type": "vtkOpenGLActor",
+                "dependencies": [
+                    {
+                        "id": f"{key}-property",
+                        "type": "vtkOpenGLProperty",
+                        "properties": {"representation": style},
+                    }
+                ],
+            }
+            for key, style in ((object_id, 2), (f"{root}-outline", 1))
+        ],
+    }
+    top = {"id": root, "type": "vtkRenderWindow", "dependencies": [renderer]}
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("index.json", json.dumps({"scene": top, "hashes": {}}))
+    return base64.b64encode(buffer.getvalue()).decode()
+
+
+def _diff(removed=0, added=0, after=8):
+    return {
+        "unchanged": 100,
+        "removed": removed,
+        "added": added,
+        "relabelled": 0,
+        "changed": removed + added,
+        "objects_before": 8,
+        "objects_after": after,
+    }
+
+
+def _figures(tmp_path: Path) -> Path:
+    panels = [
+        {"file": "raw.png", "title": "Raw image: smoothed intensity surfaces"},
+        {"file": "initial.png", "title": "Initial mask", "objects": 8},
+        {
+            "file": "diff-a.png",
+            "title": "Diff: A",
+            "variant": "a",
+            "pq": 0.744,
+            "diff": _diff(),
+        },
+        {
+            "file": "diff-b.png",
+            "title": "Diff: B",
+            "variant": "b",
+            "pq": 0.154,
+            "diff": _diff(removed=144220, after=1),
+        },
+    ]
+    for index, panel in enumerate(panels):
+        stem = panel["file"].removesuffix(".png")
+        panel["scene"] = f"{stem}.scene.b64"
+        (tmp_path / panel["file"]).write_bytes(PNG)
+        (tmp_path / panel["scene"]).write_text(_scene(f"actor{index}", f"root{index}"))
+    (tmp_path / "viewer.js").write_text(VIEWER)
+    (tmp_path / "diff-figure.json").write_text(
+        json.dumps(
+            {
+                "frame": "H9_002",
+                "spacing_zyx_um": [2.0, 0.208, 0.208],
+                "initial_pq": 0.744,
+                "mesh_reduction": 0.7,
+                "viewer": "viewer.js",
+                "colors": {
+                    "initial": [46, 204, 113],
+                    "unchanged": [160, 175, 175],
+                    "removed": [231, 76, 60],
+                    "added": [52, 152, 255],
+                    "relabelled": [255, 204, 0],
+                },
+                "panels": panels,
+            }
+        )
+    )
+    return tmp_path
+
+
+def test_figure_section_embeds_images_and_reads_numbers_from_json(tmp_path):
+    section = summary.figure_section(_figures(tmp_path))
+    assert section.count("data:image/png;base64,") == 4  # self-contained page
+    assert 'src="figures/' not in section and str(tmp_path) not in section
+    assert "0.744" in section and "0.154" in section
+    assert "144,220" in section  # removed voxels, from the JSON
+    assert "8 → 1" in section  # object counts, from the JSON
+    assert "no edits" in section  # an empty diff is reported as such
+    assert "alt=" in section
+
+
+def test_figure_section_orders_raw_then_initial_then_diffs(tmp_path):
+    section = summary.figure_section(_figures(tmp_path))
+    positions = [
+        section.index(t) for t in ("Raw image", "Initial mask", "Diff: A", "Diff: B")
+    ]
+    assert positions == sorted(positions)
+
+
+def test_figure_section_fails_loudly_when_a_panel_is_missing(tmp_path):
+    figures = _figures(tmp_path)
+    (figures / "diff-b.png").unlink()
+    with pytest.raises(FileNotFoundError):
+        summary.figure_section(figures)
+
+
+def test_figure_section_fails_loudly_when_a_scene_is_missing(tmp_path):
+    figures = _figures(tmp_path)
+    (figures / "diff-b.scene.b64").unlink()
+    with pytest.raises(FileNotFoundError):
+        summary.figure_section(figures)
+
+
+def test_figure_section_is_interactive_with_one_shared_viewer(tmp_path):
+    section = summary.figure_section(_figures(tmp_path))
+    assert section.count(VIEWER) == 1  # the 1 MB viewer ships once, not per panel
+    for stem in ("raw", "initial", "diff-a", "diff-b"):
+        assert f'type="checkbox" data-vtk-layer="{stem}"' in section
+    assert section.count('id="vtk-overlay"') == 1
+    assert section.count('id="vtk-data-overlay"') == 1
+    assert 'id="vtk-link"' not in section
+    for action in ("in", "out", "reset"):
+        assert f'data-vtk-zoom="{action}"' in section
+    assert 'data-vtk-view="top"' in section and 'data-vtk-view="oblique"' in section
+    assert "drag" in section.lower()  # tells the reader how to use it
+
+
+def test_figure_section_keeps_still_images_outside_the_viewer_mount(tmp_path):
+    section = summary.figure_section(_figures(tmp_path))
+    assert 'id="vtk-overlay"></div>' in section  # the loader can clear this safely
+    assert '<details id="vtk-stills" open>' in section
+    assert section.index('id="vtk-stills"') < section.index("<img")
+
+
+def test_figure_section_says_the_meshes_are_simplified(tmp_path):
+    section = summary.figure_section(_figures(tmp_path))
+    assert "70%" in section  # mesh_reduction 0.7, read from the JSON
+
+
+def test_figure_section_refuses_scenes_that_share_object_ids(tmp_path):
+    # Shared ids make a later viewer on the page break while earlier ones look fine.
+    figures = _figures(tmp_path)
+    (figures / "diff-b.scene.b64").write_text(_scene("actor0", "other-root"))
+    with pytest.raises(ValueError, match="share object id"):
+        summary.figure_section(figures)
+
+
+def test_figure_section_strips_trailing_space_from_inlined_viewer_comments(tmp_path):
+    figures = _figures(tmp_path)
+    source = figures / "viewer.js"
+    viewer = f"{VIEWER}\n// label outline \t\n"
+    source.write_text(viewer)
+
+    section = summary.figure_section(figures)
+
+    assert "// label outline\n" in section
+    assert source.read_text() == viewer
+
+
+def test_image_consistency_reports_local_results_from_run_snapshot():
+    snapshot = Path(__file__).parents[1] / "reports/image-consistency.json"
+    section = summary.image_consistency_section(snapshot)
+
+    assert "3 development frames and 8 additional training-archive frames" in section
+    assert "179 regions" in section and "1,172 candidates" in section
+    assert "F11_065" in section and "2 reference nuclei" in section
+    assert "<td>67 / 3 / 32</td>" in section  # default grow
+    assert "<td>70 / 6 / 26</td>" in section  # per-image baseline-fit grow
+    assert "<td>+0.121</td><td>+0.060</td>" in section
+    assert "<td>+0.174</td><td>+0.060</td>" in section
+    assert "69 / 1 / 34" in section and "74 / 1 / 29" in section
+    assert "Random grow would also pass" in section
+    assert "not whole-volume improvement" in section
+    assert "not independent embryos" in section
+    assert 'href="image-consistency.json"' in section

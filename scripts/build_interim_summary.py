@@ -1,12 +1,15 @@
-"""Build reports/summary.html from the job 69 artifacts. Every number is read from JSON."""
+"""Build reports/summary.html from the job 69 artifacts and the Part 1 run snapshot."""
 
 import argparse
+import base64
 import html
 import json
+import re
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
+from omnimorphic.interactive import combine_layers, viewer_scripts
 from omnimorphic.publish import _STYLE
 
 METHODS = (
@@ -22,8 +25,23 @@ TABLE_CSS = (
     "padding:.4rem .6rem;text-align:right}th:first-child,td:first-child{text-align:left}"
     ".warn{border-left:5px solid #e8ae68}li{margin:.4rem 0}"
     "table.plan td{text-align:left;vertical-align:top}"
+    ".consistency-table{overflow-x:auto}"
+    ".consistency-table th,.consistency-table td{text-align:left}"
     ".done{color:#77c9bd;font-weight:600}.partial{color:#e8ae68;font-weight:600}"
     ".todo{color:#e08a8a;font-weight:600}"
+    "#vtk-stage{position:relative;height:clamp(300px,55vh,560px);background:#000;border-radius:8px;overflow:hidden}"
+    "#vtk-overlay{position:absolute;inset:0;visibility:hidden}"
+    "#vtk-status{color:#afc1c5}#vtk-status:empty{display:none}"
+    ".figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem}"
+    ".figs figure{margin:0}.figs img{width:100%;height:auto}"
+    ".controls{min-width:0;margin:0 0 .7rem;padding:0;border:0}"
+    ".vtk-options{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.3rem 0 .65rem}"
+    ".controls button{background:#223541;color:#e5ecec;border:1px solid #334551;"
+    "border-radius:6px;padding:.3rem .7rem;cursor:pointer}"
+    ".controls button:hover{border-color:#9ee5da}.figs figcaption{font-size:.9rem;color:#afc1c5;margin-top:.3rem}"
+    ".legend ul{list-style:none;padding:0;margin:0}"
+    ".sw{display:inline-block;width:1rem;height:1rem;border-radius:3px;margin-right:.5rem;"
+    "vertical-align:-.15rem}"
 )
 
 
@@ -161,6 +179,175 @@ def top_edit_outcomes(regions: list[dict]) -> str:
     return f"{better} better / {worse} worse / {len(edits) - better - worse} equal of {len(edits)}"
 
 
+def image_consistency_section(snapshot: Path) -> str:
+    """Render the recorded Part 1 comparisons without re-running the scorer."""
+    run = load(snapshot)
+    if run["kind"] != "image_consistency_check" or not (
+        run["engineering_only"] and not run["held_out"]
+    ):
+        raise ValueError("expected the engineering-only image consistency run")
+
+    default, fitted = (
+        run["renderers"][key]["summaries"] for key in ("default", "fit_to_baseline")
+    )
+    main, fit = default["0.01"], fitted["0.01"]
+    all_regions = main["all"]
+    development = [f for f in run["frames"] if f["group"] == "development"]
+    # The run's legacy group key covers extra archive frames of mixed stages.
+    archive = [f for f in run["frames"] if f["group"] == "later_stage"]
+    fewest = min(archive, key=lambda f: f["reference_nuclei"])
+
+    def outcomes(result: dict) -> str:
+        return " / ".join(str(result[key]) for key in ("beats", "ties", "loses"))
+
+    statuses = {"signal": "Pass", "no_signal": "No pass", "underpowered": "Too few"}
+    rows = [
+        [
+            label,
+            action,
+            str(result["informative"]),
+            str(result["kept"]),
+            outcomes(result),
+            f"{result['mean_gain']:+.3f}",
+            f"{result['chance_gain']:+.3f}",
+            statuses[result["status"]],
+        ]
+        for label, group in (("Default", main), ("Per-image fit", fit))
+        for action, result in group["all"]["by_action"].items()
+    ]
+    action_table = table(
+        [
+            "Renderer",
+            "Edit type",
+            "Informative",
+            "Kept",
+            "Better / tied / worse",
+            "Mean local ΔPQ",
+            "Random edit ΔPQ",
+            "Rule",
+        ],
+        rows,
+    )
+    ranks = all_regions["rank_correlation"]
+    fitted_ranks = fit["all"]["rank_correlation"]
+    split = fit["later_stage"]["by_action"]["split"]
+    tighter = [r["0.001"]["all"]["by_action"] for r in (default, fitted)]
+
+    return f"""<section id="image-consistency"><h2>Part 1: can image consistency rank local edits?</h2>
+<p>The CPU check used {len(development)} development frames and {len(archive)} additional training-archive frames. The extra frames span stages: <code>{html.escape(fewest["frame"])}</code> has {fewest["reference_nuclei"]} reference nuclei. We used the same fixed threshold settings on all frames. The run scored {all_regions["regions"]:,} regions and {all_regions["candidates"]:,} candidates (including keep) per renderer.</p>
+<p>In each region, the analytic renderer drew each candidate mask as an image. The smallest mean absolute intensity error ranked first, with no gates. We compared the existing default with foreground and background intensities fit separately to each image and its baseline mask. Reference labels measured local panoptic quality (PQ) only. They did not fit the renderer or select edits.</p>
+<p>For each edit type, only those edits and the unedited mask (keep) competed. A region was informative if the PQ range exceeded {all_regions["tolerance"]:g}. The rule required at least {all_regions["min_informative"]} informative regions and more wins than losses. The better/tied/worse counts exclude picks of keep. Mean local ΔPQ includes keep as zero and compares each pick to the unedited mask.</p>
+<div class="consistency-table" role="region" aria-label="Local edit results" tabindex="0">{action_table}</div>
+<p><b>Grow was the only pooled pass, but the rule is weak.</b> Random grow would also pass: a uniformly chosen grow candidate, without keep, beats keep more often than it loses in expectation. Both renderers selected grow in every informative grow region. They had larger mean local PQ gains than random grow, but this is not a statistical test.</p>
+<p>The default and per-image fit gave {outcomes(main["development"]["by_action"]["grow"])} and {outcomes(fit["development"]["by_action"]["grow"])} grow outcomes on development frames. On the extra archive frames, the counts were {outcomes(main["later_stage"]["by_action"]["grow"])} and {outcomes(fit["later_stage"]["by_action"]["grow"])}, respectively. Fitted split passed in that subset only, from {split["edit_chosen"]} selected edit among {split["informative"]} informative regions. At a {default["0.001"]["all"]["tolerance"]:g} PQ tolerance, pooled grow stayed ahead ({outcomes(tighter[0]["grow"])} default, {outcomes(tighter[1]["grow"])} fit). Merge still had too few regions ({tighter[0]["merge"]["informative"]}).</p>
+<p>Median within-region Spearman rank correlation was {ranks["median"]:.3f} (default) and {fitted_ranks["median"]:.3f} (fit) across {ranks["regions"]} regions with enough variation to rank. These are local rankings, not whole-volume improvement. The check did not apply the edits together. The counts are regions, not independent embryos, and the frames were not held out.</p>
+<p><a href="image-consistency.json">Part 1 run data (JSON)</a>: frame counts, baseline settings, both tolerances and the full per-group results.</p></section>"""
+
+
+def figure_section(figures: Path) -> str:
+    """Embed registered raw, mask and diff layers in one self-contained viewer."""
+    spec = load(figures / "diff-figure.json")
+    colors = spec["colors"]
+
+    def swatch(name: str, label: str) -> str:
+        r, g, b = colors[name]
+        return (
+            f'<li><span class="sw" style="background:rgb({r},{g},{b})"></span>'
+            f"{html.escape(label)}</li>"
+        )
+
+    cells = []
+    checks = []
+    notes = []
+    scenes = {}
+    for panel in spec["panels"]:
+        stem = Path(panel["file"]).stem
+        encoded = base64.b64encode((figures / panel["file"]).read_bytes()).decode()
+        scenes[stem] = (figures / panel["scene"]).read_text().strip()
+        diff = panel.get("diff")
+        if diff is None:
+            note = (
+                f"{panel['objects']} objects"
+                if "objects" in panel
+                else "intensity only"
+            )
+        else:
+            if diff["changed"] == 0:
+                change = "no edits, identical to the initial mask"
+            else:
+                parts = [
+                    f"{diff[key]:,} voxels {verb}"
+                    for key, verb in (
+                        ("removed", "removed"),
+                        ("added", "added"),
+                        ("relabelled", "relabelled"),
+                    )
+                    if diff[key]
+                ]
+                change = ", ".join(parts)
+            note = (
+                f"{change}; objects {diff['objects_before']} → {diff['objects_after']}; "
+                f"PQ {pq(panel['pq'])} (initial {pq(spec['initial_pq'])})"
+            )
+        title = html.escape(panel["title"])
+        note = html.escape(note)
+        checked = " checked" if stem in ("raw", "initial") else ""
+        checks.append(
+            f'<label><input type="checkbox" data-vtk-layer="{html.escape(stem)}"{checked}> {title}</label>'
+        )
+        notes.append(f"<li><b>{title}:</b> {note}</li>")
+        cells.append(
+            f'<figure><img alt="{title}: {note}" src="data:image/png;base64,{encoded}">'
+            f"<figcaption><b>{title}</b><br>{note}</figcaption></figure>"
+        )
+    legend = "".join(
+        (
+            swatch("initial", "Initial mask (green)"),
+            swatch("unchanged", "Unchanged by the model (dim gray, see-through)"),
+            swatch("removed", "Removed by the model (neon red)"),
+            swatch("added", "Added by the model (neon cyan)"),
+            swatch("relabelled", "Relabelled: split or merged (neon orange)"),
+        )
+    )
+    controls = (
+        '<fieldset class="controls" id="vtk-controls" disabled>'
+        "<legend><b>Layers to show together</b></legend>"
+        f'<div class="vtk-options">{"".join(checks)}</div><div class="vtk-options">'
+        '<button type="button" data-vtk-zoom="in">Zoom in (+)</button>'
+        '<button type="button" data-vtk-zoom="out">Zoom out (&minus;)</button>'
+        '<button type="button" data-vtk-zoom="reset">Reset view</button>'
+        '<button type="button" data-vtk-view="oblique">Oblique view</button>'
+        '<button type="button" data-vtk-view="top">Top-down view</button></div></fieldset>'
+    )
+    viewer = (figures / spec["viewer"]).read_text()
+    # Trim trailing whitespace only on standalone comments in the inlined viewer.
+    viewer = re.sub(r"(?m)^([ \t]*//[^\n]*?)[ \t]+$", r"\1", viewer)
+    scripts = viewer_scripts(viewer, combine_layers(scenes))
+    z, y, x = spec["spacing_zyx_um"]
+    reduction = f"{spec['mesh_reduction'] * 100:.0f}%"
+    return (
+        "<section><h2>What the model changes: 3D view</h2>"
+        f"<p>One development crop, {html.escape(spec['frame'])} (not held-out), drawn to physical "
+        f"scale ({z:g} by {y:g} by {x:g} µm per voxel, z first). Check any layers to overlay them in the same box. "
+        "Drag to rotate. Scroll the mouse wheel while over the view to zoom in or out "
+        "(outside the view, the wheel scrolls the page as usual); "
+        "overlaid surfaces are more transparent so more layers can show through. "
+        "View one diff at a time to read its colors on their own. "
+        "The raw image is lightly smoothed and drawn "
+        "as two intensity surfaces, with levels chosen from the image, not the masks. "
+        "Each diff compares the initial mask with one model result, not with the other diffs. "
+        "To keep this page small, "
+        f"{reduction} of the surface triangles were removed, so shapes are slightly smoother "
+        "than the voxel masks. The voxel counts and PQ values come from the full masks.</p>"
+        f'{controls}<p id="vtk-status" role="status">Loading 3D layers…</p>'
+        '<div id="vtk-stage"><div id="vtk-overlay"></div></div>'
+        f'<div class="legend"><ul>{legend}</ul></div>'
+        f"<details><summary>What each layer shows</summary><ul>{''.join(notes)}</ul></details>"
+        '<details id="vtk-stills" open><summary>Still images of each layer</summary>'
+        f'<div class="figs">{"".join(cells)}</div></details>{scripts}</section>'
+    )
+
+
 def build(artifacts: Path, audit: Path, output: Path) -> None:
     dev = load(artifacts / "development-metrics.json")
     training = load(artifacts / "verified-training.json")
@@ -222,6 +409,10 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
     candidates = split["complete_contiguous_hypotheses"]
     generated = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     progress_table = progress_section(artifacts, training, native)
+    figure_html = figure_section(output.parent / "figures")
+    consistency_html = image_consistency_section(
+        output.with_name("image-consistency.json")
+    )
     first = dev["validation"]["methods"]["E0"]["images"][0]
     n_reference = first["tp"] + first["fn"]
     for role in roles:
@@ -238,17 +429,20 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnimorphic interim summary</title><style>{_STYLE}{TABLE_CSS}</style></head><body><main>
-<header><p class="muted">Interim, generated {generated} from SUNK job {html.escape(training["job_id"])} artifacts</p>
+<header><p class="muted">Interim, generated {generated} from SUNK job {html.escape(training["job_id"])} artifacts and the Part 1 CPU check</p>
 <h1>Omnimorphic: interim results</h1></header>
 <section><h2>In plain English</h2>
-<p>Omnimorphic aims to improve computer-drawn outlines of cell nuclei in 3D mouse-embryo microscope images. It starts from a simple outline, proposes small local fixes (split, merge, delete, grow), and uses a model to pick the fixes that make the image look right. The whole pipeline now runs end to end on the CoreWeave GPU, from training to a saved result that reloads correctly, and this page is the shareable record. The model itself does not help yet. One scorer deleted correct nuclei and made results much worse. The other was so unsure that it changed nothing. The simple starting outline already finds all {n_reference} nuclei in both development images, which are early 8-cell embryos, so there is little left to fix there. On the later-stage embryos we checked, the same outline misses most nuclei, and local edits cannot repair that. So the idea has not yet been tested where a real segmenter would leave fixable errors. The models were also trained only a tiny amount. We also cannot claim real held-out accuracy, because we do not know which public images come from the same embryo. Next, we will first check, without any new segmenter, whether comparing each candidate to the real image picks the right edit. Only if that check has too few cases will we train a real segmenter baseline to see whether it leaves anything to fix. If refinement has something to fix, we will check whether the scorers respond to candidate quality and retrain at larger scale on examples that match how the model is used. In parallel, we need to resolve the embryo split with the data owners and commit the code.</p></section>
+<p>Omnimorphic aims to improve computer-drawn outlines of cell nuclei in 3D mouse-embryo microscope images. The pipeline runs end to end on the GPU, but the briefly trained scorers did not improve the threshold baseline. One deleted correct nuclei, and the other made no changes. The baseline found all {n_reference} nuclei in each of the two development images. On three denser training frames it missed most nuclei, which these local edits cannot recover.</p>
+<p>The <a href="#image-consistency">Part 1 CPU check</a> ranked edits by how closely their rendered shapes matched the image. Only grow passed the pooled local rule, but random grow also passed that rule in expectation. This does not show that applying edits improves a whole volume. The frames do not establish embryo independence or held-out accuracy. Part 2, the check on a real segmenter, is pending.</p></section>
 <section class="warn"><h2>Read this first</h2><ul>
 <li>This is an engineering pilot. Nothing here is held-out accuracy. The two evaluation frames were also among the three frames used to tune the baseline threshold.</li>
 <li>"validation" and "test" below are role labels I gave to two development frames (n = 1 image each). They are not the publisher's splits. No publisher validation or test image was opened.</li>
-<li>No confidence intervals: one image per role, one seed, and the bootstrap is undefined at n = 1. Differences are descriptive.</li>
+<li>No confidence intervals for the learned-scorer comparison: one image per role, one seed, and the bootstrap is undefined at n = 1. Differences are descriptive.</li>
+<li>Part 1 counts local regions on development and training-archive frames, not independent embryos. Its threshold baseline was tuned on the development frames. It does not measure whole-volume gains.</li>
 <li>The learned models are essentially untrained: {training["optimizer_steps"]["renderer"]} steps per stage, width {training["receipt"]["width"]}, on {training["receipt"]["train_volumes"]} volumes.</li>
 <li>The two development frames are 8-cell embryos, the easiest stage, so the starting outline has almost nothing to fix. On three later-stage training frames ({hard_ref} reference nuclei) the same threshold outline scores PQ {hard_pq} and misses {hard_miss} nuclei. Local edits cannot add a missing nucleus. The published segmenter in the paper reports F1 above 95% at these stages, so refinement has not yet been tested where a real segmenter would leave errors.</li>
 </ul></section>
+{figure_html}
 {progress_table}
 <section><h2>What works</h2><ul>
 <li>The pipeline ran end to end on one B300 in 3 min 45 s: GPU training, E0-E5 evaluation, and a full-resolution export (OME-Zarr plus Parquet) that reloads and validates. Peak host memory was about 22 GB.</li>
@@ -270,6 +464,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li>I traced the exact patches the 16 scorer steps trained on. {counts["provenance_real_baseline"]} steps used real-baseline patches, and {counts["delete_better"] + counts["delete_tied"] + counts["delete_worse"]} of those had a <code>delete</code> candidate. <code>delete</code> beat <code>keep</code> in {counts["delete_better"]} steps, tied in {counts["delete_tied"]}, and lost in {counts["delete_worse"]}. The training targets do not favor deletion, so the delete preference is not explained by label imbalance.</li>
 <li>The ranking looks like a fixed offset per action type, not a response to the region. That fits a 16-step, width-4 model. I have not tested it directly, for example by checking whether scores track candidate quality within an action type. I would not scale up before that test.</li>
 </ul></section>
+{consistency_html}
 <section><h2>Data split status</h2><ul>
 <li>The embryo-level split is unresolved. The paper reports 31 embryos across 573 images in 55 public series keys, and the public archives split frames of one acquisition across train, validation and test. The publisher's own split is image-level.</li>
 <li>Two public-metadata groups match the paper's sequence lengths of 89 and 100 frames: {", ".join(f"{c['frames']} frames ({c['series'][0]}-{c['series'][-1]})" for c in candidates)}. These are inferred links, not verified embryo IDs. The previous provisional allocation split both groups.</li>
@@ -277,8 +472,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li>A scientific claim needs a series-to-embryo map from the data owners or an explicit decision to accept an image-level split.</li>
 </ul></section>
 <section><h2>Next</h2><ul>
-<li>Before more scorer training, check with no new segmenter and no GPU whether image consistency alone picks the right edit. For each candidate edit, compare the rendered shape to the real image, without gates, and report per edit type how often the top-scored option beats keep. Proposed rule: an edit type has signal if it has at least 10 informative regions and the top option beats keep more often than it loses. If nothing has signal, fix the renderer before training more scorers.</li>
-<li>Optional: if that check has too few informative regions, or if a headroom number on realistic errors is wanted, train a small 3D U-Net on training-archive frames and hold out groups of likely same-embryo series. Measure the gain from the reference oracle over the unedited result. Proposed rule: below 0.02 PQ, stop treating refinement as an accuracy method; above 0.05, retrain the scorers against this baseline.</li>
+<li>Part 2 is pending: measure how much local edits can improve a real segmenter baseline.</li>
 <li>Test whether scorer outputs vary with candidate quality within an action type. If not, the scorers are not yet usable at this training scale.</li>
 <li>Keep the baseline as an explicit no-edit option when choosing gates. Select gates on a development set with more than one image.</li>
 <li>Match the training patches to inference regions, then retrain at a larger scale with a pre-registered comparison to E0 and the oracle.</li>

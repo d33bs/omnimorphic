@@ -1,0 +1,149 @@
+{
+  "frame": "H9_002",
+  "spacing_zyx_um": [
+    2.0,
+    0.208,
+    0.208
+  ],
+  "shape_zyx": [
+    34,
+    392,
+    419
+  ],
+  "initial_pq": 0.7442196162820733,
+  "colors": {
+    "initial": [
+      46,
+      204,
+      113
+    ],
+    "unchanged": [
+      133,
+      145,
+      150
+    ],
+    "removed": [
+      255,
+      47,
+      90
+    ],
+    "added": [
+      0,
+      170,
+      255
+    ],
+    "relabelled": [
+      255,
+      170,
+      0
+    ]
+  },
+  "raw_display": {
+    "smoothing_sigma_voxels_zyx": [
+      0.5,
+      2.0,
+      2.0
+    ],
+    "surface_percentiles": [
+      98.5,
+      99.7
+    ],
+    "surface_levels": [
+      125.86224632263185,
+      134.38524398803742
+    ]
+  },
+  "mesh_reduction": 0.7,
+  "viewer": "viewer.js",
+  "panels": [
+    {
+      "file": "raw.png",
+      "scene": "raw.scene.b64",
+      "title": "Raw image: smoothed intensity surfaces",
+      "nonblank": 0.07773426573426573,
+      "removed_red": 0,
+      "added_blue": 0,
+      "relabelled_yellow": 0,
+      "initial_green": 0,
+      "sampled": 286000
+    },
+    {
+      "file": "initial.png",
+      "scene": "initial.scene.b64",
+      "title": "Initial mask",
+      "nonblank": 0.11595104895104895,
+      "objects": 8,
+      "removed_red": 0,
+      "added_blue": 0,
+      "relabelled_yellow": 0,
+      "initial_green": 27522,
+      "sampled": 286000
+    },
+    {
+      "file": "diff-predictive_as_benchmarked.png",
+      "scene": "diff-predictive_as_benchmarked.scene.b64",
+      "title": "Diff: Predictive scorer, as benchmarked",
+      "nonblank": 0.11449125874125875,
+      "variant": "predictive_as_benchmarked",
+      "pq": 0.7442196162820733,
+      "diff": {
+        "unchanged": 153148,
+        "removed": 0,
+        "added": 0,
+        "relabelled": 0,
+        "changed": 0,
+        "objects_before": 8,
+        "objects_after": 8
+      },
+      "removed_red": 0,
+      "added_blue": 0,
+      "relabelled_yellow": 0,
+      "initial_green": 0,
+      "sampled": 286000
+    },
+    {
+      "file": "diff-predictive_without_gates.png",
+      "scene": "diff-predictive_without_gates.scene.b64",
+      "title": "Diff: Predictive scorer, gates removed (counterfactual)",
+      "nonblank": 0.1285,
+      "variant": "predictive_without_gates",
+      "pq": 0.6025506929918306,
+      "diff": {
+        "unchanged": 153148,
+        "removed": 0,
+        "added": 66027,
+        "relabelled": 0,
+        "changed": 66027,
+        "objects_before": 8,
+        "objects_after": 8
+      },
+      "removed_red": 0,
+      "added_blue": 30631,
+      "relabelled_yellow": 0,
+      "initial_green": 0,
+      "sampled": 286000
+    },
+    {
+      "file": "diff-direct_as_benchmarked.png",
+      "scene": "diff-direct_as_benchmarked.scene.b64",
+      "title": "Diff: Direct scorer, as benchmarked",
+      "nonblank": 0.11625524475524475,
+      "variant": "direct_as_benchmarked",
+      "pq": 0.15350073642993137,
+      "diff": {
+        "unchanged": 8928,
+        "removed": 144220,
+        "added": 0,
+        "relabelled": 0,
+        "changed": 144220,
+        "objects_before": 8,
+        "objects_after": 1
+      },
+      "removed_red": 25088,
+      "added_blue": 0,
+      "relabelled_yellow": 0,
+      "initial_green": 0,
+      "sampled": 286000
+    }
+  ]
+}
