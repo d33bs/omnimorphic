@@ -1,0 +1,20 @@
+{
+  "slug": "noise-filtered-baseline",
+  "title": "Noise-filtered baseline probe (3 development volumes)",
+  "generated_at": "2026-12-02T18:45:29Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "python scripts/development_baseline_probe.py --pairs artifacts/blastospim-pilot --output noise-filtered-baseline.json"
+  ],
+  "config": {
+    "frames": "M3_005,H10_015,H9_002",
+    "gaussian_sigma_zyx": "0.55,3,3",
+    "scope": "development_only"
+  },
+  "source": "artifacts/blastospim-source-audit/noise-filtered-baseline.json",
+  "source_sha256": "8eaab13854d48a340bf2b9b0e85975acb1a761d7bd8d2d84c17760d1e5f2a288",
+  "source_bytes": 3925,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}

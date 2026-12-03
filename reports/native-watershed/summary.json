@@ -1,0 +1,6203 @@
+{
+  "kind": "native_volume_oracle_pilot",
+  "engineering_only": true,
+  "test": {
+    "methods": {
+      "E0": {
+        "pq": 0.0,
+        "tp": 0,
+        "fp": 677258,
+        "fn": 8,
+        "sum_iou": 0.0,
+        "detection_precision_50": 0.0,
+        "detection_precision_75": 0.0,
+        "specimen_pq": {
+          "M3": 0.0
+        },
+        "images": [
+          {
+            "image_id": "M3_005",
+            "specimen_id": "M3",
+            "pq": 0.0,
+            "tp": 0,
+            "fp": 677258,
+            "fn": 8,
+            "sum_iou": 0.0,
+            "detection_precision_50": 0.0,
+            "detection_precision_75": 0.0
+          }
+        ]
+      },
+      "E5": {
+        "pq": 0.0,
+        "tp": 0,
+        "fp": 677258,
+        "fn": 8,
+        "sum_iou": 0.0,
+        "detection_precision_50": 0.0,
+        "detection_precision_75": 0.0,
+        "specimen_pq": {
+          "M3": 0.0
+        },
+        "images": [
+          {
+            "image_id": "M3_005",
+            "specimen_id": "M3",
+            "pq": 0.0,
+            "tp": 0,
+            "fp": 677258,
+            "fn": 8,
+            "sum_iou": 0.0,
+            "detection_precision_50": 0.0,
+            "detection_precision_75": 0.0
+          }
+        ]
+      }
+    },
+    "paired": {
+      "E5_minus_E0": {
+        "mean": 0.0
+      }
+    }
+  },
+  "shape_zyx": [
+    76,
+    962,
+    840
+  ],
+  "axis_order": "ZYX",
+  "voxel_size_um_zyx": [
+    2.0,
+    0.208,
+    0.208
+  ],
+  "image_id": "M3_005",
+  "specimen_id": "M3",
+  "supervision": {
+    "kind": "full_annotation",
+    "valid_voxels": 61414080,
+    "total_voxels": 61414080,
+    "oracle_uses_local_ground_truth": true,
+    "proposals_use_e0_labels_only": true
+  },
+  "counts": {
+    "baseline_instances": 677258,
+    "oracle_instances": 677258,
+    "truth_instances_in_valid": 8,
+    "proposed": {
+      "split": 1454,
+      "merge": 268423
+    },
+    "accepted": {
+      "split": 0,
+      "merge": 0
+    }
+  },
+  "candidate_regions": [
+    {
+      "region_id": "r2",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          15,
+          21
+        ]
+      ],
+      "roi_voxels": 54,
+      "candidates": [
+        "r2:keep"
+      ],
+      "chosen": "r2:keep"
+    },
+    {
+      "region_id": "r3-r4",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          28,
+          36
+        ]
+      ],
+      "roi_voxels": 72,
+      "candidates": [
+        "r3-r4:keep",
+        "r3-r4:merge"
+      ],
+      "chosen": "r3-r4:keep"
+    },
+    {
+      "region_id": "r3",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          28,
+          33
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r3:keep"
+      ],
+      "chosen": "r3:keep"
+    },
+    {
+      "region_id": "r4-r18819",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          30,
+          36
+        ]
+      ],
+      "roi_voxels": 96,
+      "candidates": [
+        "r4-r18819:keep",
+        "r4-r18819:merge"
+      ],
+      "chosen": "r4-r18819:keep"
+    },
+    {
+      "region_id": "r4",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          30,
+          36
+        ]
+      ],
+      "roi_voxels": 54,
+      "candidates": [
+        "r4:keep"
+      ],
+      "chosen": "r4:keep"
+    },
+    {
+      "region_id": "r5-r37",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          83,
+          92
+        ]
+      ],
+      "roi_voxels": 405,
+      "candidates": [
+        "r5-r37:keep",
+        "r5-r37:merge"
+      ],
+      "chosen": "r5-r37:keep"
+    },
+    {
+      "region_id": "r5",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          86,
+          91
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r5:keep"
+      ],
+      "chosen": "r5:keep"
+    },
+    {
+      "region_id": "r6-r24",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          115,
+          125
+        ]
+      ],
+      "roi_voxels": 200,
+      "candidates": [
+        "r6-r24:keep",
+        "r6-r24:merge"
+      ],
+      "chosen": "r6-r24:keep"
+    },
+    {
+      "region_id": "r6-r47",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          118,
+          125
+        ]
+      ],
+      "roi_voxels": 168,
+      "candidates": [
+        "r6-r47:keep",
+        "r6-r47:merge"
+      ],
+      "chosen": "r6-r47:keep"
+    },
+    {
+      "region_id": "r6",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          118,
+          125
+        ]
+      ],
+      "roi_voxels": 112,
+      "candidates": [
+        "r6:keep"
+      ],
+      "chosen": "r6:keep"
+    },
+    {
+      "region_id": "r7-r25",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          124,
+          132
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r7-r25:keep",
+        "r7-r25:merge"
+      ],
+      "chosen": "r7-r25:keep"
+    },
+    {
+      "region_id": "r7-r39",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          124,
+          130
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r7-r39:keep",
+        "r7-r39:merge"
+      ],
+      "chosen": "r7-r39:keep"
+    },
+    {
+      "region_id": "r7-r18820",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          124,
+          130
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r7-r18820:keep",
+        "r7-r18820:merge"
+      ],
+      "chosen": "r7-r18820:keep"
+    },
+    {
+      "region_id": "r7",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          124,
+          130
+        ]
+      ],
+      "roi_voxels": 54,
+      "candidates": [
+        "r7:keep"
+      ],
+      "chosen": "r7:keep"
+    },
+    {
+      "region_id": "r8",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          136,
+          141
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r8:keep"
+      ],
+      "chosen": "r8:keep"
+    },
+    {
+      "region_id": "r9",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          162,
+          167
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r9:keep"
+      ],
+      "chosen": "r9:keep"
+    },
+    {
+      "region_id": "r10",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          273,
+          278
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r10:keep"
+      ],
+      "chosen": "r10:keep"
+    },
+    {
+      "region_id": "r11-r12",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          305,
+          313
+        ]
+      ],
+      "roi_voxels": 200,
+      "candidates": [
+        "r11-r12:keep",
+        "r11-r12:merge"
+      ],
+      "chosen": "r11-r12:keep"
+    },
+    {
+      "region_id": "r11-r52",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          305,
+          313
+        ]
+      ],
+      "roi_voxels": 240,
+      "candidates": [
+        "r11-r52:keep",
+        "r11-r52:merge"
+      ],
+      "chosen": "r11-r52:keep"
+    },
+    {
+      "region_id": "r11",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          305,
+          312
+        ]
+      ],
+      "roi_voxels": 175,
+      "candidates": [
+        "r11:keep"
+      ],
+      "chosen": "r11:keep"
+    },
+    {
+      "region_id": "r12",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          308,
+          313
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r12:keep"
+      ],
+      "chosen": "r12:keep"
+    },
+    {
+      "region_id": "r13-r14",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          353,
+          361
+        ]
+      ],
+      "roi_voxels": 128,
+      "candidates": [
+        "r13-r14:keep",
+        "r13-r14:merge"
+      ],
+      "chosen": "r13-r14:keep"
+    },
+    {
+      "region_id": "r13-r29",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          353,
+          359
+        ]
+      ],
+      "roi_voxels": 72,
+      "candidates": [
+        "r13-r29:keep",
+        "r13-r29:merge"
+      ],
+      "chosen": "r13-r29:keep"
+    },
+    {
+      "region_id": "r13",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          353,
+          358
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r13:keep"
+      ],
+      "chosen": "r13:keep"
+    },
+    {
+      "region_id": "r14-r29",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          354,
+          361
+        ]
+      ],
+      "roi_voxels": 112,
+      "candidates": [
+        "r14-r29:keep",
+        "r14-r29:merge"
+      ],
+      "chosen": "r14-r29:keep"
+    },
+    {
+      "region_id": "r14",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          355,
+          361
+        ]
+      ],
+      "roi_voxels": 96,
+      "candidates": [
+        "r14:keep"
+      ],
+      "chosen": "r14:keep"
+    },
+    {
+      "region_id": "r15",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          378,
+          383
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r15:keep"
+      ],
+      "chosen": "r15:keep"
+    },
+    {
+      "region_id": "r16",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          407,
+          412
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r16:keep"
+      ],
+      "chosen": "r16:keep"
+    },
+    {
+      "region_id": "r17",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          471,
+          476
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r17:keep"
+      ],
+      "chosen": "r17:keep"
+    },
+    {
+      "region_id": "r18",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          487,
+          492
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r18:keep"
+      ],
+      "chosen": "r18:keep"
+    },
+    {
+      "region_id": "r19",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          539,
+          544
+        ]
+      ],
+      "roi_voxels": 60,
+      "candidates": [
+        "r19:keep"
+      ],
+      "chosen": "r19:keep"
+    },
+    {
+      "region_id": "r20",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          557,
+          563
+        ]
+      ],
+      "roi_voxels": 54,
+      "candidates": [
+        "r20:keep"
+      ],
+      "chosen": "r20:keep"
+    },
+    {
+      "region_id": "r21",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          643,
+          649
+        ]
+      ],
+      "roi_voxels": 72,
+      "candidates": [
+        "r21:keep"
+      ],
+      "chosen": "r21:keep"
+    },
+    {
+      "region_id": "r22",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          721,
+          726
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r22:keep"
+      ],
+      "chosen": "r22:keep"
+    },
+    {
+      "region_id": "r23-r37",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          82,
+          92
+        ]
+      ],
+      "roi_voxels": 450,
+      "candidates": [
+        "r23-r37:keep",
+        "r23-r37:merge"
+      ],
+      "chosen": "r23-r37:keep"
+    },
+    {
+      "region_id": "r23",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          82,
+          87
+        ]
+      ],
+      "roi_voxels": 60,
+      "candidates": [
+        "r23:keep"
+      ],
+      "chosen": "r23:keep"
+    },
+    {
+      "region_id": "r24",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          115,
+          121
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r24:keep"
+      ],
+      "chosen": "r24:keep"
+    },
+    {
+      "region_id": "r25-r18820",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          124,
+          132
+        ]
+      ],
+      "roi_voxels": 200,
+      "candidates": [
+        "r25-r18820:keep",
+        "r25-r18820:merge"
+      ],
+      "chosen": "r25-r18820:keep"
+    },
+    {
+      "region_id": "r25",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          126,
+          132
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r25:keep"
+      ],
+      "chosen": "r25:keep"
+    },
+    {
+      "region_id": "r26-r40",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          156,
+          162
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r26-r40:keep",
+        "r26-r40:merge"
+      ],
+      "chosen": "r26-r40:keep"
+    },
+    {
+      "region_id": "r26",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          156,
+          161
+        ]
+      ],
+      "roi_voxels": 60,
+      "candidates": [
+        "r26:keep"
+      ],
+      "chosen": "r26:keep"
+    },
+    {
+      "region_id": "r27-r18815",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          285,
+          290
+        ]
+      ],
+      "roi_voxels": 80,
+      "candidates": [
+        "r27-r18815:keep",
+        "r27-r18815:merge"
+      ],
+      "chosen": "r27-r18815:keep"
+    },
+    {
+      "region_id": "r27",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          285,
+          290
+        ]
+      ],
+      "roi_voxels": 60,
+      "candidates": [
+        "r27:keep"
+      ],
+      "chosen": "r27:keep"
+    },
+    {
+      "region_id": "r28",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          330,
+          335
+        ]
+      ],
+      "roi_voxels": 80,
+      "candidates": [
+        "r28:keep"
+      ],
+      "chosen": "r28:keep"
+    },
+    {
+      "region_id": "r29",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          354,
+          359
+        ]
+      ],
+      "roi_voxels": 60,
+      "candidates": [
+        "r29:keep"
+      ],
+      "chosen": "r29:keep"
+    },
+    {
+      "region_id": "r30",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          364,
+          369
+        ]
+      ],
+      "roi_voxels": 60,
+      "candidates": [
+        "r30:keep"
+      ],
+      "chosen": "r30:keep"
+    },
+    {
+      "region_id": "r31",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          388,
+          393
+        ]
+      ],
+      "roi_voxels": 60,
+      "candidates": [
+        "r31:keep"
+      ],
+      "chosen": "r31:keep"
+    },
+    {
+      "region_id": "r32",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          526,
+          531
+        ]
+      ],
+      "roi_voxels": 60,
+      "candidates": [
+        "r32:keep"
+      ],
+      "chosen": "r32:keep"
+    },
+    {
+      "region_id": "r33-r27392",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "roi_voxels": 125,
+      "candidates": [
+        "r33-r27392:keep",
+        "r33-r27392:merge"
+      ],
+      "chosen": "r33-r27392:keep"
+    },
+    {
+      "region_id": "r33",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r33:keep"
+      ],
+      "chosen": "r33:keep"
+    },
+    {
+      "region_id": "r34-r27394",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          17,
+          23
+        ]
+      ],
+      "roi_voxels": 210,
+      "candidates": [
+        "r34-r27394:keep",
+        "r34-r27394:merge"
+      ],
+      "chosen": "r34-r27394:keep"
+    },
+    {
+      "region_id": "r34",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          17,
+          23
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r34:keep"
+      ],
+      "chosen": "r34:keep"
+    },
+    {
+      "region_id": "r35",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          22,
+          27
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r35:keep"
+      ],
+      "chosen": "r35:keep"
+    },
+    {
+      "region_id": "r36-r44",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          78,
+          84
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r36-r44:keep",
+        "r36-r44:merge"
+      ],
+      "chosen": "r36-r44:keep"
+    },
+    {
+      "region_id": "r36-r18823",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          78,
+          84
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r36-r18823:keep",
+        "r36-r18823:merge"
+      ],
+      "chosen": "r36-r18823:keep"
+    },
+    {
+      "region_id": "r36",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          79,
+          84
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r36:keep"
+      ],
+      "chosen": "r36:keep"
+    },
+    {
+      "region_id": "r37",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          83,
+          92
+        ]
+      ],
+      "roi_voxels": 405,
+      "candidates": [
+        "r37:keep",
+        "r37:split"
+      ],
+      "chosen": "r37:keep"
+    },
+    {
+      "region_id": "r38-r45",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          100,
+          109
+        ]
+      ],
+      "roi_voxels": 189,
+      "candidates": [
+        "r38-r45:keep",
+        "r38-r45:merge"
+      ],
+      "chosen": "r38-r45:keep"
+    },
+    {
+      "region_id": "r38-r46",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          102,
+          110
+        ]
+      ],
+      "roi_voxels": 168,
+      "candidates": [
+        "r38-r46:keep",
+        "r38-r46:merge"
+      ],
+      "chosen": "r38-r46:keep"
+    },
+    {
+      "region_id": "r38",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          102,
+          109
+        ]
+      ],
+      "roi_voxels": 147,
+      "candidates": [
+        "r38:keep"
+      ],
+      "chosen": "r38:keep"
+    },
+    {
+      "region_id": "r39-r18824",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          123,
+          129
+        ]
+      ],
+      "roi_voxels": 180,
+      "candidates": [
+        "r39-r18824:keep",
+        "r39-r18824:merge"
+      ],
+      "chosen": "r39-r18824:keep"
+    },
+    {
+      "region_id": "r39",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          124,
+          129
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r39:keep"
+      ],
+      "chosen": "r39:keep"
+    },
+    {
+      "region_id": "r40-r58",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          157,
+          162
+        ]
+      ],
+      "roi_voxels": 140,
+      "candidates": [
+        "r40-r58:keep",
+        "r40-r58:merge"
+      ],
+      "chosen": "r40-r58:keep"
+    },
+    {
+      "region_id": "r40",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          157,
+          162
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r40:keep"
+      ],
+      "chosen": "r40:keep"
+    },
+    {
+      "region_id": "r41",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          353,
+          358
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r41:keep"
+      ],
+      "chosen": "r41:keep"
+    },
+    {
+      "region_id": "r42",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          662,
+          667
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r42:keep"
+      ],
+      "chosen": "r42:keep"
+    },
+    {
+      "region_id": "r43",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          62,
+          68
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r43:keep"
+      ],
+      "chosen": "r43:keep"
+    },
+    {
+      "region_id": "r44-r57",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          77,
+          83
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r44-r57:keep",
+        "r44-r57:merge"
+      ],
+      "chosen": "r44-r57:keep"
+    },
+    {
+      "region_id": "r44",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          78,
+          83
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r44:keep"
+      ],
+      "chosen": "r44:keep"
+    },
+    {
+      "region_id": "r45",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          100,
+          105
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r45:keep"
+      ],
+      "chosen": "r45:keep"
+    },
+    {
+      "region_id": "r46-r18827",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          104,
+          110
+        ]
+      ],
+      "roi_voxels": 144,
+      "candidates": [
+        "r46-r18827:keep",
+        "r46-r18827:merge"
+      ],
+      "chosen": "r46-r18827:keep"
+    },
+    {
+      "region_id": "r46",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          105,
+          110
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r46:keep"
+      ],
+      "chosen": "r46:keep"
+    },
+    {
+      "region_id": "r47",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          119,
+          125
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r47:keep"
+      ],
+      "chosen": "r47:keep"
+    },
+    {
+      "region_id": "r48-r49",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          163,
+          170
+        ]
+      ],
+      "roi_voxels": 105,
+      "candidates": [
+        "r48-r49:keep",
+        "r48-r49:merge"
+      ],
+      "chosen": "r48-r49:keep"
+    },
+    {
+      "region_id": "r48",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          163,
+          168
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r48:keep"
+      ],
+      "chosen": "r48:keep"
+    },
+    {
+      "region_id": "r49",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          165,
+          170
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r49:keep"
+      ],
+      "chosen": "r49:keep"
+    },
+    {
+      "region_id": "r50-r18825",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          184,
+          190
+        ]
+      ],
+      "roi_voxels": 168,
+      "candidates": [
+        "r50-r18825:keep",
+        "r50-r18825:merge"
+      ],
+      "chosen": "r50-r18825:keep"
+    },
+    {
+      "region_id": "r50",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          184,
+          190
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r50:keep"
+      ],
+      "chosen": "r50:keep"
+    },
+    {
+      "region_id": "r51",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          278,
+          283
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r51:keep"
+      ],
+      "chosen": "r51:keep"
+    },
+    {
+      "region_id": "r52-r64",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          307,
+          313
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r52-r64:keep",
+        "r52-r64:merge"
+      ],
+      "chosen": "r52-r64:keep"
+    },
+    {
+      "region_id": "r52",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          308,
+          313
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r52:keep"
+      ],
+      "chosen": "r52:keep"
+    },
+    {
+      "region_id": "r53",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          361,
+          366
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r53:keep"
+      ],
+      "chosen": "r53:keep"
+    },
+    {
+      "region_id": "r54",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          457,
+          462
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r54:keep"
+      ],
+      "chosen": "r54:keep"
+    },
+    {
+      "region_id": "r55",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          622,
+          627
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r55:keep"
+      ],
+      "chosen": "r55:keep"
+    },
+    {
+      "region_id": "r56-r68",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          12,
+          18
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r56-r68:keep",
+        "r56-r68:merge"
+      ],
+      "chosen": "r56-r68:keep"
+    },
+    {
+      "region_id": "r56",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          13,
+          18
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r56:keep"
+      ],
+      "chosen": "r56:keep"
+    },
+    {
+      "region_id": "r57-r70",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          76,
+          82
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r57-r70:keep",
+        "r57-r70:merge"
+      ],
+      "chosen": "r57-r70:keep"
+    },
+    {
+      "region_id": "r57",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          77,
+          82
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r57:keep"
+      ],
+      "chosen": "r57:keep"
+    },
+    {
+      "region_id": "r58",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          157,
+          162
+        ]
+      ],
+      "roi_voxels": 100,
+      "candidates": [
+        "r58:keep"
+      ],
+      "chosen": "r58:keep"
+    },
+    {
+      "region_id": "r59-r27402",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          196,
+          201
+        ]
+      ],
+      "roi_voxels": 125,
+      "candidates": [
+        "r59-r27402:keep",
+        "r59-r27402:merge"
+      ],
+      "chosen": "r59-r27402:keep"
+    },
+    {
+      "region_id": "r59",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          196,
+          201
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r59:keep"
+      ],
+      "chosen": "r59:keep"
+    },
+    {
+      "region_id": "r60-r18826",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          202,
+          207
+        ]
+      ],
+      "roi_voxels": 140,
+      "candidates": [
+        "r60-r18826:keep",
+        "r60-r18826:merge"
+      ],
+      "chosen": "r60-r18826:keep"
+    },
+    {
+      "region_id": "r60",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          202,
+          207
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r60:keep"
+      ],
+      "chosen": "r60:keep"
+    },
+    {
+      "region_id": "r61",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          222,
+          227
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r61:keep"
+      ],
+      "chosen": "r61:keep"
+    },
+    {
+      "region_id": "r62",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          227,
+          232
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r62:keep"
+      ],
+      "chosen": "r62:keep"
+    },
+    {
+      "region_id": "r63-r18829",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          285,
+          290
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r63-r18829:keep",
+        "r63-r18829:merge"
+      ],
+      "chosen": "r63-r18829:keep"
+    },
+    {
+      "region_id": "r63",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          285,
+          290
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r63:keep"
+      ],
+      "chosen": "r63:keep"
+    },
+    {
+      "region_id": "r64",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          307,
+          312
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r64:keep"
+      ],
+      "chosen": "r64:keep"
+    },
+    {
+      "region_id": "r65",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          309,
+          314
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r65:keep"
+      ],
+      "chosen": "r65:keep"
+    },
+    {
+      "region_id": "r66",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          335,
+          340
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r66:keep"
+      ],
+      "chosen": "r66:keep"
+    },
+    {
+      "region_id": "r67-r27404",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          355,
+          360
+        ]
+      ],
+      "roi_voxels": 125,
+      "candidates": [
+        "r67-r27404:keep",
+        "r67-r27404:merge"
+      ],
+      "chosen": "r67-r27404:keep"
+    },
+    {
+      "region_id": "r67",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          355,
+          360
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r67:keep"
+      ],
+      "chosen": "r67:keep"
+    },
+    {
+      "region_id": "r68",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          12,
+          17
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r68:keep"
+      ],
+      "chosen": "r68:keep"
+    },
+    {
+      "region_id": "r69",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          29,
+          34
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r69:keep"
+      ],
+      "chosen": "r69:keep"
+    },
+    {
+      "region_id": "r70-r81",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          75,
+          81
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r70-r81:keep",
+        "r70-r81:merge"
+      ],
+      "chosen": "r70-r81:keep"
+    },
+    {
+      "region_id": "r70",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          76,
+          81
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r70:keep"
+      ],
+      "chosen": "r70:keep"
+    },
+    {
+      "region_id": "r71-r18833",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          179,
+          186
+        ]
+      ],
+      "roi_voxels": 168,
+      "candidates": [
+        "r71-r18833:keep",
+        "r71-r18833:merge"
+      ],
+      "chosen": "r71-r18833:keep"
+    },
+    {
+      "region_id": "r71-r27401",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          179,
+          185
+        ]
+      ],
+      "roi_voxels": 180,
+      "candidates": [
+        "r71-r27401:keep",
+        "r71-r27401:merge"
+      ],
+      "chosen": "r71-r27401:keep"
+    },
+    {
+      "region_id": "r71",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          179,
+          185
+        ]
+      ],
+      "roi_voxels": 144,
+      "candidates": [
+        "r71:keep"
+      ],
+      "chosen": "r71:keep"
+    },
+    {
+      "region_id": "r72",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          224,
+          229
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r72:keep"
+      ],
+      "chosen": "r72:keep"
+    },
+    {
+      "region_id": "r73",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          231,
+          237
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r73:keep"
+      ],
+      "chosen": "r73:keep"
+    },
+    {
+      "region_id": "r74",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          273,
+          278
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r74:keep"
+      ],
+      "chosen": "r74:keep"
+    },
+    {
+      "region_id": "r75",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          290,
+          296
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r75:keep"
+      ],
+      "chosen": "r75:keep"
+    },
+    {
+      "region_id": "r76-r77",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          310,
+          318
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r76-r77:keep",
+        "r76-r77:merge"
+      ],
+      "chosen": "r76-r77:keep"
+    },
+    {
+      "region_id": "r76",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          310,
+          316
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r76:keep"
+      ],
+      "chosen": "r76:keep"
+    },
+    {
+      "region_id": "r77",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          313,
+          318
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r77:keep"
+      ],
+      "chosen": "r77:keep"
+    },
+    {
+      "region_id": "r78-r96",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          328,
+          333
+        ]
+      ],
+      "roi_voxels": 105,
+      "candidates": [
+        "r78-r96:keep",
+        "r78-r96:merge"
+      ],
+      "chosen": "r78-r96:keep"
+    },
+    {
+      "region_id": "r78",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          328,
+          333
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r78:keep"
+      ],
+      "chosen": "r78:keep"
+    },
+    {
+      "region_id": "r79-r18840",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          437,
+          442
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r79-r18840:keep",
+        "r79-r18840:merge"
+      ],
+      "chosen": "r79-r18840:keep"
+    },
+    {
+      "region_id": "r79",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          437,
+          442
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r79:keep"
+      ],
+      "chosen": "r79:keep"
+    },
+    {
+      "region_id": "r80-r100",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          39,
+          46
+        ]
+      ],
+      "roi_voxels": 196,
+      "candidates": [
+        "r80-r100:keep",
+        "r80-r100:merge"
+      ],
+      "chosen": "r80-r100:keep"
+    },
+    {
+      "region_id": "r80",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          39,
+          46
+        ]
+      ],
+      "roi_voxels": 140,
+      "candidates": [
+        "r80:keep"
+      ],
+      "chosen": "r80:keep"
+    },
+    {
+      "region_id": "r81-r89",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          75,
+          81
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r81-r89:keep",
+        "r81-r89:merge"
+      ],
+      "chosen": "r81-r89:keep"
+    },
+    {
+      "region_id": "r81",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          75,
+          80
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r81:keep"
+      ],
+      "chosen": "r81:keep"
+    },
+    {
+      "region_id": "r82",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          82,
+          87
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r82:keep"
+      ],
+      "chosen": "r82:keep"
+    },
+    {
+      "region_id": "r83",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          207,
+          212
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r83:keep"
+      ],
+      "chosen": "r83:keep"
+    },
+    {
+      "region_id": "r84",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "roi_voxels": 45,
+      "candidates": [
+        "r84:keep"
+      ],
+      "chosen": "r84:keep"
+    },
+    {
+      "region_id": "r85",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          13,
+          18
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r85:keep"
+      ],
+      "chosen": "r85:keep"
+    },
+    {
+      "region_id": "r86-r27414",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          22,
+          27
+        ]
+      ],
+      "roi_voxels": 125,
+      "candidates": [
+        "r86-r27414:keep",
+        "r86-r27414:merge"
+      ],
+      "chosen": "r86-r27414:keep"
+    },
+    {
+      "region_id": "r86",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          22,
+          27
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r86:keep"
+      ],
+      "chosen": "r86:keep"
+    },
+    {
+      "region_id": "r87-r99",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          24,
+          31
+        ]
+      ],
+      "roi_voxels": 196,
+      "candidates": [
+        "r87-r99:keep",
+        "r87-r99:merge"
+      ],
+      "chosen": "r87-r99:keep"
+    },
+    {
+      "region_id": "r87-r18839",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          23,
+          30
+        ]
+      ],
+      "roi_voxels": 168,
+      "candidates": [
+        "r87-r18839:keep",
+        "r87-r18839:merge"
+      ],
+      "chosen": "r87-r18839:keep"
+    },
+    {
+      "region_id": "r87",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          24,
+          30
+        ]
+      ],
+      "roi_voxels": 144,
+      "candidates": [
+        "r87:keep"
+      ],
+      "chosen": "r87:keep"
+    },
+    {
+      "region_id": "r88-r121",
+      "roi_zyx": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          36,
+          44
+        ]
+      ],
+      "roi_voxels": 384,
+      "candidates": [
+        "r88-r121:keep",
+        "r88-r121:merge"
+      ],
+      "chosen": "r88-r121:keep"
+    },
+    {
+      "region_id": "r88-r27427",
+      "roi_zyx": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          36,
+          43
+        ]
+      ],
+      "roi_voxels": 294,
+      "candidates": [
+        "r88-r27427:keep",
+        "r88-r27427:merge"
+      ],
+      "chosen": "r88-r27427:keep"
+    },
+    {
+      "region_id": "r88",
+      "roi_zyx": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          36,
+          42
+        ]
+      ],
+      "roi_voxels": 252,
+      "candidates": [
+        "r88:keep"
+      ],
+      "chosen": "r88:keep"
+    },
+    {
+      "region_id": "r89",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          76,
+          81
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r89:keep"
+      ],
+      "chosen": "r89:keep"
+    },
+    {
+      "region_id": "r90-r101",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          97,
+          104
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r90-r101:keep",
+        "r90-r101:merge"
+      ],
+      "chosen": "r90-r101:keep"
+    },
+    {
+      "region_id": "r90",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          97,
+          102
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r90:keep"
+      ],
+      "chosen": "r90:keep"
+    },
+    {
+      "region_id": "r91",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          104,
+          109
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r91:keep"
+      ],
+      "chosen": "r91:keep"
+    },
+    {
+      "region_id": "r92-r103",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          114,
+          121
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r92-r103:keep",
+        "r92-r103:merge"
+      ],
+      "chosen": "r92-r103:keep"
+    },
+    {
+      "region_id": "r92-r125",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          115,
+          123
+        ]
+      ],
+      "roi_voxels": 192,
+      "candidates": [
+        "r92-r125:keep",
+        "r92-r125:merge"
+      ],
+      "chosen": "r92-r125:keep"
+    },
+    {
+      "region_id": "r92",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          115,
+          121
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r92:keep"
+      ],
+      "chosen": "r92:keep"
+    },
+    {
+      "region_id": "r93",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          173,
+          178
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r93:keep"
+      ],
+      "chosen": "r93:keep"
+    },
+    {
+      "region_id": "r94-r110",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          278,
+          284
+        ]
+      ],
+      "roi_voxels": 144,
+      "candidates": [
+        "r94-r110:keep",
+        "r94-r110:merge"
+      ],
+      "chosen": "r94-r110:keep"
+    },
+    {
+      "region_id": "r94-r27420",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          278,
+          284
+        ]
+      ],
+      "roi_voxels": 180,
+      "candidates": [
+        "r94-r27420:keep",
+        "r94-r27420:merge"
+      ],
+      "chosen": "r94-r27420:keep"
+    },
+    {
+      "region_id": "r94",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          279,
+          284
+        ]
+      ],
+      "roi_voxels": 100,
+      "candidates": [
+        "r94:keep"
+      ],
+      "chosen": "r94:keep"
+    },
+    {
+      "region_id": "r95",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          310,
+          315
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r95:keep"
+      ],
+      "chosen": "r95:keep"
+    },
+    {
+      "region_id": "r96",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          328,
+          333
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r96:keep"
+      ],
+      "chosen": "r96:keep"
+    },
+    {
+      "region_id": "r97-r131",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          447,
+          452
+        ]
+      ],
+      "roi_voxels": 105,
+      "candidates": [
+        "r97-r131:keep",
+        "r97-r131:merge"
+      ],
+      "chosen": "r97-r131:keep"
+    },
+    {
+      "region_id": "r97",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          447,
+          452
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r97:keep"
+      ],
+      "chosen": "r97:keep"
+    },
+    {
+      "region_id": "r98",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          20,
+          25
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r98:keep"
+      ],
+      "chosen": "r98:keep"
+    },
+    {
+      "region_id": "r99-r18852",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          25,
+          31
+        ]
+      ],
+      "roi_voxels": 144,
+      "candidates": [
+        "r99-r18852:keep",
+        "r99-r18852:merge"
+      ],
+      "chosen": "r99-r18852:keep"
+    },
+    {
+      "region_id": "r99",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          26,
+          31
+        ]
+      ],
+      "roi_voxels": 100,
+      "candidates": [
+        "r99:keep"
+      ],
+      "chosen": "r99:keep"
+    },
+    {
+      "region_id": "r100-r121",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          36,
+          46
+        ]
+      ],
+      "roi_voxels": 240,
+      "candidates": [
+        "r100-r121:keep",
+        "r100-r121:merge"
+      ],
+      "chosen": "r100-r121:keep"
+    },
+    {
+      "region_id": "r100",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          40,
+          46
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r100:keep"
+      ],
+      "chosen": "r100:keep"
+    },
+    {
+      "region_id": "r101-r123",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          98,
+          106
+        ]
+      ],
+      "roi_voxels": 224,
+      "candidates": [
+        "r101-r123:keep",
+        "r101-r123:merge"
+      ],
+      "chosen": "r101-r123:keep"
+    },
+    {
+      "region_id": "r101",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          98,
+          104
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r101:keep"
+      ],
+      "chosen": "r101:keep"
+    },
+    {
+      "region_id": "r102-r124",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          109,
+          115
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r102-r124:keep",
+        "r102-r124:merge"
+      ],
+      "chosen": "r102-r124:keep"
+    },
+    {
+      "region_id": "r102",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          110,
+          115
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r102:keep"
+      ],
+      "chosen": "r102:keep"
+    },
+    {
+      "region_id": "r103",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          114,
+          119
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r103:keep"
+      ],
+      "chosen": "r103:keep"
+    },
+    {
+      "region_id": "r104",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          140,
+          145
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r104:keep"
+      ],
+      "chosen": "r104:keep"
+    },
+    {
+      "region_id": "r105",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          143,
+          148
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r105:keep"
+      ],
+      "chosen": "r105:keep"
+    },
+    {
+      "region_id": "r106",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          166,
+          171
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r106:keep"
+      ],
+      "chosen": "r106:keep"
+    },
+    {
+      "region_id": "r107-r108",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          249,
+          257
+        ]
+      ],
+      "roi_voxels": 160,
+      "candidates": [
+        "r107-r108:keep",
+        "r107-r108:merge"
+      ],
+      "chosen": "r107-r108:keep"
+    },
+    {
+      "region_id": "r107-r126",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          248,
+          255
+        ]
+      ],
+      "roi_voxels": 168,
+      "candidates": [
+        "r107-r126:keep",
+        "r107-r126:merge"
+      ],
+      "chosen": "r107-r126:keep"
+    },
+    {
+      "region_id": "r107",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          249,
+          255
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r107:keep"
+      ],
+      "chosen": "r107:keep"
+    },
+    {
+      "region_id": "r108",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          252,
+          257
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r108:keep"
+      ],
+      "chosen": "r108:keep"
+    },
+    {
+      "region_id": "r109-r18848",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          260,
+          266
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r109-r18848:keep",
+        "r109-r18848:merge"
+      ],
+      "chosen": "r109-r18848:keep"
+    },
+    {
+      "region_id": "r109",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          260,
+          265
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r109:keep"
+      ],
+      "chosen": "r109:keep"
+    },
+    {
+      "region_id": "r110-r27420",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          278,
+          283
+        ]
+      ],
+      "roi_voxels": 150,
+      "candidates": [
+        "r110-r27420:keep",
+        "r110-r27420:merge"
+      ],
+      "chosen": "r110-r27420:keep"
+    },
+    {
+      "region_id": "r110",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          278,
+          283
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r110:keep"
+      ],
+      "chosen": "r110:keep"
+    },
+    {
+      "region_id": "r111",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          300,
+          305
+        ]
+      ],
+      "roi_voxels": 100,
+      "candidates": [
+        "r111:keep"
+      ],
+      "chosen": "r111:keep"
+    },
+    {
+      "region_id": "r112",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          332,
+          337
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r112:keep"
+      ],
+      "chosen": "r112:keep"
+    },
+    {
+      "region_id": "r113-r127",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          344,
+          350
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r113-r127:keep",
+        "r113-r127:merge"
+      ],
+      "chosen": "r113-r127:keep"
+    },
+    {
+      "region_id": "r113-r128",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          345,
+          351
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r113-r128:keep",
+        "r113-r128:merge"
+      ],
+      "chosen": "r113-r128:keep"
+    },
+    {
+      "region_id": "r113",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          345,
+          350
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r113:keep"
+      ],
+      "chosen": "r113:keep"
+    },
+    {
+      "region_id": "r114-r18853",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          373,
+          379
+        ]
+      ],
+      "roi_voxels": 144,
+      "candidates": [
+        "r114-r18853:keep",
+        "r114-r18853:merge"
+      ],
+      "chosen": "r114-r18853:keep"
+    },
+    {
+      "region_id": "r114-r27435",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          372,
+          379
+        ]
+      ],
+      "roi_voxels": 175,
+      "candidates": [
+        "r114-r27435:keep",
+        "r114-r27435:merge"
+      ],
+      "chosen": "r114-r27435:keep"
+    },
+    {
+      "region_id": "r114",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          373,
+          379
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r114:keep"
+      ],
+      "chosen": "r114:keep"
+    },
+    {
+      "region_id": "r115-r18843",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          382,
+          387
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r115-r18843:keep",
+        "r115-r18843:merge"
+      ],
+      "chosen": "r115-r18843:keep"
+    },
+    {
+      "region_id": "r115",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          382,
+          387
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r115:keep"
+      ],
+      "chosen": "r115:keep"
+    },
+    {
+      "region_id": "r116",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          401,
+          406
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r116:keep"
+      ],
+      "chosen": "r116:keep"
+    },
+    {
+      "region_id": "r117",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          413,
+          419
+        ]
+      ],
+      "roi_voxels": 108,
+      "candidates": [
+        "r117:keep"
+      ],
+      "chosen": "r117:keep"
+    },
+    {
+      "region_id": "r118",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          516,
+          521
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r118:keep"
+      ],
+      "chosen": "r118:keep"
+    },
+    {
+      "region_id": "r119",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          581,
+          586
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r119:keep"
+      ],
+      "chosen": "r119:keep"
+    },
+    {
+      "region_id": "r120-r18851",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          10,
+          16
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r120-r18851:keep",
+        "r120-r18851:merge"
+      ],
+      "chosen": "r120-r18851:keep"
+    },
+    {
+      "region_id": "r120",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          11,
+          16
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r120:keep"
+      ],
+      "chosen": "r120:keep"
+    },
+    {
+      "region_id": "r121",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          36,
+          44
+        ]
+      ],
+      "roi_voxels": 160,
+      "candidates": [
+        "r121:keep"
+      ],
+      "chosen": "r121:keep"
+    },
+    {
+      "region_id": "r122",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          60,
+          65
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r122:keep"
+      ],
+      "chosen": "r122:keep"
+    },
+    {
+      "region_id": "r123",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          99,
+          106
+        ]
+      ],
+      "roi_voxels": 168,
+      "candidates": [
+        "r123:keep"
+      ],
+      "chosen": "r123:keep"
+    },
+    {
+      "region_id": "r124",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          109,
+          114
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r124:keep"
+      ],
+      "chosen": "r124:keep"
+    },
+    {
+      "region_id": "r125",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          116,
+          123
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r125:keep"
+      ],
+      "chosen": "r125:keep"
+    },
+    {
+      "region_id": "r126",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          248,
+          253
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r126:keep"
+      ],
+      "chosen": "r126:keep"
+    },
+    {
+      "region_id": "r127-r128",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          344,
+          351
+        ]
+      ],
+      "roi_voxels": 126,
+      "candidates": [
+        "r127-r128:keep",
+        "r127-r128:merge"
+      ],
+      "chosen": "r127-r128:keep"
+    },
+    {
+      "region_id": "r127",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          344,
+          349
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r127:keep"
+      ],
+      "chosen": "r127:keep"
+    },
+    {
+      "region_id": "r128",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          346,
+          351
+        ]
+      ],
+      "roi_voxels": 90,
+      "candidates": [
+        "r128:keep"
+      ],
+      "chosen": "r128:keep"
+    },
+    {
+      "region_id": "r129-r138",
+      "roi_zyx": [
+        [
+          0,
+          5
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          364,
+          371
+        ]
+      ],
+      "roi_voxels": 245,
+      "candidates": [
+        "r129-r138:keep",
+        "r129-r138:merge"
+      ],
+      "chosen": "r129-r138:keep"
+    },
+    {
+      "region_id": "r129-r18849",
+      "roi_zyx": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          366,
+          371
+        ]
+      ],
+      "roi_voxels": 120,
+      "candidates": [
+        "r129-r18849:keep",
+        "r129-r18849:merge"
+      ],
+      "chosen": "r129-r18849:keep"
+    },
+    {
+      "region_id": "r129",
+      "roi_zyx": [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          366,
+          371
+        ]
+      ],
+      "roi_voxels": 75,
+      "candidates": [
+        "r129:keep"
+      ],
+      "chosen": "r129:keep"
+    }
+  ],
+  "candidate_regions_total_count": 945680,
+  "candidate_regions_truncated": true,
+  "candidate_diagnostics": [
+    {
+      "region_id": "r3-r4",
+      "candidate_id": "r3-r4:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r4-r18819",
+      "candidate_id": "r4-r18819:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r5-r37",
+      "candidate_id": "r5-r37:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r6-r24",
+      "candidate_id": "r6-r24:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r6-r47",
+      "candidate_id": "r6-r47:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r7-r25",
+      "candidate_id": "r7-r25:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r7-r39",
+      "candidate_id": "r7-r39:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r7-r18820",
+      "candidate_id": "r7-r18820:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r11-r12",
+      "candidate_id": "r11-r12:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r11-r52",
+      "candidate_id": "r11-r52:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r13-r14",
+      "candidate_id": "r13-r14:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r13-r29",
+      "candidate_id": "r13-r29:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r14-r29",
+      "candidate_id": "r14-r29:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r23-r37",
+      "candidate_id": "r23-r37:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r25-r18820",
+      "candidate_id": "r25-r18820:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r26-r40",
+      "candidate_id": "r26-r40:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r27-r18815",
+      "candidate_id": "r27-r18815:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r33-r27392",
+      "candidate_id": "r33-r27392:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r34-r27394",
+      "candidate_id": "r34-r27394:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r36-r44",
+      "candidate_id": "r36-r44:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r36-r18823",
+      "candidate_id": "r36-r18823:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r37",
+      "candidate_id": "r37:split",
+      "action": "split",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r38-r45",
+      "candidate_id": "r38-r45:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r38-r46",
+      "candidate_id": "r38-r46:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r39-r18824",
+      "candidate_id": "r39-r18824:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r40-r58",
+      "candidate_id": "r40-r58:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r44-r57",
+      "candidate_id": "r44-r57:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r46-r18827",
+      "candidate_id": "r46-r18827:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r48-r49",
+      "candidate_id": "r48-r49:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r50-r18825",
+      "candidate_id": "r50-r18825:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r52-r64",
+      "candidate_id": "r52-r64:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r56-r68",
+      "candidate_id": "r56-r68:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r57-r70",
+      "candidate_id": "r57-r70:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r59-r27402",
+      "candidate_id": "r59-r27402:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r60-r18826",
+      "candidate_id": "r60-r18826:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r63-r18829",
+      "candidate_id": "r63-r18829:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r67-r27404",
+      "candidate_id": "r67-r27404:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r70-r81",
+      "candidate_id": "r70-r81:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r71-r18833",
+      "candidate_id": "r71-r18833:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r71-r27401",
+      "candidate_id": "r71-r27401:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r76-r77",
+      "candidate_id": "r76-r77:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r78-r96",
+      "candidate_id": "r78-r96:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r79-r18840",
+      "candidate_id": "r79-r18840:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r80-r100",
+      "candidate_id": "r80-r100:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r81-r89",
+      "candidate_id": "r81-r89:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r86-r27414",
+      "candidate_id": "r86-r27414:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r87-r99",
+      "candidate_id": "r87-r99:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r87-r18839",
+      "candidate_id": "r87-r18839:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r88-r121",
+      "candidate_id": "r88-r121:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r88-r27427",
+      "candidate_id": "r88-r27427:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r90-r101",
+      "candidate_id": "r90-r101:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r92-r103",
+      "candidate_id": "r92-r103:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r92-r125",
+      "candidate_id": "r92-r125:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r94-r110",
+      "candidate_id": "r94-r110:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r94-r27420",
+      "candidate_id": "r94-r27420:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r97-r131",
+      "candidate_id": "r97-r131:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r99-r18852",
+      "candidate_id": "r99-r18852:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r100-r121",
+      "candidate_id": "r100-r121:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r101-r123",
+      "candidate_id": "r101-r123:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r102-r124",
+      "candidate_id": "r102-r124:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r107-r108",
+      "candidate_id": "r107-r108:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r107-r126",
+      "candidate_id": "r107-r126:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r109-r18848",
+      "candidate_id": "r109-r18848:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r110-r27420",
+      "candidate_id": "r110-r27420:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r113-r127",
+      "candidate_id": "r113-r127:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r113-r128",
+      "candidate_id": "r113-r128:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r114-r18853",
+      "candidate_id": "r114-r18853:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r114-r27435",
+      "candidate_id": "r114-r27435:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r115-r18843",
+      "candidate_id": "r115-r18843:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r120-r18851",
+      "candidate_id": "r120-r18851:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r127-r128",
+      "candidate_id": "r127-r128:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r129-r138",
+      "candidate_id": "r129-r138:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r129-r18849",
+      "candidate_id": "r129-r18849:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r134-r145",
+      "candidate_id": "r134-r145:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r134-r27444",
+      "candidate_id": "r134-r27444:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r137-r142",
+      "candidate_id": "r137-r142:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r137-r18856",
+      "candidate_id": "r137-r18856:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r139-r27448",
+      "candidate_id": "r139-r27448:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r142-r18856",
+      "candidate_id": "r142-r18856:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r145-r18861",
+      "candidate_id": "r145-r18861:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r151-r152",
+      "candidate_id": "r151-r152:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r151-r162",
+      "candidate_id": "r151-r162:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r156-r159",
+      "candidate_id": "r156-r159:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r157-r161",
+      "candidate_id": "r157-r161:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r157-r18862",
+      "candidate_id": "r157-r18862:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r163-r170",
+      "candidate_id": "r163-r170:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r166-r18866",
+      "candidate_id": "r166-r18866:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r167-r174",
+      "candidate_id": "r167-r174:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r169-r18870",
+      "candidate_id": "r169-r18870:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r172-r18882",
+      "candidate_id": "r172-r18882:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r174-r18876",
+      "candidate_id": "r174-r18876:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r175-r176",
+      "candidate_id": "r175-r176:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r175-r189",
+      "candidate_id": "r175-r189:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r176-r190",
+      "candidate_id": "r176-r190:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r178-r179",
+      "candidate_id": "r178-r179:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r178-r192",
+      "candidate_id": "r178-r192:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r179-r192",
+      "candidate_id": "r179-r192:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r185-r18874",
+      "candidate_id": "r185-r18874:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r188-r189",
+      "candidate_id": "r188-r189:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r194-r203",
+      "candidate_id": "r194-r203:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r196-r205",
+      "candidate_id": "r196-r205:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r196-r18890",
+      "candidate_id": "r196-r18890:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r198-r206",
+      "candidate_id": "r198-r206:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r202-r18882",
+      "candidate_id": "r202-r18882:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r205-r18890",
+      "candidate_id": "r205-r18890:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r213-r222",
+      "candidate_id": "r213-r222:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r220-r223",
+      "candidate_id": "r220-r223:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r223-r276",
+      "candidate_id": "r223-r276:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r224-r233",
+      "candidate_id": "r224-r233:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r228-r235",
+      "candidate_id": "r228-r235:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r231-r18899",
+      "candidate_id": "r231-r18899:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r231-r36095",
+      "candidate_id": "r231-r36095:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r232-r241",
+      "candidate_id": "r232-r241:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r239-r259",
+      "candidate_id": "r239-r259:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r241-r27480",
+      "candidate_id": "r241-r27480:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r245-r258",
+      "candidate_id": "r245-r258:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r246-r18902",
+      "candidate_id": "r246-r18902:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r248-r36103",
+      "candidate_id": "r248-r36103:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r256-r18914",
+      "candidate_id": "r256-r18914:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r257-r279",
+      "candidate_id": "r257-r279:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r258-r27493",
+      "candidate_id": "r258-r27493:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r260-r261",
+      "candidate_id": "r260-r261:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r260-r18900",
+      "candidate_id": "r260-r18900:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r261-r275",
+      "candidate_id": "r261-r275:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r272-r273",
+      "candidate_id": "r272-r273:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r272-r280",
+      "candidate_id": "r272-r280:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r273-r280",
+      "candidate_id": "r273-r280:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r275-r276",
+      "candidate_id": "r275-r276:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r277-r18911",
+      "candidate_id": "r277-r18911:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r279-r27490",
+      "candidate_id": "r279-r27490:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r281-r18917",
+      "candidate_id": "r281-r18917:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r289-r298",
+      "candidate_id": "r289-r298:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r294-r27509",
+      "candidate_id": "r294-r27509:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r297-r310",
+      "candidate_id": "r297-r310:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r303-r304",
+      "candidate_id": "r303-r304:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r306-r315",
+      "candidate_id": "r306-r315:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r309-r320",
+      "candidate_id": "r309-r320:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r309-r18922",
+      "candidate_id": "r309-r18922:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r311-r18929",
+      "candidate_id": "r311-r18929:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r317-r321",
+      "candidate_id": "r317-r321:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r320-r18931",
+      "candidate_id": "r320-r18931:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r321-r18934",
+      "candidate_id": "r321-r18934:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r328-r342",
+      "candidate_id": "r328-r342:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r329-r18934",
+      "candidate_id": "r329-r18934:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r330-r357",
+      "candidate_id": "r330-r357:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r337-r348",
+      "candidate_id": "r337-r348:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r341-r18937",
+      "candidate_id": "r341-r18937:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r342-r27517",
+      "candidate_id": "r342-r27517:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r344-r409",
+      "candidate_id": "r344-r409:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r344-r18955",
+      "candidate_id": "r344-r18955:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r346-r361",
+      "candidate_id": "r346-r361:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r346-r374",
+      "candidate_id": "r346-r374:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r348-r18938",
+      "candidate_id": "r348-r18938:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r349-r350",
+      "candidate_id": "r349-r350:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r349-r18941",
+      "candidate_id": "r349-r18941:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r350-r18941",
+      "candidate_id": "r350-r18941:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r351-r366",
+      "candidate_id": "r351-r366:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r352-r378",
+      "candidate_id": "r352-r378:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r352-r401",
+      "candidate_id": "r352-r401:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r353-r354",
+      "candidate_id": "r353-r354:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r357-r358",
+      "candidate_id": "r357-r358:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r359-r368",
+      "candidate_id": "r359-r368:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r360-r412",
+      "candidate_id": "r360-r412:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r360-r435",
+      "candidate_id": "r360-r435:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r361-r374",
+      "candidate_id": "r361-r374:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r365-r399",
+      "candidate_id": "r365-r399:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r366-r18959",
+      "candidate_id": "r366-r18959:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r367-r379",
+      "candidate_id": "r367-r379:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r370-r389",
+      "candidate_id": "r370-r389:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r370-r390",
+      "candidate_id": "r370-r390:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r372-r18944",
+      "candidate_id": "r372-r18944:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r373-r374",
+      "candidate_id": "r373-r374:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r376-r396",
+      "candidate_id": "r376-r396:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r377-r400",
+      "candidate_id": "r377-r400:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r378-r401",
+      "candidate_id": "r378-r401:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r381-r405",
+      "candidate_id": "r381-r405:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r382-r423",
+      "candidate_id": "r382-r423:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r383-r27532",
+      "candidate_id": "r383-r27532:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r384-r18942",
+      "candidate_id": "r384-r18942:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r385-r386",
+      "candidate_id": "r385-r386:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r385-r18952",
+      "candidate_id": "r385-r18952:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r387-r425",
+      "candidate_id": "r387-r425:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r388-r18953",
+      "candidate_id": "r388-r18953:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r389-r390",
+      "candidate_id": "r389-r390:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r391-r409",
+      "candidate_id": "r391-r409:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r392-r18943",
+      "candidate_id": "r392-r18943:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r392-r27534",
+      "candidate_id": "r392-r27534:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r393-r410",
+      "candidate_id": "r393-r410:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r395-r18950",
+      "candidate_id": "r395-r18950:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r395-r27536",
+      "candidate_id": "r395-r27536:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r397-r418",
+      "candidate_id": "r397-r418:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r397-r18958",
+      "candidate_id": "r397-r18958:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r402-r18960",
+      "candidate_id": "r402-r18960:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r403-r18961",
+      "candidate_id": "r403-r18961:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r406-r432",
+      "candidate_id": "r406-r432:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r406-r27528",
+      "candidate_id": "r406-r27528:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r408-r18971",
+      "candidate_id": "r408-r18971:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r411-r18944",
+      "candidate_id": "r411-r18944:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r411-r18966",
+      "candidate_id": "r411-r18966:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    },
+    {
+      "region_id": "r412-r435",
+      "candidate_id": "r412-r435:merge",
+      "action": "merge",
+      "local_pq": 0.0,
+      "local_detection_precision_50": 0.0,
+      "local_pq_gain": 0.0
+    }
+  ],
+  "candidate_diagnostics_total_count": 269877,
+  "candidate_diagnostics_truncated": true,
+  "roi_policy": {
+    "requested_max_roi_voxels": 8000000,
+    "oversize_regions_omitted": "not counted; generator skips ROIs above cap"
+  },
+  "input_sha256": {
+    "image": "57d320d4b39f1863aa3c9d890274881d244660968fce2e5413c7bee95a09a89b",
+    "truth": "9035f66652183f03c6a867ad33063b04c97c17605da404d852eb09a298836f6f",
+    "source_receipt": "9ae88c20c47765abf7ec01b5d9d556b570e55f0291fa35e849369ef38d799040"
+  },
+  "source_receipt": "artifacts/blastospim-source-audit/allocation.json",
+  "normalization": {
+    "method": "percentile",
+    "percentiles": [
+      1,
+      99
+    ],
+    "low": 109.0,
+    "high": 128.0
+  },
+  "timing_seconds": {
+    "load": 0.7851659579901025,
+    "watershed": 16.223485167021863,
+    "proposal": 58.600908207998145,
+    "oracle_scoring_reconciliation": 39.24398916697828,
+    "total": 114.85354849998839
+  }
+}

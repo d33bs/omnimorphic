@@ -1,0 +1,21 @@
+{
+  "slug": "gpu-training-job69",
+  "title": "GPU training receipt (job 69: 4 train volumes, 16 steps, width 4)",
+  "generated_at": "2026-12-03T15:57:59Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "omnimorphic train --device cuda --manifest data/train.json --steps 16 --width 4 --seed 0"
+  ],
+  "config": {
+    "scope": "engineering_only",
+    "seed": "0",
+    "steps": "16",
+    "width": "4"
+  },
+  "source": "artifacts/sunk-train-pilot-69/verified-training.json",
+  "source_sha256": "a84b0d148a09fe9787aa966cc245d7e10274110b24bf7302ff0c5344309d5283",
+  "source_bytes": 716,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "data"
+}

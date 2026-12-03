@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BlastoSPIM split audit (public metadata only; embryo-level split unresolved)</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#e5ecec}body{margin:0;padding:clamp(1rem,4vw,3rem);max-width:1100px;line-height:1.5}h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:0}section{background:#17232d;border:1px solid #334551;border-radius:12px;padding:1.25rem;margin:1.25rem 0}.muted{color:#afc1c5}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><header><p class="muted">Published snapshot</p><h1>BlastoSPIM split audit (public metadata only; embryo-level split unresolved)</h1></header><section><h2>Run metadata</h2><pre>{
+  &quot;slug&quot;: &quot;blastospim-split-audit-v4&quot;,
+  &quot;title&quot;: &quot;BlastoSPIM split audit (public metadata only; embryo-level split unresolved)&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-03T15:58:00Z&quot;,
+  &quot;git_revision&quot;: &quot;42993b41bcc44d69ac877657f1c67e98cca89651-dirty&quot;,
+  &quot;command&quot;: [
+    &quot;python split_audit.py (public metadata; no validation/test payload opened)&quot;
+  ],
+  &quot;config&quot;: {
+    &quot;scientific_manifest_ready&quot;: &quot;false&quot;,
+    &quot;embryo_disjoint&quot;: &quot;unproven&quot;
+  },
+  &quot;source&quot;: &quot;artifacts/sunk-train-pilot-69-audit/split-audit.json&quot;,
+  &quot;package_version&quot;: &quot;0.0.0.post1.dev1&quot;,
+  &quot;python_version&quot;: &quot;3.12.10&quot;,
+  &quot;kind&quot;: &quot;data&quot;
+}</pre></section><section><h2>Data</h2><pre>{
+  &quot;scientific_manifest_ready&quot;: false,
+  &quot;paper_doi&quot;: &quot;10.1242/dev.202817&quot;,
+  &quot;publisher_reported_embryos&quot;: 31,
+  &quot;viewer_series&quot;: 55,
+  &quot;verified_viewer_archive_frame_matches&quot;: 573,
+  &quot;publisher_archive_counts&quot;: {
+    &quot;train&quot;: 452,
+    &quot;val&quot;: 31,
+    &quot;test_lowSNR&quot;: 60,
+    &quot;test_modSNR&quot;: 30
+  },
+  &quot;paper_training_images&quot;: 482,
+  &quot;count_discrepancy&quot;: &quot;Public train ZIP has 452, and train + val have 483. The paper reports 482; do not infer exact pretrained-model exposure from these ZIP labels.&quot;,
+  &quot;cross_archive_adjacent_examples&quot;: {
+    &quot;F19&quot;: {
+      &quot;065&quot;: &quot;train&quot;,
+      &quot;066&quot;: &quot;val&quot;,
+      &quot;067&quot;: &quot;val&quot;,
+      &quot;068&quot;: &quot;train&quot;,
+      &quot;069&quot;: &quot;train&quot;,
+      &quot;070&quot;: &quot;train&quot;,
+      &quot;071&quot;: &quot;train&quot;,
+      &quot;072&quot;: &quot;train&quot;,
+      &quot;073&quot;: &quot;train&quot;,
+      &quot;074&quot;: &quot;train&quot;,
+      &quot;075&quot;: &quot;train&quot;
+    },
+    &quot;T2&quot;: {
+      &quot;005&quot;: &quot;train&quot;,
+      &quot;006&quot;: &quot;val&quot;,
+      &quot;007&quot;: &quot;train&quot;,
+      &quot;008&quot;: &quot;train&quot;,
+      &quot;009&quot;: &quot;val&quot;,
+      &quot;010&quot;: &quot;train&quot;,
+      &quot;011&quot;: &quot;train&quot;,
+      &quot;012&quot;: &quot;train&quot;,
+      &quot;013&quot;: &quot;train&quot;,
+      &quot;014&quot;: &quot;train&quot;,
+      &quot;015&quot;: &quot;val&quot;,
+      &quot;016&quot;: &quot;train&quot;
+    }
+  },
+  &quot;complete_contiguous_hypotheses&quot;: [
+    {
+      &quot;label&quot;: &quot;89-frame candidate&quot;,
+      &quot;status&quot;: &quot;inferred, not a verified embryo ID&quot;,
+      &quot;series&quot;: [
+        &quot;F32&quot;,
+        &quot;F33&quot;,
+        &quot;F34&quot;,
+        &quot;F35&quot;,
+        &quot;F37&quot;,
+        &quot;F38&quot;,
+        &quot;F39&quot;,
+        &quot;F40&quot;
+      ],
+      &quot;frames&quot;: 89,
+      &quot;timestamp_range_inclusive&quot;: [
+        50,
+        138
+      ],
+      &quot;image_npy_bytes&quot;: 304066688,
+      &quot;mask_npy_bytes&quot;: 152033408,
+      &quot;archives&quot;: {
+        &quot;train&quot;: 79,
+        &quot;val&quot;: 6,
+        &quot;test_modSNR&quot;: 4
+      },
+      &quot;prior_provisional_roles&quot;: {
+        &quot;F32&quot;: &quot;train&quot;,
+        &quot;F33&quot;: &quot;train&quot;,
+        &quot;F34&quot;: &quot;train&quot;,
+        &quot;F35&quot;: &quot;train&quot;,
+        &quot;F37&quot;: &quot;train&quot;,
+        &quot;F38&quot;: &quot;test&quot;,
+        &quot;F39&quot;: &quot;test&quot;,
+        &quot;F40&quot;: &quot;train&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;100-frame candidate&quot;,
+      &quot;status&quot;: &quot;inferred, not a verified embryo ID&quot;,
+      &quot;series&quot;: [
+        &quot;F41&quot;,
+        &quot;F42&quot;,
+        &quot;F43&quot;,
+        &quot;F44&quot;,
+        &quot;F45&quot;,
+        &quot;F46&quot;,
+        &quot;F47&quot;,
+        &quot;F48&quot;,
+        &quot;F49&quot;
+      ],
+      &quot;frames&quot;: 100,
+      &quot;timestamp_range_inclusive&quot;: [
+        50,
+        149
+      ],
+      &quot;image_npy_bytes&quot;: 304066688,
+      &quot;mask_npy_bytes&quot;: 152033408,
+      &quot;archives&quot;: {
+        &quot;train&quot;: 90,
+        &quot;val&quot;: 5,
+        &quot;test_modSNR&quot;: 5
+      },
+      &quot;prior_provisional_roles&quot;: {
+        &quot;F41&quot;: &quot;validation&quot;,
+        &quot;F42&quot;: &quot;train&quot;,
+        &quot;F43&quot;: &quot;train&quot;,
+        &quot;F44&quot;: &quot;train&quot;,
+        &quot;F45&quot;: &quot;train&quot;,
+        &quot;F46&quot;: &quot;train&quot;,
+        &quot;F47&quot;: &quot;test&quot;,
+        &quot;F48&quot;: &quot;train&quot;,
+        &quot;F49&quot;: &quot;test&quot;
+      }
+    }
+  ],
+  &quot;additional_same_size_unassigned&quot;: [
+    &quot;F55&quot;
+  ],
+  &quot;locally_opened_publisher_train_frames&quot;: [
+    &quot;F11_065&quot;,
+    &quot;F16_065&quot;,
+    &quot;F19_065&quot;,
+    &quot;F1_095&quot;,
+    &quot;F22_023&quot;,
+    &quot;F23_035&quot;,
+    &quot;F27_000&quot;,
+    &quot;F2_008&quot;,
+    &quot;H10_015&quot;,
+    &quot;H9_002&quot;,
+    &quot;M3_005&quot;
+  ],
+  &quot;engineering_exposed_series_quarantine&quot;: [
+    &quot;F1&quot;,
+    &quot;F11&quot;,
+    &quot;F16&quot;,
+    &quot;F19&quot;,
+    &quot;F2&quot;,
+    &quot;F22&quot;,
+    &quot;F23&quot;,
+    &quot;F27&quot;,
+    &quot;H10&quot;,
+    &quot;H9&quot;,
+    &quot;M3&quot;
+  ],
+  &quot;old_allocation_unsafe_roles_from_known_exposure&quot;: {
+    &quot;F1&quot;: &quot;validation&quot;,
+    &quot;F11&quot;: &quot;validation&quot;,
+    &quot;F19&quot;: &quot;validation&quot;,
+    &quot;F2&quot;: &quot;validation&quot;,
+    &quot;F22&quot;: &quot;validation&quot;,
+    &quot;F23&quot;: &quot;test&quot;,
+    &quot;F27&quot;: &quot;validation&quot;
+  },
+  &quot;figshare_file_count&quot;: 500,
+  &quot;figshare_nonstandard_array_filenames&quot;: [],
+  &quot;supplement_public_series_mentions_in_text&quot;: [
+    &quot;F1&quot;
+  ],
+  &quot;public_pipeline_repository_files&quot;: [
+    &quot;.gitignore&quot;,
+    &quot;LICENSE&quot;,
+    &quot;README.md&quot;,
+    &quot;_config.yml&quot;,
+    &quot;doc_images/annotatorj_1.jpg&quot;,
+    &quot;doc_images/annotatorj_2.jpg&quot;,
+    &quot;doc_images/annotatorj_3.jpg&quot;,
+    &quot;doc_images/fucci_SOX_stack1.gif&quot;,
+    &quot;doc_images/registration_sigma.jpg&quot;,
+    &quot;doc_images/registration_view.jpg&quot;,
+    &quot;doc_images/segmentation_output.jpg&quot;,
+    &quot;doc_images/track_view.jpg&quot;,
+    &quot;pyproject.toml&quot;,
+    &quot;scripts/config.yaml&quot;,
+    &quot;scripts/runInferenceSD.cmd&quot;,
+    &quot;src/blastospim_download/__init__.py&quot;,
+    &quot;src/blastospim_download/__main__.py&quot;
+  ],
+  &quot;policy&quot;: &quot;Do not split inferred acquisition blocks or use prior provisional assignments as a scientific manifest. Unresolved aliases stay quarantined; no embryo-level independence asserted. No publisher validation/test payload accessed.&quot;,
+  &quot;source_sha256&quot;: {
+    &quot;fresh-inventory.json&quot;: &quot;6aa714f5655c6602df75f57cba3d1b1b22aece2c8c4ab8b9155e388c9dfa2a77&quot;,
+    &quot;site-manifest.json&quot;: &quot;425af3e370b6fa9ed0a6d125f3c2ea5ddcb6c72479f7946a663e2bcc6de6ec43&quot;,
+    &quot;paper.xml&quot;: &quot;b7681b9ff121ed2facf62bd36434d5947131499b77c0549fdfb9f6b93d11856f&quot;,
+    &quot;supplement.pdf&quot;: &quot;c267e38ab636664181162146a5257257346b921a56b8b1ef3b190403a604e9b7&quot;,
+    &quot;supplement.txt&quot;: &quot;caa83fad75fdce32a13bfde78ce85439120151911e288e6f38d6f21b063e333d&quot;,
+    &quot;figshare-files-full.json&quot;: &quot;1dcfa8d32fe29fd08091f9e1542db47d92ff2108631d2289f639e3230a639007&quot;,
+    &quot;code-tree.json&quot;: &quot;f438dcc261d42616dfae84e6eff4950a142eb369d4e350c01d2d513829ee1cb9&quot;,
+    &quot;allocation-v3.json&quot;: &quot;0752d09dcb2656d84265dcbf9535b584f816feb2696a5b536e56dc2ecb4c4fbb&quot;
+  }
+}</pre></section></main></body></html>

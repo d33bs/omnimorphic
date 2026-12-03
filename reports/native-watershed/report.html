@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation report · summary.json</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#e5ecec}
+body{margin:0;padding:clamp(1rem,4vw,3rem);max-width:1100px;line-height:1.5}
+h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:0}svg{width:100%;max-width:620px;height:auto}svg text{fill:#afc1c5}.delta{position:relative;height:.8rem;min-width:5rem;background:linear-gradient(to right,#34434b 49.5%,#afc1c5 49.5%,#afc1c5 50.5%,#34434b 50.5%)}.delta span{position:absolute;height:100%}.positive{background:#77c9bd}.negative{background:#e8ae68}
+section,.notice{background:#17232d;border:1px solid #334551;border-radius:12px;padding:1.25rem;margin:1.25rem 0}
+.notice{border-left:5px solid #e8ae68}.muted,caption{color:#afc1c5}table{border-collapse:collapse;width:100%;text-align:left}
+th,td{border-bottom:1px solid #334551;padding:.55rem;vertical-align:top}th{font-weight:600}.value{font-variant-numeric:tabular-nums}
+.track{height:.8rem;background:#34434b;min-width:8rem;border-radius:1rem}.track span{display:block;height:100%;background:#77c9bd;border-radius:1rem}
+.scroll{overflow-x:auto}pre{white-space:pre-wrap}pre,code,td,th{overflow-wrap:anywhere}p{max-width:75ch}@media(max-width:600px){th,td{padding:.35rem;font-size:.9rem}.track,.delta{min-width:2rem}}
+</style></head><body><main>
+<section><h2>Published snapshot</h2><p>Native-volume watershed and local oracle check (M3_005) — generated 2026-12-02T18:45:28Z, git <code>42993b41bcc44d69ac877657f1c67e98cca89651-dirty</code>.</p><pre>{
+  &quot;slug&quot;: &quot;native-watershed&quot;,
+  &quot;title&quot;: &quot;Native-volume watershed and local oracle check (M3_005)&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-02T18:45:28Z&quot;,
+  &quot;git_revision&quot;: &quot;42993b41bcc44d69ac877657f1c67e98cca89651-dirty&quot;,
+  &quot;command&quot;: [
+    &quot;omnimorphic oracle --image M3_005_image_0001.npy.gz --truth M3_005_masks_0001.npy.gz --image-id M3_005 --specimen-id M3 --full-annotation --voxel-size-um 2 .208 .208 --max-roi-voxels 8000000&quot;
+  ],
+  &quot;config&quot;: {
+    &quot;voxel_size_um_zyx&quot;: &quot;2.0,0.208,0.208&quot;,
+    &quot;max_roi_voxels&quot;: &quot;8000000&quot;,
+    &quot;scope&quot;: &quot;development_only&quot;
+  },
+  &quot;source&quot;: &quot;artifacts/blastospim-native-m3-005/report.json&quot;,
+  &quot;package_version&quot;: &quot;0.0.0.post1.dev1&quot;,
+  &quot;python_version&quot;: &quot;3.12.10&quot;,
+  &quot;kind&quot;: &quot;evaluation&quot;
+}</pre></section><header><p class="muted">Evaluation / static report</p><h1>Native-volume proposal check</h1><p>Input: summary.json<br>SHA-256: <code>f75c8da2cac7ab72988a096983c3bb5d64eb8b04d8db95b91d7b4fa5dbfd7625</code></p></header>
+<aside class="notice"><strong>Engineering only — development pilot. These numbers are not a held-out accuracy result.</strong> E5 is an offline local proposal oracle, not a global theoretical bound and not deployable.</aside>
+<section><h2>Conclusion</h2><p>E5 - E0 is unchanged (+0.000000 PQ).</p></section>
+<section><h2>Method PQ</h2><p>PQ is shown on a 0 to 1 scale. Bar length uses the same scale.</p><table><thead><tr><th>Method</th><th>PQ</th><th>Scale</th></tr></thead><tbody><tr><th scope="row">E0</th><td class="value">0.000000</td><td><div class="track" aria-hidden="true"><span style="width:0.0000%"></span></div></td></tr><tr><th scope="row">E5</th><td class="value">0.000000</td><td><div class="track" aria-hidden="true"><span style="width:0.0000%"></span></div></td></tr></tbody></table></section>
+<section><h2>Paired differences</h2><p>Signed PQ difference. Positive means the first method is higher. Confidence intervals appear only when supplied.</p><table><thead><tr><th>Comparison</th><th>Mean difference</th></tr></thead><tbody><tr><th scope="row">E5 - E0</th><td>+0.000000</td></tr></tbody></table></section>
+<section><h2>Specimen PQ</h2><table><thead><tr><th>Method</th><th>Specimen</th><th>PQ</th></tr></thead><tbody><tr><th scope="row">E0</th><td>M3</td><td>0.000000</td></tr><tr><th scope="row">E5</th><td>M3</td><td>0.000000</td></tr></tbody></table></section><section><h2>Paired specimen differences</h2><p>Signed PQ difference for specimens in both methods. Positive means the first method is higher.</p><table><thead><tr><th>Comparison</th><th>Specimen</th><th>PQ difference</th><th>Centered at zero</th></tr></thead><tbody><tr><th>E5 - E0</th><td>M3</td><td class="value">+0.000000</td><td><div class="delta" aria-hidden="true"><span class="positive" style="left:50.000%;width:0.000%"></span></div></td></tr></tbody></table></section><section><h2>Counts and morphology</h2><p>Per image values from the input. A dash means the field is absent.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Image</th><th scope="col">tp</th><th scope="col">fp</th><th scope="col">fn</th><th scope="col">count error</th><th scope="col">split</th><th scope="col">merge</th><th scope="col">volume error um3</th><th scope="col">diameter error um</th></tr></thead><tbody><tr><th scope="row">E0</th><td>M3_005</td><td>0</td><td>677258</td><td>8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">E5</th><td>M3_005</td><td>0</td><td>677258</td><td>8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div></section><section><h2>Proposals and accepted edits</h2><p>Splits: 1,454 proposed, 0 accepted. Merges: 268,423 proposed, 0 accepted.</p></section><section><h2>Provenance</h2><pre>{
+  &quot;image_id&quot;: &quot;M3_005&quot;,
+  &quot;specimen_id&quot;: &quot;M3&quot;,
+  &quot;shape_zyx&quot;: [
+    76,
+    962,
+    840
+  ],
+  &quot;voxel_size_um_zyx&quot;: [
+    2.0,
+    0.208,
+    0.208
+  ],
+  &quot;source_receipt&quot;: &quot;artifacts/blastospim-source-audit/allocation.json&quot;,
+  &quot;input_sha256&quot;: {
+    &quot;image&quot;: &quot;57d320d4b39f1863aa3c9d890274881d244660968fce2e5413c7bee95a09a89b&quot;,
+    &quot;truth&quot;: &quot;9035f66652183f03c6a867ad33063b04c97c17605da404d852eb09a298836f6f&quot;,
+    &quot;source_receipt&quot;: &quot;9ae88c20c47765abf7ec01b5d9d556b570e55f0291fa35e849369ef38d799040&quot;
+  },
+  &quot;timing_seconds&quot;: {
+    &quot;load&quot;: 0.7851659579901025,
+    &quot;watershed&quot;: 16.223485167021863,
+    &quot;proposal&quot;: 58.600908207998145,
+    &quot;oracle_scoring_reconciliation&quot;: 39.24398916697828,
+    &quot;total&quot;: 114.85354849998839
+  },
+  &quot;roi_policy&quot;: {
+    &quot;requested_max_roi_voxels&quot;: 8000000,
+    &quot;oversize_regions_omitted&quot;: &quot;not counted; generator skips ROIs above cap&quot;
+  }
+}</pre></section>
+</main></body></html>

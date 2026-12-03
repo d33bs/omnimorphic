@@ -1,0 +1,100 @@
+import hashlib
+import json
+
+import numpy as np
+import pytest
+
+from omnimorphic.cli import trigger
+from omnimorphic.smoke import SPACING, fixture
+
+
+def test_cuda_cli_refuses_unapproved_sunk_node(monkeypatch, tmp_path):
+    monkeypatch.setenv("SLURM_JOB_ID", "test")
+    monkeypatch.setenv("SLURMD_NODENAME", "not-approved")
+    output = tmp_path / "must-not-exist"
+    with pytest.raises(SystemExit) as exc:
+        trigger(["demo", "--learned", "--device", "cuda", "--output", str(output)])
+    assert exc.value.code == 2
+    assert not output.exists()
+
+
+def test_train_evaluate_segment_cli_tiny(monkeypatch, tmp_path):
+    torch = pytest.importorskip("torch")
+    from omnimorphic import Omnimorphic
+
+    torch.set_num_threads(1)
+    rows = []
+    for index, split in enumerate(("train", "validation", "test")):
+        image, labels, baseline = fixture(index)
+        files = {}
+        for field, array in (
+            ("image", image),
+            ("labels", labels),
+            ("baseline", baseline),
+        ):
+            path = tmp_path / f"{split}-{field}.npy"
+            np.save(path, array, allow_pickle=False)
+            files[field] = path.name
+        rows.append(
+            {
+                **files,
+                "image_id": split,
+                "specimen_id": split,
+                "split": split,
+                "voxel_size_um": SPACING,
+            }
+        )
+    manifest = tmp_path / "splits.json"
+    manifest.write_text(json.dumps({"baseline_provenance_opt_out": True, "rows": rows}))
+    weights = tmp_path / "pilot.safetensors"
+    trigger(
+        [
+            "train",
+            "--manifest",
+            str(manifest),
+            "--width",
+            "4",
+            "--steps",
+            "1",
+            "--output",
+            str(weights),
+        ]
+    )
+    assert (tmp_path / "pilot.safetensors.training.json").is_file()
+    loaded = Omnimorphic.from_pretrained(weights)
+    assert loaded.weights_checksum == hashlib.sha256(weights.read_bytes()).hexdigest()
+    report = tmp_path / "report.json"
+    trigger(
+        [
+            "evaluate",
+            "--manifest",
+            str(manifest),
+            "--weights",
+            str(weights),
+            "--engineering-only",
+            "--output",
+            str(report),
+        ]
+    )
+    metrics = json.loads(report.read_text())
+    assert set(metrics["test"]["methods"]) == {"E0", "E1", "E2", "E3", "E4", "E5"}
+    output = tmp_path / "segment"
+    trigger(
+        [
+            "segment",
+            "--image",
+            str(tmp_path / "test-image.npy"),
+            "--weights",
+            str(weights),
+            "--initial-labels",
+            str(tmp_path / "test-baseline.npy"),
+            "--voxel-size-um",
+            *map(str, SPACING),
+            "--output",
+            str(output),
+        ]
+    )
+    assert (
+        json.loads((output / "run.json").read_text())["model_weights_checksum"]
+        == loaded.weights_checksum
+    )

@@ -1,0 +1,18 @@
+{
+  "slug": "scorer-training-targets-job69",
+  "title": "Exact scorer training patches for job 69 (16 steps)",
+  "generated_at": "2026-12-03T15:58:01Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "python trace_training_targets.py (mirrors train_bundle scorer loop)"
+  ],
+  "config": {
+    "scope": "engineering_only"
+  },
+  "source": "artifacts/sunk-train-pilot-69-audit/training-targets.json",
+  "source_sha256": "e5fc00728c8242d90be6df6e4c81b5e8f0d3240a30e1df98ef673f9f1a057850",
+  "source_bytes": 13195,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "data"
+}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CPU training sanity run (4 real train volumes, 2 steps)</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#e5ecec}body{margin:0;padding:clamp(1rem,4vw,3rem);max-width:1100px;line-height:1.5}h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:0}section{background:#17232d;border:1px solid #334551;border-radius:12px;padding:1.25rem;margin:1.25rem 0}.muted{color:#afc1c5}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><header><p class="muted">Published snapshot</p><h1>CPU training sanity run (4 real train volumes, 2 steps)</h1></header><section><h2>Run metadata</h2><pre>{
+  &quot;slug&quot;: &quot;train-pilot-receipt&quot;,
+  &quot;title&quot;: &quot;CPU training sanity run (4 real train volumes, 2 steps)&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-02T21:05:15Z&quot;,
+  &quot;git_revision&quot;: &quot;42993b41bcc44d69ac877657f1c67e98cca89651-dirty&quot;,
+  &quot;command&quot;: [
+    &quot;omnimorphic train --manifest artifacts/blastospim-train-pull/splits-train.json --steps 2 --width 4 --output weights.safetensors&quot;
+  ],
+  &quot;config&quot;: {
+    &quot;rows&quot;: &quot;4&quot;,
+    &quot;baseline&quot;: &quot;p99.7 percentile threshold, explicit files&quot;,
+    &quot;validation&quot;: &quot;none&quot;,
+    &quot;scope&quot;: &quot;engineering_sanity&quot;
+  },
+  &quot;source&quot;: &quot;artifacts/blastospim-train-pull/baseline-receipt.json&quot;,
+  &quot;package_version&quot;: &quot;0.0.0.post1.dev1&quot;,
+  &quot;python_version&quot;: &quot;3.12.10&quot;,
+  &quot;kind&quot;: &quot;data&quot;
+}</pre></section><section><h2>Data</h2><pre>{
+  &quot;method&quot;: &quot;gaussian smoothed percentile threshold&quot;,
+  &quot;sigma_zyx&quot;: [
+    0.55,
+    3.0,
+    3.0
+  ],
+  &quot;percentile&quot;: 99.7,
+  &quot;min_voxels&quot;: 500,
+  &quot;max_voxels&quot;: 200000,
+  &quot;note&quot;: &quot;Development config tuned on M3_005/H10_015/H9_002; applied unmodified here.&quot;
+}</pre></section></main></body></html>

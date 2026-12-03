@@ -1,0 +1,1986 @@
+{
+  "seed": 0,
+  "engineering_only": true,
+  "settings": {
+    "E1": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.0
+    },
+    "E2": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.01
+    },
+    "E3": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.0
+    },
+    "E4": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.01
+    },
+    "E5": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.0
+    }
+  },
+  "analytic_renderer": {
+    "foreground": 0.5695472955703735,
+    "background": 0.3763004243373871,
+    "sigma_um": 1.0,
+    "fit_split": "train"
+  },
+  "method_notes": {
+    "E5": "Offline local proposal oracle, not a global theoretical bound.",
+    "precision": "detection_precision_50/75 are fixed-set IoU Jaccard precision, not ranked AP."
+  },
+  "validation": {
+    "methods": {
+      "E0": {
+        "pq": 0.00014932270927806333,
+        "specimen_pq": {
+          "H10_015": 0.00014932270927806333
+        },
+        "images": [
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10_015",
+            "pq": 0.00014932270927806333,
+            "tp": 1,
+            "fp": 8204,
+            "fn": 0,
+            "sum_iou": 0.6126710761678938,
+            "detection_precision_50": 0.0001218769043266301,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 154.97164799999996,
+            "diameter_error_um": 12.75884073895324,
+            "count_error": 8204,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 8204,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E1": {
+        "pq": 0.0002076412779807478,
+        "specimen_pq": {
+          "H10_015": 0.0002076412779807478
+        },
+        "images": [
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10_015",
+            "pq": 0.0002076412779807478,
+            "tp": 1,
+            "fp": 5899,
+            "fn": 0,
+            "sum_iou": 0.6126455906821964,
+            "detection_precision_50": 0.00016949152542372882,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 154.88512000000014,
+            "diameter_error_um": 14.311501721390915,
+            "count_error": 5899,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 5899,
+            "split": 0,
+            "merge": 2305
+          }
+        ]
+      },
+      "E2": {
+        "pq": 0.00014932270927806333,
+        "specimen_pq": {
+          "H10_015": 0.00014932270927806333
+        },
+        "images": [
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10_015",
+            "pq": 0.00014932270927806333,
+            "tp": 1,
+            "fp": 8204,
+            "fn": 0,
+            "sum_iou": 0.6126710761678938,
+            "detection_precision_50": 0.0001218769043266301,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 154.97164799999996,
+            "diameter_error_um": 12.75884073895324,
+            "count_error": 8204,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 8204,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E3": {
+        "pq": 0.00014932270927806333,
+        "specimen_pq": {
+          "H10_015": 0.00014932270927806333
+        },
+        "images": [
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10_015",
+            "pq": 0.00014932270927806333,
+            "tp": 1,
+            "fp": 8204,
+            "fn": 0,
+            "sum_iou": 0.6126710761678938,
+            "detection_precision_50": 0.0001218769043266301,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 154.97164799999996,
+            "diameter_error_um": 12.75884073895324,
+            "count_error": 8204,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 8204,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E4": {
+        "pq": 0.00014932270927806333,
+        "specimen_pq": {
+          "H10_015": 0.00014932270927806333
+        },
+        "images": [
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10_015",
+            "pq": 0.00014932270927806333,
+            "tp": 1,
+            "fp": 8204,
+            "fn": 0,
+            "sum_iou": 0.6126710761678938,
+            "detection_precision_50": 0.0001218769043266301,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 154.97164799999996,
+            "diameter_error_um": 12.75884073895324,
+            "count_error": 8204,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 8204,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E5": {
+        "pq": 0.00015160742159915774,
+        "specimen_pq": {
+          "H10_015": 0.00015160742159915774
+        },
+        "images": [
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10_015",
+            "pq": 0.00015160742159915774,
+            "tp": 1,
+            "fp": 8080,
+            "fn": 0,
+            "sum_iou": 0.6126455906821964,
+            "detection_precision_50": 0.00012374706100730108,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 154.88512000000014,
+            "diameter_error_um": 12.75884073895324,
+            "count_error": 8080,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 8080,
+            "split": 0,
+            "merge": 124
+          }
+        ]
+      }
+    },
+    "paired": {
+      "E4_minus_E2": {
+        "mean": 0.0,
+        "bootstrap_95_ci": null
+      },
+      "E4_minus_E0": {
+        "mean": 0.0,
+        "bootstrap_95_ci": null
+      }
+    },
+    "error_enrichment_auroc": null,
+    "risk_coverage": [
+      {
+        "coverage": 0.00019774569903104609,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.00039549139806209217,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0005932370970931383,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0007909827961241843,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0009887284951552303,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0011864741941862765,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0013842198932173225,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0015819655922483687,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0017797112912794147,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0019774569903104606,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.002175202689341507,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.002372948388372553,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.002570694087403599,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.002768439786434645,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.002966185485465691,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0031639311844967374,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.003361676883527783,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0035594225825588293,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0037571682815898755,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.003954913980620921,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.004152659679651968,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.004350405378683014,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.004548151077714059,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.004745896776745106,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.004943642475776152,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.005141388174807198,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.005339133873838244,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.00553687957286929,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.005734625271900337,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.005932370970931382,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.006130116669962428,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.006327862368993475,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0065256080680245205,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.006723353767055566,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.006921099466086613,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.007118845165117659,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.007316590864148704,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.007514336563179751,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.007712082262210797,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.007909827961241843,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.008107573660272888,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.008305319359303936,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.008503065058334982,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.008700810757366027,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.008898556456397073,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.009096302155428119,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.009294047854459166,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.009491793553490212,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.009689539252521258,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.009887284951552304,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01008503065058335,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.010282776349614395,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.010480522048645443,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.010678267747676488,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.010876013446707534,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01107375914573858,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.011271504844769626,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.011469250543800673,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.011666996242831719,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.011864741941862765,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01206248764089381,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.012260233339924856,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.012457979038955902,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01265572473798695,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.012853470437017995,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.013051216136049041,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.013248961835080087,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.013446707534111133,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01364445323314218,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.013842198932173226,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.014039944631204272,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.014237690330235317,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.014435436029266363,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.014633181728297409,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.014830927427328456,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.015028673126359502,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.015226418825390548,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.015424164524421594,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01562191022345264,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.015819655922483685,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.016017401621514733,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.016215147320545777,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.016412893019576824,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01661063871860787,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.016808384417638916,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.017006130116669963,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.017203875815701007,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.017401621514732055,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.017599367213763102,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.017797112912794146,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.017994858611825194,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.018192604310856238,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.018390350009887285,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.018588095708918333,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.018785841407949377,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.018983587106980424,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.019181332806011468,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.019379078505042516,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01957682420407356,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.019774569903104607,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.019972315602135655,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0201700613011667,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.020367807000197746,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02056555269922879,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.020763298398259838,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.020961044097290885,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02115878979632193,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.021356535495352977,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02155428119438402,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02175202689341507,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.021949772592446116,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02214751829147716,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.022345263990508207,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02254300968953925,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0227407553885703,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.022938501087601346,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02313624678663239,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.023333992485663438,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.023531738184694482,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02372948388372553,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.023927229582756573,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02412497528178762,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02432272098081867,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.024520466679849712,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02471821237888076,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.024915958077911804,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02511370377694285,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0253114494759739,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.025509195175004943,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02570694087403599,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.025904686573067034,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.026102432272098082,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02630017797112913,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.026497923670160173,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02669566936919122,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.026893415068222265,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.027091160767253313,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02728890646628436,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.027486652165315404,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02768439786434645,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.027882143563377496,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.028079889262408543,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.028277634961439587,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.028475380660470635,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.028673126359501682,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.028870872058532726,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.029068617757563774,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.029266363456594818,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.029464109155625865,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.029661854854656913,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.029859600553687957,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.030057346252719004,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.030255091951750048,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.030452837650781096,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.030650583349812143,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.030848329048843187,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.031046074747874235,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03124382044690528,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03144156614593632,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03163931184496737,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03183705754399842,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.032034803243029465,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03223254894206051,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03243029464109155,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0326280403401226,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03282578603915365,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.033023531738184696,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03322127743721574,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.033419023136246784,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03361676883527783,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03381451453430888,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.034012260233339926,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.034210005932370974,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.034407751631402014,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03460549733043306,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03480324302946411,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03500098872849516,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.035198734427526204,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.035396480126557245,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03559422582558829,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03579197152461934,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03598971722365039,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.036187462922681435,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.036385208621712475,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03658295432074352,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03678070001977457,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03697844571880562,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.037176191417836665,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.037373937116867706,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03757168281589875,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0377694285149298,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03796717421396085,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03816491991299189,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.038362665612022936,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.038560411311053984,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03875815701008503,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03895590270911608,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03915364840814712,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03935139410717817,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.039549139806209214,
+        "error_rate": 1.0
+      }
+    ],
+    "risk_coverage_total_count": 5057,
+    "risk_coverage_truncated": true
+  },
+  "test": {
+    "methods": {
+      "E0": {
+        "pq": 0.0003272278552749374,
+        "specimen_pq": {
+          "H9_002": 0.0003272278552749374
+        },
+        "images": [
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9_002",
+            "pq": 0.0003272278552749374,
+            "tp": 1,
+            "fp": 3887,
+            "fn": 0,
+            "sum_iou": 0.6362945645821158,
+            "detection_precision_50": 0.000257201646090535,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 296.53145599999993,
+            "diameter_error_um": 8.927014261818456,
+            "count_error": 3887,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 3887,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E1": {
+        "pq": 0.00038514369146166116,
+        "specimen_pq": {
+          "H9_002": 0.00038514369146166116
+        },
+        "images": [
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9_002",
+            "pq": 0.00038514369146166116,
+            "tp": 1,
+            "fp": 3302,
+            "fn": 0,
+            "sum_iou": 0.6362573782946642,
+            "detection_precision_50": 0.0003027550711474417,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 296.4449280000001,
+            "diameter_error_um": 8.927014261818456,
+            "count_error": 3302,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 3302,
+            "split": 0,
+            "merge": 585
+          }
+        ]
+      },
+      "E2": {
+        "pq": 0.0003272278552749374,
+        "specimen_pq": {
+          "H9_002": 0.0003272278552749374
+        },
+        "images": [
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9_002",
+            "pq": 0.0003272278552749374,
+            "tp": 1,
+            "fp": 3887,
+            "fn": 0,
+            "sum_iou": 0.6362945645821158,
+            "detection_precision_50": 0.000257201646090535,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 296.53145599999993,
+            "diameter_error_um": 8.927014261818456,
+            "count_error": 3887,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 3887,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E3": {
+        "pq": 0.0003272278552749374,
+        "specimen_pq": {
+          "H9_002": 0.0003272278552749374
+        },
+        "images": [
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9_002",
+            "pq": 0.0003272278552749374,
+            "tp": 1,
+            "fp": 3887,
+            "fn": 0,
+            "sum_iou": 0.6362945645821158,
+            "detection_precision_50": 0.000257201646090535,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 296.53145599999993,
+            "diameter_error_um": 8.927014261818456,
+            "count_error": 3887,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 3887,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E4": {
+        "pq": 0.0003272278552749374,
+        "specimen_pq": {
+          "H9_002": 0.0003272278552749374
+        },
+        "images": [
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9_002",
+            "pq": 0.0003272278552749374,
+            "tp": 1,
+            "fp": 3887,
+            "fn": 0,
+            "sum_iou": 0.6362945645821158,
+            "detection_precision_50": 0.000257201646090535,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 296.53145599999993,
+            "diameter_error_um": 8.927014261818456,
+            "count_error": 3887,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 3887,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E5": {
+        "pq": 0.00033207587593667235,
+        "specimen_pq": {
+          "H9_002": 0.00033207587593667235
+        },
+        "images": [
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9_002",
+            "pq": 0.00033207587593667235,
+            "tp": 1,
+            "fp": 3830,
+            "fn": 0,
+            "sum_iou": 0.6362573782946642,
+            "detection_precision_50": 0.00026102845210127906,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 296.4449280000001,
+            "diameter_error_um": 8.927014261818456,
+            "count_error": 3830,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 3830,
+            "split": 0,
+            "merge": 57
+          }
+        ]
+      }
+    },
+    "paired": {
+      "E4_minus_E2": {
+        "mean": 0.0,
+        "bootstrap_95_ci": null
+      },
+      "E4_minus_E0": {
+        "mean": 0.0,
+        "bootstrap_95_ci": null
+      }
+    },
+    "error_enrichment_auroc": null,
+    "risk_coverage": [
+      {
+        "coverage": 0.0006901311249137336,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0013802622498274672,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.002070393374741201,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0027605244996549345,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.003450655624568668,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.004140786749482402,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.004830917874396135,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.005521048999309869,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.006211180124223602,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.006901311249137336,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.00759144237405107,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.008281573498964804,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.008971704623878536,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.00966183574879227,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.010351966873706004,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.011042097998619738,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.011732229123533472,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.012422360248447204,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.013112491373360938,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.013802622498274672,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.014492753623188406,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01518288474810214,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.015873015873015872,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.016563146997929608,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01725327812284334,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.017943409247757072,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.018633540372670808,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.01932367149758454,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.020013802622498276,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.020703933747412008,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.02139406487232574,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.022084195997239476,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.022774327122153208,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.023464458247066944,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.024154589371980676,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.024844720496894408,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.025534851621808144,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.026224982746721876,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.026915113871635612,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.027605244996549344,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.028295376121463076,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.028985507246376812,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.029675638371290544,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03036576949620428,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.031055900621118012,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.031746031746031744,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03243616287094548,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.033126293995859216,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.033816425120772944,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03450655624568668,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.035196687370600416,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.035886818495514144,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03657694962042788,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.037267080745341616,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03795721187025535,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03864734299516908,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.039337474120082816,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04002760524499655,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04071773636991028,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.041407867494824016,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04209799861973775,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04278812974465148,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.043478260869565216,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04416839199447895,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04485852311939269,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.045548654244306416,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04623878536922015,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04692891649413389,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.047619047619047616,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04830917874396135,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.04899930986887509,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.049689440993788817,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05037957211870255,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05106970324361629,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.051759834368530024,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05244996549344375,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05314009661835749,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.053830227743271224,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05452035886818495,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05521048999309869,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.055900621118012424,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05659075224292615,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05728088336783989,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.057971014492753624,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05866114561766736,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05935127674258109,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.060041407867494824,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06073153899240856,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06142167011732229,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.062111801242236024,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06280193236714976,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06349206349206349,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06418219461697723,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06487232574189096,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06556245686680469,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06625258799171843,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06694271911663216,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06763285024154589,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06832298136645963,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06901311249137336,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06970324361628709,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07039337474120083,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07108350586611456,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07177363699102829,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07246376811594203,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07315389924085576,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0738440303657695,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07453416149068323,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07522429261559696,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0759144237405107,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07660455486542443,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07729468599033816,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0779848171152519,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07867494824016563,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07936507936507936,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0800552104899931,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08074534161490683,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08143547273982056,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0821256038647343,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08281573498964803,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08350586611456176,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0841959972394755,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08488612836438923,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08557625948930296,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0862663906142167,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08695652173913043,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08764665286404417,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0883367839889579,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08902691511387163,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08971704623878538,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0904071773636991,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09109730848861283,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09178743961352658,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0924775707384403,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09316770186335403,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09385783298826778,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0945479641131815,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09523809523809523,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09592822636300898,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0966183574879227,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09730848861283643,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09799861973775018,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.0986887508626639,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09937888198757763,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10006901311249138,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1007591442374051,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10144927536231885,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10213940648723258,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1028295376121463,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10351966873706005,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10420979986197378,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1048999309868875,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10559006211180125,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10628019323671498,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1069703243616287,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10766045548654245,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10835058661145618,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1090407177363699,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10973084886128365,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11042097998619738,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1111111111111111,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11180124223602485,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11249137336093858,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1131815044858523,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11387163561076605,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11456176673567978,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11525189786059352,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11594202898550725,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11663216011042098,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11732229123533472,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11801242236024845,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11870255348516218,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11939268461007592,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12008281573498965,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12077294685990338,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12146307798481712,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12215320910973085,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12284334023464458,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12353347135955832,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12422360248447205,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12491373360938578,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12560386473429952,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12629399585921325,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12698412698412698,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1276742581090407,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12836438923395446,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1290545203588682,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12974465148378192,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13043478260869565,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13112491373360938,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1318150448585231,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13250517598343686,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1331953071083506,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13388543823326432,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13457556935817805,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13526570048309178,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13595583160800553,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13664596273291926,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.137336093857833,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13802622498274672,
+        "error_rate": 1.0
+      }
+    ],
+    "risk_coverage_total_count": 1449,
+    "risk_coverage_truncated": true
+  }
+}

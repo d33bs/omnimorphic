@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPU training receipt (job 69: 4 train volumes, 16 steps, width 4)</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#e5ecec}body{margin:0;padding:clamp(1rem,4vw,3rem);max-width:1100px;line-height:1.5}h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:0}section{background:#17232d;border:1px solid #334551;border-radius:12px;padding:1.25rem;margin:1.25rem 0}.muted{color:#afc1c5}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><header><p class="muted">Published snapshot</p><h1>GPU training receipt (job 69: 4 train volumes, 16 steps, width 4)</h1></header><section><h2>Run metadata</h2><pre>{
+  &quot;slug&quot;: &quot;gpu-training-job69&quot;,
+  &quot;title&quot;: &quot;GPU training receipt (job 69: 4 train volumes, 16 steps, width 4)&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-03T15:57:59Z&quot;,
+  &quot;git_revision&quot;: &quot;42993b41bcc44d69ac877657f1c67e98cca89651-dirty&quot;,
+  &quot;command&quot;: [
+    &quot;omnimorphic train --device cuda --manifest data/train.json --steps 16 --width 4 --seed 0&quot;
+  ],
+  &quot;config&quot;: {
+    &quot;scope&quot;: &quot;engineering_only&quot;,
+    &quot;seed&quot;: &quot;0&quot;,
+    &quot;steps&quot;: &quot;16&quot;,
+    &quot;width&quot;: &quot;4&quot;
+  },
+  &quot;source&quot;: &quot;artifacts/sunk-train-pilot-69/verified-training.json&quot;,
+  &quot;package_version&quot;: &quot;0.0.0.post1.dev1&quot;,
+  &quot;python_version&quot;: &quot;3.12.10&quot;,
+  &quot;kind&quot;: &quot;data&quot;
+}</pre></section><section><h2>Data</h2><pre>{
+  &quot;engineering_only&quot;: true,
+  &quot;job_id&quot;: &quot;69&quot;,
+  &quot;node&quot;: &quot;b300-135-019&quot;,
+  &quot;receipt&quot;: {
+    &quot;manifest_sha256&quot;: &quot;98fb4dcd3cafb77b5596346991b6c7fdbac95467a83cbc7a3c05125a2f322429&quot;,
+    &quot;seed&quot;: 0,
+    &quot;steps&quot;: 16,
+    &quot;width&quot;: 4,
+    &quot;device&quot;: &quot;cuda&quot;,
+    &quot;train_volumes&quot;: 4,
+    &quot;validation_volumes&quot;: 1
+  },
+  &quot;optimizer_steps&quot;: {
+    &quot;renderer&quot;: 16,
+    &quot;direct&quot;: 16,
+    &quot;predictive&quot;: 16
+  },
+  &quot;provenance&quot;: {
+    &quot;real_baseline&quot;: 607,
+    &quot;clean&quot;: 8,
+    &quot;synthetic&quot;: 41
+  },
+  &quot;weights_sha256&quot;: &quot;cca897f69330d5b053a6d6d16cd34c3269c22b8179db95ba1cec57e06422367e&quot;,
+  &quot;renderer_development_l1&quot;: {
+    &quot;learned_l1&quot;: 0.17658700048923492,
+    &quot;analytic_l1&quot;: 0.18932393689950308
+  },
+  &quot;renderer_selected&quot;: &quot;learned&quot;
+}</pre></section></main></body></html>

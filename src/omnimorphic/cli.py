@@ -1,0 +1,207 @@
+"""Command-line entry points for prediction and controlled experiments."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from . import Omnimorphic
+from .baseline import watershed_labels
+from .data import load_manifest, prepare_image, read_volume
+
+
+def _segment(args):
+    options = {}
+    for name in ("threshold", "ambiguity_margin"):
+        if getattr(args, name) is not None:
+            options[name] = getattr(args, name)
+    if args.weights:
+        model = Omnimorphic.from_pretrained(
+            args.weights,
+            method=args.method or "predictive",
+            device=args.device,
+            **options,
+        )
+    else:
+        model = Omnimorphic(method=args.method or "analytic", **options)
+    if args.device != "cpu" and model.method == "analytic":
+        raise ValueError(
+            "Analytic segmentation runs on CPU; use learned weights for CUDA"
+        )
+    image = read_volume(args.image, array_path=args.image_array)
+    baseline = (
+        read_volume(args.initial_labels, array_path=args.labels_array)
+        if args.initial_labels
+        else None
+    )
+    result = model.predict(
+        image,
+        axes=args.axes,
+        voxel_size_um=args.voxel_size_um,
+        initial_labels=baseline,
+        image_id=args.image_id,
+        input_uri=str(args.image),
+        baseline_identity=args.baseline_identity,
+        include_evidence=args.evidence,
+    )
+    return result.save(args.output)
+
+
+def _train(args):
+    from .learning import TrainingVolume, train_bundle
+
+    receipt = args.output.with_name(args.output.name + ".training.json")
+    if args.output.exists() or receipt.exists():
+        raise FileExistsError(args.output)
+    rows = load_manifest(args.manifest)
+    volumes = {"train": [], "validation": []}
+    for row in rows:
+        if row.split not in volumes:
+            continue
+        image, reference, baseline, valid = row.load()
+        if reference is None:
+            raise ValueError(f"Reference labels required for {row.image_id}")
+        _, normalized, spacing, _ = prepare_image(
+            image, voxel_size_um=row.voxel_size_um
+        )
+        if baseline is None:
+            baseline = watershed_labels(normalized, spacing)
+        volumes[row.split].append(
+            TrainingVolume(normalized, reference, baseline, spacing, valid)
+        )
+    bundle = train_bundle(
+        volumes["train"],
+        validation=volumes["validation"],
+        device=args.device,
+        steps=args.steps,
+        width=args.width,
+        seed=args.seed,
+        checkpoint=args.checkpoint,
+        checkpoint_interval=args.checkpoint_interval,
+        resume=args.resume,
+    )
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    bundle.save(args.output)
+    with args.manifest.open("rb") as stream:
+        manifest_sha = hashlib.file_digest(stream, "sha256").hexdigest()
+    with receipt.open("x") as stream:
+        json.dump(
+            {
+                "manifest_sha256": manifest_sha,
+                "seed": args.seed,
+                "steps": args.steps,
+                "width": args.width,
+                "device": args.device,
+                "train_volumes": len(volumes["train"]),
+                "validation_volumes": len(volumes["validation"]),
+            },
+            stream,
+            indent=2,
+        )
+        stream.write("\n")
+    return args.output
+
+
+def _evaluate(args):
+    from .benchmark import run_benchmark
+    from .learning import LearnedBundle
+
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    bundle = LearnedBundle.load(args.weights, device=args.device)
+    report = run_benchmark(
+        args.manifest, bundle, seed=args.seed, engineering_only=args.engineering_only
+    )
+    with args.output.open("x") as stream:
+        json.dump(report, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+    return args.output
+
+
+def _demo(args):
+    from .smoke import run_smoke
+
+    return run_smoke(args.output, device=args.device, learned=args.learned)
+
+
+def _parser():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    segment = commands.add_parser(
+        "segment", help="Refine a complete 3D fluorescence volume"
+    )
+    segment.add_argument("--image", required=True, type=Path)
+    segment.add_argument("--image-array", help="Explicit Zarr array path")
+    segment.add_argument("--initial-labels", type=Path)
+    segment.add_argument("--labels-array", help="Explicit Zarr labels array path")
+    segment.add_argument("--baseline-identity")
+    segment.add_argument("--image-id")
+    segment.add_argument("--axes", default="ZYX", choices=("ZYX",))
+    segment.add_argument(
+        "--voxel-size-um", nargs=3, type=float, metavar=("Z", "Y", "X")
+    )
+    segment.add_argument("--weights", type=Path)
+    segment.add_argument("--method", choices=("analytic", "direct", "predictive"))
+    segment.add_argument("--threshold", type=float)
+    segment.add_argument("--ambiguity-margin", type=float)
+    segment.add_argument("--evidence", action="store_true")
+    segment.set_defaults(run=_segment)
+    train = commands.add_parser(
+        "train", help="Train the renderer and two matched rankers"
+    )
+    train.add_argument("--manifest", required=True, type=Path)
+    train.add_argument(
+        "--steps", type=int, required=True, help="Maximum steps per training stage"
+    )
+    train.add_argument("--width", type=int, default=96)
+    train.add_argument("--seed", type=int, default=0)
+    train.add_argument("--checkpoint", type=Path)
+    train.add_argument(
+        "--checkpoint-interval",
+        type=int,
+        default=1,
+        help="Checkpoint every N optimizer steps",
+    )
+    train.add_argument(
+        "--resume", action="store_true", help="Resume a trusted local checkpoint"
+    )
+    train.set_defaults(run=_train)
+    evaluate = commands.add_parser(
+        "evaluate", help="Run the controlled E0-E5 comparison"
+    )
+    evaluate.add_argument("--manifest", required=True, type=Path)
+    evaluate.add_argument("--weights", required=True, type=Path)
+    evaluate.add_argument("--seed", type=int, default=0)
+    evaluate.add_argument("--engineering-only", action="store_true")
+    evaluate.set_defaults(run=_evaluate)
+    demo = commands.add_parser("demo", help="Run a tiny synthetic end-to-end example")
+    demo.add_argument(
+        "--learned",
+        action="store_true",
+        help="Also train and reload smoke-only weights",
+    )
+    demo.set_defaults(run=_demo)
+    for command in (segment, train, evaluate, demo):
+        command.add_argument(
+            "--output", required=True, type=Path, help="A new output path"
+        )
+        command.add_argument("--device", default="cpu", choices=("cpu", "cuda"))
+    return parser
+
+
+def trigger(argv=None):
+    """Run the Omnimorphic CLI."""
+    parser = _parser()
+    args = parser.parse_args(argv)
+    try:
+        if args.device == "cuda":
+            from .smoke import require_sunk_cuda
+
+            require_sunk_cuda()
+        print(args.run(args))
+    except (OSError, ValueError, RuntimeError, ImportError) as exc:
+        parser.exit(2, f"omnimorphic: {exc}\n")
+
+
+if __name__ == "__main__":
+    trigger()

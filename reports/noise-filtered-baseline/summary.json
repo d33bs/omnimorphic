@@ -1,0 +1,144 @@
+{
+  "kind": "native_volume_baseline_probe",
+  "engineering_only": true,
+  "test": {
+    "methods": {
+      "E0": {
+        "pq": 0.2761777163804458,
+        "specimen_pq": {
+          "M3": 0.0,
+          "H10": 0.8285331491413375,
+          "H9": 0.0
+        },
+        "images": [
+          {
+            "image_id": "M3_005",
+            "specimen_id": "M3",
+            "pq": 0.0,
+            "tp": 0,
+            "fp": 115,
+            "fn": 8,
+            "sum_iou": 0.0,
+            "detection_precision_50": 0.0,
+            "detection_precision_75": 0.0,
+            "split": 0,
+            "merge": 0,
+            "threshold": 118.580810546875,
+            "proposal_regions": 128,
+            "elapsed_seconds": 2.133922499953769
+          },
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10",
+            "pq": 0.8285331491413375,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 6.6282651931307,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.75,
+            "split": 0,
+            "merge": 0,
+            "threshold": 123.38273620605469,
+            "proposal_regions": 8,
+            "elapsed_seconds": 1.6104254579986446
+          },
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9",
+            "pq": 0.0,
+            "tp": 0,
+            "fp": 135,
+            "fn": 8,
+            "sum_iou": 0.0,
+            "detection_precision_50": 0.0,
+            "detection_precision_75": 0.0,
+            "split": 0,
+            "merge": 0,
+            "threshold": 117.96296691894531,
+            "proposal_regions": 160,
+            "elapsed_seconds": 1.7261105840443633
+          }
+        ]
+      },
+      "E5": {
+        "pq": 0.2761777163804458,
+        "specimen_pq": {
+          "M3": 0.0,
+          "H10": 0.8285331491413375,
+          "H9": 0.0
+        },
+        "images": [
+          {
+            "image_id": "M3_005",
+            "specimen_id": "M3",
+            "pq": 0.0,
+            "tp": 0,
+            "fp": 115,
+            "fn": 8,
+            "sum_iou": 0.0,
+            "detection_precision_50": 0.0,
+            "detection_precision_75": 0.0,
+            "split": 0,
+            "merge": 0,
+            "threshold": 118.580810546875,
+            "proposal_regions": 128,
+            "elapsed_seconds": 2.4730084170005284
+          },
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10",
+            "pq": 0.8285331491413375,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 6.6282651931307,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.75,
+            "split": 0,
+            "merge": 0,
+            "threshold": 123.38273620605469,
+            "proposal_regions": 8,
+            "elapsed_seconds": 2.0984677500091493
+          },
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9",
+            "pq": 0.0,
+            "tp": 0,
+            "fp": 135,
+            "fn": 8,
+            "sum_iou": 0.0,
+            "detection_precision_50": 0.0,
+            "detection_precision_75": 0.0,
+            "split": 0,
+            "merge": 0,
+            "threshold": 117.96296691894531,
+            "proposal_regions": 160,
+            "elapsed_seconds": 1.960380417003762
+          }
+        ]
+      }
+    },
+    "paired": {
+      "E5_minus_E0": {
+        "mean": 0.0
+      }
+    }
+  },
+  "provenance": {
+    "scope": "Previously exposed development embryos only; same parameters for all; not held-out.",
+    "baseline": "Gaussian (0.55,3,3) voxels; sampled Otsu; 6-connected; 500–120,000 voxels",
+    "voxel_size_um_zyx": [
+      2.0,
+      0.208,
+      0.208
+    ],
+    "frames": [
+      "M3_005",
+      "H10_015",
+      "H9_002"
+    ],
+    "confidence_interval": "Not reported for an exploratory, three-embryo comparison."
+  }
+}

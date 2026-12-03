@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local datasets and generated experiment results
+/artifacts/
+/runs/
+/pilot/
+/src/omnimorphic/_version.py

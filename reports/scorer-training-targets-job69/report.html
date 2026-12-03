@@ -1,0 +1,701 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exact scorer training patches for job 69 (16 steps)</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#e5ecec}body{margin:0;padding:clamp(1rem,4vw,3rem);max-width:1100px;line-height:1.5}h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:0}section{background:#17232d;border:1px solid #334551;border-radius:12px;padding:1.25rem;margin:1.25rem 0}.muted{color:#afc1c5}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><header><p class="muted">Published snapshot</p><h1>Exact scorer training patches for job 69 (16 steps)</h1></header><section><h2>Run metadata</h2><pre>{
+  &quot;slug&quot;: &quot;scorer-training-targets-job69&quot;,
+  &quot;title&quot;: &quot;Exact scorer training patches for job 69 (16 steps)&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-03T15:58:01Z&quot;,
+  &quot;git_revision&quot;: &quot;42993b41bcc44d69ac877657f1c67e98cca89651-dirty&quot;,
+  &quot;command&quot;: [
+    &quot;python trace_training_targets.py (mirrors train_bundle scorer loop)&quot;
+  ],
+  &quot;config&quot;: {
+    &quot;scope&quot;: &quot;engineering_only&quot;
+  },
+  &quot;source&quot;: &quot;artifacts/sunk-train-pilot-69-audit/training-targets.json&quot;,
+  &quot;package_version&quot;: &quot;0.0.0.post1.dev1&quot;,
+  &quot;python_version&quot;: &quot;3.12.10&quot;,
+  &quot;kind&quot;: &quot;data&quot;
+}</pre></section><section><h2>Data</h2><pre>{
+  &quot;scope&quot;: &quot;Exact scorer training patches for job 69 (16 steps; direct and predictive scorers see identical patches)&quot;,
+  &quot;steps&quot;: 16,
+  &quot;counts&quot;: {
+    &quot;delete_worse&quot;: 5,
+    &quot;provenance_real_baseline&quot;: 14,
+    &quot;keep_best_or_tied&quot;: 5,
+    &quot;single_candidate&quot;: 1,
+    &quot;delete_tied&quot;: 3,
+    &quot;provenance_clean&quot;: 1,
+    &quot;delete_better&quot;: 5,
+    &quot;provenance_synthetic&quot;: 1
+  },
+  &quot;patches&quot;: [
+    {
+      &quot;step&quot;: 0,
+      &quot;frame&quot;: &quot;F1_095&quot;,
+      &quot;patches_available&quot;: 40,
+      &quot;patch_index&quot;: 0,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.19889795904197927,
+        0.1328862431523039,
+        0.20300393897169475,
+        0.20309182693957892,
+        0.22945995383399392,
+        0.1411916333493229
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;grow-z&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;grow&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 6,
+      &quot;delete_minus_keep&quot;: -0.05770632569265638
+    },
+    {
+      &quot;step&quot;: 1,
+      &quot;frame&quot;: &quot;F11_065&quot;,
+      &quot;patches_available&quot;: 7,
+      &quot;patch_index&quot;: 1,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;keep_is_best&quot;: true,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: 0.0
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;frame&quot;: &quot;F22_023&quot;,
+      &quot;patches_available&quot;: 29,
+      &quot;patch_index&quot;: 2,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.2532866616959273,
+        0.14727863525588952,
+        0.25487745463201084,
+        0.25490312410482086,
+        0.25336507897409966,
+        0.16364292806209946,
+        0.3561985304568275
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;split&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;split&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: -0.08964373363382783
+    },
+    {
+      &quot;step&quot;: 3,
+      &quot;frame&quot;: &quot;F23_035&quot;,
+      &quot;patches_available&quot;: 34,
+      &quot;patch_index&quot;: 3,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.22329049658892589,
+        0.0,
+        0.23005936914379302,
+        0.22827655436351088,
+        0.2672135866436384,
+        0.0,
+        0.16906745461758388
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;grow-z&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;grow&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: -0.22329049658892589
+    },
+    {
+      &quot;step&quot;: 4,
+      &quot;frame&quot;: &quot;F1_095&quot;,
+      &quot;patches_available&quot;: 40,
+      &quot;patch_index&quot;: 4,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.3782856007955254,
+        0.27302698790289376
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;merge&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;merge&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;keep&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;keep&quot;
+      ],
+      &quot;keep_is_best&quot;: true,
+      &quot;n_candidates&quot;: 2
+    },
+    {
+      &quot;step&quot;: 5,
+      &quot;frame&quot;: &quot;F11_065&quot;,
+      &quot;patches_available&quot;: 7,
+      &quot;patch_index&quot;: 5,
+      &quot;provenance&quot;: &quot;clean&quot;,
+      &quot;qualities&quot;: [
+        1.0
+      ],
+      &quot;actions&quot;: [
+        null
+      ],
+      &quot;candidate_ids&quot;: [
+        null
+      ],
+      &quot;best_ids&quot;: [
+        null
+      ],
+      &quot;best_actions&quot;: [
+        null
+      ],
+      &quot;keep_is_best&quot;: true,
+      &quot;n_candidates&quot;: 1
+    },
+    {
+      &quot;step&quot;: 6,
+      &quot;frame&quot;: &quot;F22_023&quot;,
+      &quot;patches_available&quot;: 29,
+      &quot;patch_index&quot;: 6,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.15719719719719719,
+        0.15719719719719719,
+        0.15719719719719719,
+        0.15719719719719719,
+        0.3043314801584575,
+        0.17684684684684684,
+        0.14147747747747746
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;grow-z&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;grow&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: 0.01964964964964966
+    },
+    {
+      &quot;step&quot;: 7,
+      &quot;frame&quot;: &quot;F23_035&quot;,
+      &quot;patches_available&quot;: 34,
+      &quot;patch_index&quot;: 7,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.2741209310701904,
+        0.0,
+        0.29054023761488457,
+        0.2855570035500831,
+        0.319680436477007,
+        0.0,
+        0.0
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;grow-z&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;grow&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: -0.2741209310701904
+    },
+    {
+      &quot;step&quot;: 8,
+      &quot;frame&quot;: &quot;F1_095&quot;,
+      &quot;patches_available&quot;: 40,
+      &quot;patch_index&quot;: 8,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.06982413372801671,
+        0.06982413372801671,
+        0.06982413372801671,
+        0.06982413372801671,
+        0.06982413372801671,
+        0.0739314357120177,
+        0.06614917932127899
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;delete&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;delete&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: 0.0041073019840009856
+    },
+    {
+      &quot;step&quot;: 9,
+      &quot;frame&quot;: &quot;F11_065&quot;,
+      &quot;patches_available&quot;: 7,
+      &quot;patch_index&quot;: 2,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.8837209302325582,
+        0.7159084221058207,
+        0.8856531822411088,
+        0.8854504686433714,
+        0.7772593175914717,
+        0.0
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;grow-x&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;grow&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 6,
+      &quot;delete_minus_keep&quot;: -0.8837209302325582
+    },
+    {
+      &quot;step&quot;: 10,
+      &quot;frame&quot;: &quot;F22_023&quot;,
+      &quot;patches_available&quot;: 29,
+      &quot;patch_index&quot;: 10,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.1811391223155929,
+        0.1811391223155929,
+        0.1811391223155929,
+        0.1811391223155929,
+        0.1811391223155929,
+        0.21736694677871146,
+        0.15526210484193675
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;delete&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;delete&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: 0.03622782446311856
+    },
+    {
+      &quot;step&quot;: 11,
+      &quot;frame&quot;: &quot;F23_035&quot;,
+      &quot;patches_available&quot;: 34,
+      &quot;patch_index&quot;: 11,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.14772727272727273,
+        0.14772727272727273,
+        0.14772727272727273,
+        0.14772727272727273,
+        0.14772727272727273,
+        0.16883116883116883,
+        0.13131313131313133
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;delete&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;delete&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: 0.021103896103896097
+    },
+    {
+      &quot;step&quot;: 12,
+      &quot;frame&quot;: &quot;F1_095&quot;,
+      &quot;patches_available&quot;: 40,
+      &quot;patch_index&quot;: 12,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.2612755466774212,
+        0.2612755466774212,
+        0.2612755466774212,
+        0.2612755466774212,
+        0.2612755466774212,
+        0.27664469648197537,
+        0.24752420211545165
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;delete&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;delete&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: 0.015369149804554172
+    },
+    {
+      &quot;step&quot;: 13,
+      &quot;frame&quot;: &quot;F11_065&quot;,
+      &quot;patches_available&quot;: 7,
+      &quot;patch_index&quot;: 6,
+      &quot;provenance&quot;: &quot;synthetic&quot;,
+      &quot;qualities&quot;: [
+        1.0,
+        0.7264174409247202,
+        0.9797161697247706,
+        0.983551116739581,
+        0.7853309892332264,
+        0.0,
+        0.5384934279513254
+      ],
+      &quot;actions&quot;: [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      &quot;candidate_ids&quot;: [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      &quot;best_ids&quot;: [
+        null
+      ],
+      &quot;best_actions&quot;: [
+        null
+      ],
+      &quot;keep_is_best&quot;: true,
+      &quot;n_candidates&quot;: 7
+    },
+    {
+      &quot;step&quot;: 14,
+      &quot;frame&quot;: &quot;F22_023&quot;,
+      &quot;patches_available&quot;: 29,
+      &quot;patch_index&quot;: 14,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;keep_is_best&quot;: true,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: 0.0
+    },
+    {
+      &quot;step&quot;: 15,
+      &quot;frame&quot;: &quot;F23_035&quot;,
+      &quot;patches_available&quot;: 34,
+      &quot;patch_index&quot;: 15,
+      &quot;provenance&quot;: &quot;real_baseline&quot;,
+      &quot;qualities&quot;: [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.6750258531540848,
+        0.0,
+        0.0
+      ],
+      &quot;actions&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;grow&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;candidate_ids&quot;: [
+        &quot;keep&quot;,
+        &quot;erode&quot;,
+        &quot;grow-x&quot;,
+        &quot;grow-y&quot;,
+        &quot;grow-z&quot;,
+        &quot;delete&quot;,
+        &quot;split&quot;
+      ],
+      &quot;best_ids&quot;: [
+        &quot;grow-z&quot;
+      ],
+      &quot;best_actions&quot;: [
+        &quot;grow&quot;
+      ],
+      &quot;keep_is_best&quot;: false,
+      &quot;n_candidates&quot;: 7,
+      &quot;delete_minus_keep&quot;: 0.0
+    }
+  ]
+}</pre></section></main></body></html>

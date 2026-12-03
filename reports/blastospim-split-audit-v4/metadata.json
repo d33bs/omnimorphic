@@ -1,0 +1,19 @@
+{
+  "slug": "blastospim-split-audit-v4",
+  "title": "BlastoSPIM split audit (public metadata only; embryo-level split unresolved)",
+  "generated_at": "2026-12-03T15:58:00Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "python split_audit.py (public metadata; no validation/test payload opened)"
+  ],
+  "config": {
+    "scientific_manifest_ready": "false",
+    "embryo_disjoint": "unproven"
+  },
+  "source": "artifacts/sunk-train-pilot-69-audit/split-audit.json",
+  "source_sha256": "c1303c75c2ced51cc063d4e3209c2549c0e348ff5b9f298b545de96ebaedd254",
+  "source_bytes": 5020,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "data"
+}

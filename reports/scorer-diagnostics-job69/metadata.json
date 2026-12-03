@@ -1,0 +1,19 @@
+{
+  "slug": "scorer-diagnostics-job69",
+  "title": "Why learned scoring did not beat the baseline (job 69 diagnostics)",
+  "generated_at": "2026-12-03T15:57:59Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "python diagnose.py (replay of job 69 weights; native H9_002 uses archived CUDA scores)"
+  ],
+  "config": {
+    "scope": "development_only",
+    "zero_gate_figures": "retrospective diagnostics, not tuned settings"
+  },
+  "source": "artifacts/sunk-train-pilot-69-audit/failure-diagnostics.json",
+  "source_sha256": "268d50f5c1a50292c6e92114c7a588d426141f27380edc31062f1385461b6b57",
+  "source_bytes": 67218,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "data"
+}

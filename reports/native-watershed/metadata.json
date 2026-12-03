@@ -1,0 +1,20 @@
+{
+  "slug": "native-watershed",
+  "title": "Native-volume watershed and local oracle check (M3_005)",
+  "generated_at": "2026-12-02T18:45:28Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "omnimorphic oracle --image M3_005_image_0001.npy.gz --truth M3_005_masks_0001.npy.gz --image-id M3_005 --specimen-id M3 --full-annotation --voxel-size-um 2 .208 .208 --max-roi-voxels 8000000"
+  ],
+  "config": {
+    "voxel_size_um_zyx": "2.0,0.208,0.208",
+    "max_roi_voxels": "8000000",
+    "scope": "development_only"
+  },
+  "source": "artifacts/blastospim-native-m3-005/report.json",
+  "source_sha256": "21b9b29d0bafbeacea38473ace1e26444a371320e5579e721f715500a6cc1f8e",
+  "source_bytes": 381964156,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}

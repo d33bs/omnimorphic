@@ -1,0 +1,30 @@
+{
+  "engineering_only": true,
+  "job_id": "69",
+  "node": "b300-135-019",
+  "receipt": {
+    "manifest_sha256": "98fb4dcd3cafb77b5596346991b6c7fdbac95467a83cbc7a3c05125a2f322429",
+    "seed": 0,
+    "steps": 16,
+    "width": 4,
+    "device": "cuda",
+    "train_volumes": 4,
+    "validation_volumes": 1
+  },
+  "optimizer_steps": {
+    "renderer": 16,
+    "direct": 16,
+    "predictive": 16
+  },
+  "provenance": {
+    "real_baseline": 607,
+    "clean": 8,
+    "synthetic": 41
+  },
+  "weights_sha256": "cca897f69330d5b053a6d6d16cd34c3269c22b8179db95ba1cec57e06422367e",
+  "renderer_development_l1": {
+    "learned_l1": 0.17658700048923492,
+    "analytic_l1": 0.18932393689950308
+  },
+  "renderer_selected": "learned"
+}

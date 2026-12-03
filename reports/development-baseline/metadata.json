@@ -1,0 +1,21 @@
+{
+  "slug": "development-baseline",
+  "title": "Percentile baseline and boundary-edit oracle (3 development volumes)",
+  "generated_at": "2026-12-02T20:37:25Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "python scripts/development_baseline_probe.py --pairs artifacts/blastospim-pilot --sigma 0.55 3 3 --percentile 99.7 --min-voxels 500 --max-voxels 200000"
+  ],
+  "config": {
+    "percentile": "99.7",
+    "gaussian_sigma_zyx": "0.55,3,3",
+    "proposals": "keep,split,merge,delete,grow,erode",
+    "scope": "development_only"
+  },
+  "source": "artifacts/blastospim-source-audit/percentile-997-boundary.json",
+  "source_sha256": "2574246ced05175fea11fde724b51a617183ae1e20ba4e33da633802b38df13c",
+  "source_bytes": 4721,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}

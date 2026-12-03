@@ -1,0 +1,23 @@
+{
+  "slug": "gpu-development-eval-job69",
+  "title": "E0-E5 development comparison on one B300 (job 69; 2 development crops, not held out)",
+  "generated_at": "2026-12-03T15:57:58Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "omnimorphic evaluate --device cuda --engineering-only --manifest data/dev-benchmark.json --weights weights.safetensors --seed 0"
+  ],
+  "config": {
+    "scope": "development_only",
+    "split_roles": "role labels on development frames, not publisher splits",
+    "seed": "0",
+    "scorer_steps": "16",
+    "width": "4",
+    "n_images_per_role": "1"
+  },
+  "source": "artifacts/sunk-train-pilot-69/development-metrics.json",
+  "source_sha256": "cdaf6f9da8581d544fcc43da71cb9e2275309b606bf0381cec25a67e18f8131a",
+  "source_bytes": 11347,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}

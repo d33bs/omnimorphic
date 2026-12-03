@@ -1,0 +1,35 @@
+---
+name: tests
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: "0.13.10"
+      - name: Check the base install
+        env:
+          UV_PYTHON: ${{ matrix.python-version }}
+        run: |
+          uv lock --check
+          uv run --locked --group reader poe pipeline
+          uv build
+      - name: Test learning on CPU
+        if: runner.os == 'macOS' && matrix.python-version == '3.12'
+        run: uv run --locked --extra learning --group reader pytest

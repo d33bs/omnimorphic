@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation report · summary.json</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#e5ecec}
+body{margin:0;padding:clamp(1rem,4vw,3rem);max-width:1100px;line-height:1.5}
+h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:0}svg{width:100%;max-width:620px;height:auto}svg text{fill:#afc1c5}.delta{position:relative;height:.8rem;min-width:5rem;background:linear-gradient(to right,#34434b 49.5%,#afc1c5 49.5%,#afc1c5 50.5%,#34434b 50.5%)}.delta span{position:absolute;height:100%}.positive{background:#77c9bd}.negative{background:#e8ae68}
+section,.notice{background:#17232d;border:1px solid #334551;border-radius:12px;padding:1.25rem;margin:1.25rem 0}
+.notice{border-left:5px solid #e8ae68}.muted,caption{color:#afc1c5}table{border-collapse:collapse;width:100%;text-align:left}
+th,td{border-bottom:1px solid #334551;padding:.55rem;vertical-align:top}th{font-weight:600}.value{font-variant-numeric:tabular-nums}
+.track{height:.8rem;background:#34434b;min-width:8rem;border-radius:1rem}.track span{display:block;height:100%;background:#77c9bd;border-radius:1rem}
+.scroll{overflow-x:auto}pre{white-space:pre-wrap}pre,code,td,th{overflow-wrap:anywhere}p{max-width:75ch}@media(max-width:600px){th,td{padding:.35rem;font-size:.9rem}.track,.delta{min-width:2rem}}
+</style></head><body><main>
+<section><h2>Published snapshot</h2><p>Noise-filtered baseline probe (3 development volumes) — generated 2026-12-02T18:45:29Z, git <code>42993b41bcc44d69ac877657f1c67e98cca89651-dirty</code>.</p><pre>{
+  &quot;slug&quot;: &quot;noise-filtered-baseline&quot;,
+  &quot;title&quot;: &quot;Noise-filtered baseline probe (3 development volumes)&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-02T18:45:29Z&quot;,
+  &quot;git_revision&quot;: &quot;42993b41bcc44d69ac877657f1c67e98cca89651-dirty&quot;,
+  &quot;command&quot;: [
+    &quot;python scripts/development_baseline_probe.py --pairs artifacts/blastospim-pilot --output noise-filtered-baseline.json&quot;
+  ],
+  &quot;config&quot;: {
+    &quot;frames&quot;: &quot;M3_005,H10_015,H9_002&quot;,
+    &quot;gaussian_sigma_zyx&quot;: &quot;0.55,3,3&quot;,
+    &quot;scope&quot;: &quot;development_only&quot;
+  },
+  &quot;source&quot;: &quot;artifacts/blastospim-source-audit/noise-filtered-baseline.json&quot;,
+  &quot;package_version&quot;: &quot;0.0.0.post1.dev1&quot;,
+  &quot;python_version&quot;: &quot;3.12.10&quot;,
+  &quot;kind&quot;: &quot;evaluation&quot;
+}</pre></section><header><p class="muted">Evaluation / static report</p><h1>Noise-filtered baseline probe</h1><p>Input: summary.json<br>SHA-256: <code>e532d0a81dae8d1041708e8b69803599e261641335fde6a4a22fa7faecb2e0d3</code></p></header>
+<aside class="notice"><strong>Engineering only — development pilot. These numbers are not a held-out accuracy result.</strong> E5 is an offline local proposal oracle, not a global theoretical bound and not deployable.</aside>
+<section><h2>Conclusion</h2><p>E5 - E0 is unchanged (+0.000000 PQ).</p></section>
+<section><h2>Method PQ</h2><p>PQ is shown on a 0 to 1 scale. Bar length uses the same scale.</p><table><thead><tr><th>Method</th><th>PQ</th><th>Scale</th></tr></thead><tbody><tr><th scope="row">E0</th><td class="value">0.276178</td><td><div class="track" aria-hidden="true"><span style="width:27.6178%"></span></div></td></tr><tr><th scope="row">E5</th><td class="value">0.276178</td><td><div class="track" aria-hidden="true"><span style="width:27.6178%"></span></div></td></tr></tbody></table></section>
+<section><h2>Paired differences</h2><p>Signed PQ difference. Positive means the first method is higher. Confidence intervals appear only when supplied.</p><table><thead><tr><th>Comparison</th><th>Mean difference</th></tr></thead><tbody><tr><th scope="row">E5 - E0</th><td>+0.000000</td></tr></tbody></table></section>
+<section><h2>Specimen PQ</h2><table><thead><tr><th>Method</th><th>Specimen</th><th>PQ</th></tr></thead><tbody><tr><th scope="row">E0</th><td>H10</td><td>0.828533</td></tr><tr><th scope="row">E0</th><td>H9</td><td>0.000000</td></tr><tr><th scope="row">E0</th><td>M3</td><td>0.000000</td></tr><tr><th scope="row">E5</th><td>H10</td><td>0.828533</td></tr><tr><th scope="row">E5</th><td>H9</td><td>0.000000</td></tr><tr><th scope="row">E5</th><td>M3</td><td>0.000000</td></tr></tbody></table></section><section><h2>Paired specimen differences</h2><p>Signed PQ difference for specimens in both methods. Positive means the first method is higher.</p><table><thead><tr><th>Comparison</th><th>Specimen</th><th>PQ difference</th><th>Centered at zero</th></tr></thead><tbody><tr><th>E5 - E0</th><td>H10</td><td class="value">+0.000000</td><td><div class="delta" aria-hidden="true"><span class="positive" style="left:50.000%;width:0.000%"></span></div></td></tr><tr><th>E5 - E0</th><td>H9</td><td class="value">+0.000000</td><td><div class="delta" aria-hidden="true"><span class="positive" style="left:50.000%;width:0.000%"></span></div></td></tr><tr><th>E5 - E0</th><td>M3</td><td class="value">+0.000000</td><td><div class="delta" aria-hidden="true"><span class="positive" style="left:50.000%;width:0.000%"></span></div></td></tr></tbody></table></section><section><h2>Counts and morphology</h2><p>Per image values from the input. A dash means the field is absent.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Image</th><th scope="col">tp</th><th scope="col">fp</th><th scope="col">fn</th><th scope="col">count error</th><th scope="col">split</th><th scope="col">merge</th><th scope="col">volume error um3</th><th scope="col">diameter error um</th></tr></thead><tbody><tr><th scope="row">E0</th><td>M3_005</td><td>0</td><td>115</td><td>8</td><td>—</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">E0</th><td>H10_015</td><td>8</td><td>0</td><td>0</td><td>—</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">E0</th><td>H9_002</td><td>0</td><td>135</td><td>8</td><td>—</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">E5</th><td>M3_005</td><td>0</td><td>115</td><td>8</td><td>—</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">E5</th><td>H10_015</td><td>8</td><td>0</td><td>0</td><td>—</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">E5</th><td>H9_002</td><td>0</td><td>135</td><td>8</td><td>—</td><td>0</td><td>0</td><td>—</td><td>—</td></tr></tbody></table></div></section><section><h2>Provenance</h2><pre>{
+  &quot;scope&quot;: &quot;Previously exposed development embryos only; same parameters for all; not held-out.&quot;,
+  &quot;baseline&quot;: &quot;Gaussian (0.55,3,3) voxels; sampled Otsu; 6-connected; 500–120,000 voxels&quot;,
+  &quot;voxel_size_um_zyx&quot;: [
+    2.0,
+    0.208,
+    0.208
+  ],
+  &quot;frames&quot;: [
+    &quot;M3_005&quot;,
+    &quot;H10_015&quot;,
+    &quot;H9_002&quot;
+  ],
+  &quot;confidence_interval&quot;: &quot;Not reported for an exploratory, three-embryo comparison.&quot;
+}</pre></section>
+</main></body></html>

@@ -1,0 +1,11 @@
+# Model card: Omnimorphic prototype
+
+**Status:** Experimental. The program can produce smoke-only weights from synthetic data. These weights do not establish accuracy on microscopy data and are not a pretrained release.
+
+**Intended use:** Research on 3D, single-channel fluorescence images with nuclear instance labels, specifically local refinement of a supplied segmentation or internal watershed. Not for clinical or diagnostic use, tracking, multichannel prediction, or general cellular morphology modeling.
+
+**Inputs and outputs:** Complete finite grayscale ZYX image, optional aligned uint32-compatible labels and `(z, y, x)` voxel spacing in micrometers. The output includes a chosen label volume, object measurements, alternative local masks and decision reasons. With evidence enabled, predicted observations and signed residuals are model outputs, not microscope acquisitions. Hypothesis scores and candidate ranges are not calibrated uncertainty estimates.
+
+**Training and comparisons:** Train the observation renderer, select learned or analytic rendering on validation, freeze that renderer, and then train matched rankers from the same candidate pool. The direct ranker gets zero auxiliary channels; the predictive ranker receives the rendered patch and residual channels. The controlled comparison includes no refinement, a heuristic, direct and predictive scoring, analytic rendering, and an offline local candidate oracle. Test specimens must not be used to adjust settings. Normalization uses per-image intensity percentiles; no parameters are fitted per candidate.
+
+**Limitations:** The generator can omit the correct shape. Large ROIs may not be proposed. It proposes local splits, merges, deletions, and bounded one-axis boundary growth or one-voxel erosion, with one reconciliation pass. Boundary edits are coarse and are not a general boundary displacement model. The uncertainty is conditional on candidates actually generated. Full inputs and alternatives are in memory. Baseline and renderer behavior depend on imaging and spacing assumptions. Scientific performance, exposure to external baseline weights, out-of-domain behavior, runtime at native scale, and the proposed improvement over direct scoring remain unverified. The present benchmark does not report confidence-ranked AP, sphericity, or complete rejected-edit morphology statistics.

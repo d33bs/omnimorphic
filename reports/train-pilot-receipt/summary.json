@@ -1,0 +1,12 @@
+{
+  "method": "gaussian smoothed percentile threshold",
+  "sigma_zyx": [
+    0.55,
+    3.0,
+    3.0
+  ],
+  "percentile": 99.7,
+  "min_voxels": 500,
+  "max_voxels": 200000,
+  "note": "Development config tuned on M3_005/H10_015/H9_002; applied unmodified here."
+}

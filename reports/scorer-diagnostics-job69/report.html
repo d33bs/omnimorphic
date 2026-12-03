@@ -1,0 +1,2172 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why learned scoring did not beat the baseline (job 69 diagnostics)</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#e5ecec}body{margin:0;padding:clamp(1rem,4vw,3rem);max-width:1100px;line-height:1.5}h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:0}section{background:#17232d;border:1px solid #334551;border-radius:12px;padding:1.25rem;margin:1.25rem 0}.muted{color:#afc1c5}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><header><p class="muted">Published snapshot</p><h1>Why learned scoring did not beat the baseline (job 69 diagnostics)</h1></header><section><h2>Run metadata</h2><pre>{
+  &quot;slug&quot;: &quot;scorer-diagnostics-job69&quot;,
+  &quot;title&quot;: &quot;Why learned scoring did not beat the baseline (job 69 diagnostics)&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-03T15:57:59Z&quot;,
+  &quot;git_revision&quot;: &quot;42993b41bcc44d69ac877657f1c67e98cca89651-dirty&quot;,
+  &quot;command&quot;: [
+    &quot;python diagnose.py (replay of job 69 weights; native H9_002 uses archived CUDA scores)&quot;
+  ],
+  &quot;config&quot;: {
+    &quot;scope&quot;: &quot;development_only&quot;,
+    &quot;zero_gate_figures&quot;: &quot;retrospective diagnostics, not tuned settings&quot;
+  },
+  &quot;source&quot;: &quot;artifacts/sunk-train-pilot-69-audit/failure-diagnostics.json&quot;,
+  &quot;package_version&quot;: &quot;0.0.0.post1.dev1&quot;,
+  &quot;python_version&quot;: &quot;3.12.10&quot;,
+  &quot;kind&quot;: &quot;data&quot;
+}</pre></section><section><h2>Data</h2><pre>{
+  &quot;scope&quot;: &quot;development rows only; CPU replay of job 69 saved CUDA weights; zero-gate figures are retrospective diagnostics, not tuned settings&quot;,
+  &quot;frames&quot;: {
+    &quot;H10_015&quot;: {
+      &quot;metrics&quot;: {
+        &quot;direct&quot;: {
+          &quot;settings&quot;: {
+            &quot;threshold&quot;: 0.0,
+            &quot;ambiguity_margin&quot;: 0.1
+          },
+          &quot;baseline&quot;: {
+            &quot;pq&quot;: 0.8349569752575738,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 6.679655802060591,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.875
+          },
+          &quot;selected&quot;: {
+            &quot;pq&quot;: 0.35569587222992805,
+            &quot;tp&quot;: 2,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 6,
+            &quot;sum_iou&quot;: 1.7784793611496403,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 1.0
+          },
+          &quot;zero_gates&quot;: {
+            &quot;pq&quot;: 0.0,
+            &quot;tp&quot;: 0,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 8,
+            &quot;sum_iou&quot;: 0.0,
+            &quot;detection_precision_50&quot;: 0.0,
+            &quot;detection_precision_75&quot;: 0.0
+          },
+          &quot;local_oracle&quot;: {
+            &quot;pq&quot;: 0.8641594770068395,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 6.913275816054716,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 1.0
+          },
+          &quot;edits&quot;: 6,
+          &quot;zero_gate_edits&quot;: 8,
+          &quot;oracle_edits&quot;: 4,
+          &quot;decisions&quot;: {
+            &quot;ambiguity&quot;: 2,
+            &quot;accepted&quot;: 6
+          },
+          &quot;rank_better_in_oracle_regions&quot;: 0,
+          &quot;oracle_regions&quot;: 4
+        },
+        &quot;predictive&quot;: {
+          &quot;settings&quot;: {
+            &quot;threshold&quot;: 0.0,
+            &quot;ambiguity_margin&quot;: 0.01
+          },
+          &quot;baseline&quot;: {
+            &quot;pq&quot;: 0.8349569752575738,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 6.679655802060591,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.875
+          },
+          &quot;selected&quot;: {
+            &quot;pq&quot;: 0.8349569752575738,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 6.679655802060591,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.875
+          },
+          &quot;zero_gates&quot;: {
+            &quot;pq&quot;: 0.7145235630703926,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 5.71618850456314,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.375
+          },
+          &quot;local_oracle&quot;: {
+            &quot;pq&quot;: 0.8641594770068395,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 6.913275816054716,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 1.0
+          },
+          &quot;edits&quot;: 0,
+          &quot;zero_gate_edits&quot;: 8,
+          &quot;oracle_edits&quot;: 4,
+          &quot;decisions&quot;: {
+            &quot;ambiguity&quot;: 8
+          },
+          &quot;rank_better_in_oracle_regions&quot;: 2,
+          &quot;oracle_regions&quot;: 4
+        }
+      },
+      &quot;regions&quot;: {
+        &quot;direct&quot;: [
+          {
+            &quot;region&quot;: &quot;r1&quot;,
+            &quot;keep_pq&quot;: 0.8946692357096981,
+            &quot;top&quot;: &quot;r1:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.8946692357096981,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.1506839245557785,
+            &quot;gap_over_runner_up&quot;: 0.09877662360668182,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r1:keep&quot;,
+                &quot;quality&quot;: 0.8946692357096981,
+                &quot;score&quot;: 0.1724841147661209
+              },
+              {
+                &quot;id&quot;: &quot;r1:erode&quot;,
+                &quot;quality&quot;: 0.631166871049901,
+                &quot;score&quot;: 0.12300737202167511
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-x&quot;,
+                &quot;quality&quot;: 0.8709436777321895,
+                &quot;score&quot;: 0.17833541333675385
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-y&quot;,
+                &quot;quality&quot;: 0.8702407092845009,
+                &quot;score&quot;: 0.17832939326763153
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-z&quot;,
+                &quot;quality&quot;: 0.6387014794421081,
+                &quot;score&quot;: 0.2243914157152176
+              },
+              {
+                &quot;id&quot;: &quot;r1:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3231680393218994
+              },
+              {
+                &quot;id&quot;: &quot;r1:split&quot;,
+                &quot;quality&quot;: 0.4050111700030663,
+                &quot;score&quot;: 0.1734277755022049
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r2&quot;,
+            &quot;keep_pq&quot;: 0.8838101254399422,
+            &quot;top&quot;: &quot;r2:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.8838101254399422,
+            &quot;oracle_pq_delta&quot;: 0.01672138556992875,
+            &quot;gain_over_keep&quot;: 0.1330883651971817,
+            &quot;gap_over_runner_up&quot;: 0.08450080454349518,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r2:keep&quot;,
+                &quot;quality&quot;: 0.8838101254399422,
+                &quot;score&quot;: 0.1761287897825241
+              },
+              {
+                &quot;id&quot;: &quot;r2:erode&quot;,
+                &quot;quality&quot;: 0.5644842637261659,
+                &quot;score&quot;: 0.12820546329021454
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-x&quot;,
+                &quot;quality&quot;: 0.8929586219144025,
+                &quot;score&quot;: 0.18381424248218536
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-y&quot;,
+                &quot;quality&quot;: 0.9005315110098709,
+                &quot;score&quot;: 0.18274228274822235
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-z&quot;,
+                &quot;quality&quot;: 0.7526634339716136,
+                &quot;score&quot;: 0.22471635043621063
+              },
+              {
+                &quot;id&quot;: &quot;r2:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3092171549797058
+              },
+              {
+                &quot;id&quot;: &quot;r2:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.17726947367191315
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r3&quot;,
+            &quot;keep_pq&quot;: 0.6730278486630423,
+            &quot;top&quot;: &quot;r3:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.6730278486630423,
+            &quot;oracle_pq_delta&quot;: 0.14750692146637,
+            &quot;gain_over_keep&quot;: 0.1672370284795761,
+            &quot;gap_over_runner_up&quot;: 0.1250990480184555,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r3:keep&quot;,
+                &quot;quality&quot;: 0.6730278486630423,
+                &quot;score&quot;: 0.12594641745090485
+              },
+              {
+                &quot;id&quot;: &quot;r3:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.08644144237041473
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-x&quot;,
+                &quot;quality&quot;: 0.7088565580571997,
+                &quot;score&quot;: 0.13295231759548187
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-y&quot;,
+                &quot;quality&quot;: 0.7014974857711223,
+                &quot;score&quot;: 0.1319451779127121
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-z&quot;,
+                &quot;quality&quot;: 0.8205347701294123,
+                &quot;score&quot;: 0.16808439791202545
+              },
+              {
+                &quot;id&quot;: &quot;r3:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.29318344593048096
+              },
+              {
+                &quot;id&quot;: &quot;r3:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.1270422488451004
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r4&quot;,
+            &quot;keep_pq&quot;: 0.8725316903186707,
+            &quot;top&quot;: &quot;r4:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.8725316903186707,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.16094191372394562,
+            &quot;gap_over_runner_up&quot;: 0.1125592440366745,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r4:keep&quot;,
+                &quot;quality&quot;: 0.8725316903186707,
+                &quot;score&quot;: 0.15602706372737885
+              },
+              {
+                &quot;id&quot;: &quot;r4:erode&quot;,
+                &quot;quality&quot;: 0.5972903657448706,
+                &quot;score&quot;: 0.10967431962490082
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-x&quot;,
+                &quot;quality&quot;: 0.857674600842394,
+                &quot;score&quot;: 0.16221652925014496
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-y&quot;,
+                &quot;quality&quot;: 0.8546916364349446,
+                &quot;score&quot;: 0.16134320199489594
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-z&quot;,
+                &quot;quality&quot;: 0.6313798272539082,
+                &quot;score&quot;: 0.20440973341464996
+              },
+              {
+                &quot;id&quot;: &quot;r4:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.31696897745132446
+              },
+              {
+                &quot;id&quot;: &quot;r4:split&quot;,
+                &quot;quality&quot;: 0.45925925925925926,
+                &quot;score&quot;: 0.15680967271327972
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r5&quot;,
+            &quot;keep_pq&quot;: 0.8641966002035355,
+            &quot;top&quot;: &quot;r5:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.8641966002035355,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.18402530252933502,
+            &quot;gap_over_runner_up&quot;: 0.14901699125766754,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r5:keep&quot;,
+                &quot;quality&quot;: 0.8641966002035355,
+                &quot;score&quot;: 0.17874132096767426
+              },
+              {
+                &quot;id&quot;: &quot;r5:erode&quot;,
+                &quot;quality&quot;: 0.7418517572972513,
+                &quot;score&quot;: 0.14465872943401337
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-x&quot;,
+                &quot;quality&quot;: 0.8335988991091475,
+                &quot;score&quot;: 0.18508000671863556
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-y&quot;,
+                &quot;quality&quot;: 0.8344279545701948,
+                &quot;score&quot;: 0.18465380370616913
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-z&quot;,
+                &quot;quality&quot;: 0.6584955196621197,
+                &quot;score&quot;: 0.21374963223934174
+              },
+              {
+                &quot;id&quot;: &quot;r5:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3627666234970093
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r6&quot;,
+            &quot;keep_pq&quot;: 0.874504429543341,
+            &quot;top&quot;: &quot;r6:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.874504429543341,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.15794144570827484,
+            &quot;gap_over_runner_up&quot;: 0.1107652336359024,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r6:keep&quot;,
+                &quot;quality&quot;: 0.874504429543341,
+                &quot;score&quot;: 0.15704698860645294
+              },
+              {
+                &quot;id&quot;: &quot;r6:erode&quot;,
+                &quot;quality&quot;: 0.5579457263399136,
+                &quot;score&quot;: 0.11192895472049713
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-x&quot;,
+                &quot;quality&quot;: 0.8678001719361925,
+                &quot;score&quot;: 0.1628790944814682
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-y&quot;,
+                &quot;quality&quot;: 0.8683732925780877,
+                &quot;score&quot;: 0.16285355389118195
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-z&quot;,
+                &quot;quality&quot;: 0.6852850262382287,
+                &quot;score&quot;: 0.20422320067882538
+              },
+              {
+                &quot;id&quot;: &quot;r6:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3149884343147278
+              },
+              {
+                &quot;id&quot;: &quot;r6:split&quot;,
+                &quot;quality&quot;: 0.4512948621866933,
+                &quot;score&quot;: 0.15797318518161774
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r7&quot;,
+            &quot;keep_pq&quot;: 0.754538536797478,
+            &quot;top&quot;: &quot;r7:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.754538536797478,
+            &quot;oracle_pq_delta&quot;: 0.0524259896798106,
+            &quot;gain_over_keep&quot;: 0.16852496564388275,
+            &quot;gap_over_runner_up&quot;: 0.12850938737392426,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r7:keep&quot;,
+                &quot;quality&quot;: 0.754538536797478,
+                &quot;score&quot;: 0.13181163370609283
+              },
+              {
+                &quot;id&quot;: &quot;r7:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.09371455013751984
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-x&quot;,
+                &quot;quality&quot;: 0.7870635994587281,
+                &quot;score&quot;: 0.13796214759349823
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-y&quot;,
+                &quot;quality&quot;: 0.7830438781583077,
+                &quot;score&quot;: 0.13744796812534332
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-z&quot;,
+                &quot;quality&quot;: 0.8069645264772886,
+                &quot;score&quot;: 0.17182721197605133
+              },
+              {
+                &quot;id&quot;: &quot;r7:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3003365993499756
+              },
+              {
+                &quot;id&quot;: &quot;r7:split&quot;,
+                &quot;quality&quot;: 0.363969454571838,
+                &quot;score&quot;: 0.13261346518993378
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r8&quot;,
+            &quot;keep_pq&quot;: 0.8693540553666829,
+            &quot;top&quot;: &quot;r8:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.8693540553666829,
+            &quot;oracle_pq_delta&quot;: 0.01746192468223562,
+            &quot;gain_over_keep&quot;: 0.14783979952335358,
+            &quot;gap_over_runner_up&quot;: 0.10048337280750275,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r8:keep&quot;,
+                &quot;quality&quot;: 0.8693540553666829,
+                &quot;score&quot;: 0.15973620116710663
+              },
+              {
+                &quot;id&quot;: &quot;r8:erode&quot;,
+                &quot;quality&quot;: 0.5366697987240987,
+                &quot;score&quot;: 0.11381347477436066
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-x&quot;,
+                &quot;quality&quot;: 0.8868159800489185,
+                &quot;score&quot;: 0.1670389026403427
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-y&quot;,
+                &quot;quality&quot;: 0.8783382789317508,
+                &quot;score&quot;: 0.16594092547893524
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-z&quot;,
+                &quot;quality&quot;: 0.7287295927941453,
+                &quot;score&quot;: 0.20709262788295746
+              },
+              {
+                &quot;id&quot;: &quot;r8:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3075760006904602
+              },
+              {
+                &quot;id&quot;: &quot;r8:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.16112764179706573
+              }
+            ]
+          }
+        ],
+        &quot;predictive&quot;: [
+          {
+            &quot;region&quot;: &quot;r1&quot;,
+            &quot;keep_pq&quot;: 0.8946692357096981,
+            &quot;top&quot;: &quot;r1:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.25596775626759005,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.00719083845615387,
+            &quot;gap_over_runner_up&quot;: 0.005678683519363403,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r1:keep&quot;,
+                &quot;quality&quot;: 0.8946692357096981,
+                &quot;score&quot;: 0.2067106068134308
+              },
+              {
+                &quot;id&quot;: &quot;r1:erode&quot;,
+                &quot;quality&quot;: 0.631166871049901,
+                &quot;score&quot;: 0.1962876319885254
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-x&quot;,
+                &quot;quality&quot;: 0.8709436777321895,
+                &quot;score&quot;: 0.20822276175022125
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-y&quot;,
+                &quot;quality&quot;: 0.8702407092845009,
+                &quot;score&quot;: 0.20822235941886902
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-z&quot;,
+                &quot;quality&quot;: 0.6387014794421081,
+                &quot;score&quot;: 0.21390144526958466
+              },
+              {
+                &quot;id&quot;: &quot;r1:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10211503505706787
+              },
+              {
+                &quot;id&quot;: &quot;r1:split&quot;,
+                &quot;quality&quot;: 0.4050111700030663,
+                &quot;score&quot;: 0.2067113220691681
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r2&quot;,
+            &quot;keep_pq&quot;: 0.8838101254399422,
+            &quot;top&quot;: &quot;r2:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.13114669146832858,
+            &quot;oracle_pq_delta&quot;: 0.01672138556992875,
+            &quot;gain_over_keep&quot;: 0.006007850170135498,
+            &quot;gap_over_runner_up&quot;: 0.0041100382804870605,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r2:keep&quot;,
+                &quot;quality&quot;: 0.8838101254399422,
+                &quot;score&quot;: 0.20913279056549072
+              },
+              {
+                &quot;id&quot;: &quot;r2:erode&quot;,
+                &quot;quality&quot;: 0.5644842637261659,
+                &quot;score&quot;: 0.19883646070957184
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-x&quot;,
+                &quot;quality&quot;: 0.8929586219144025,
+                &quot;score&quot;: 0.21103060245513916
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-y&quot;,
+                &quot;quality&quot;: 0.9005315110098709,
+                &quot;score&quot;: 0.21078692376613617
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-z&quot;,
+                &quot;quality&quot;: 0.7526634339716136,
+                &quot;score&quot;: 0.21514064073562622
+              },
+              {
+                &quot;id&quot;: &quot;r2:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10772180557250977
+              },
+              {
+                &quot;id&quot;: &quot;r2:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.20909996330738068
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r3&quot;,
+            &quot;keep_pq&quot;: 0.6730278486630423,
+            &quot;top&quot;: &quot;r3:grow-z&quot;,
+            &quot;top_pq_delta&quot;: 0.14750692146637,
+            &quot;oracle_pq_delta&quot;: 0.14750692146637,
+            &quot;gain_over_keep&quot;: 0.006562575697898865,
+            &quot;gap_over_runner_up&quot;: 0.004766613245010376,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r3:keep&quot;,
+                &quot;quality&quot;: 0.6730278486630423,
+                &quot;score&quot;: 0.20149478316307068
+              },
+              {
+                &quot;id&quot;: &quot;r3:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.19289712607860565
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-x&quot;,
+                &quot;quality&quot;: 0.7088565580571997,
+                &quot;score&quot;: 0.20329074561595917
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-y&quot;,
+                &quot;quality&quot;: 0.7014974857711223,
+                &quot;score&quot;: 0.20303818583488464
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-z&quot;,
+                &quot;quality&quot;: 0.8205347701294123,
+                &quot;score&quot;: 0.20805735886096954
+              },
+              {
+                &quot;id&quot;: &quot;r3:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.11226847767829895
+              },
+              {
+                &quot;id&quot;: &quot;r3:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.20152246952056885
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r4&quot;,
+            &quot;keep_pq&quot;: 0.8725316903186707,
+            &quot;top&quot;: &quot;r4:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.24115186306476255,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.006307780742645264,
+            &quot;gap_over_runner_up&quot;: 0.004759982228279114,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r4:keep&quot;,
+                &quot;quality&quot;: 0.8725316903186707,
+                &quot;score&quot;: 0.20415815711021423
+              },
+              {
+                &quot;id&quot;: &quot;r4:erode&quot;,
+                &quot;quality&quot;: 0.5972903657448706,
+                &quot;score&quot;: 0.19593413174152374
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-x&quot;,
+                &quot;quality&quot;: 0.857674600842394,
+                &quot;score&quot;: 0.20570595562458038
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-y&quot;,
+                &quot;quality&quot;: 0.8546916364349446,
+                &quot;score&quot;: 0.2055499255657196
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-z&quot;,
+                &quot;quality&quot;: 0.6313798272539082,
+                &quot;score&quot;: 0.2104659378528595
+              },
+              {
+                &quot;id&quot;: &quot;r4:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.104352205991745
+              },
+              {
+                &quot;id&quot;: &quot;r4:split&quot;,
+                &quot;quality&quot;: 0.45925925925925926,
+                &quot;score&quot;: 0.20417888462543488
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r5&quot;,
+            &quot;keep_pq&quot;: 0.8641966002035355,
+            &quot;top&quot;: &quot;r5:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.20570108054141578,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.0063096582889556885,
+            &quot;gap_over_runner_up&quot;: 0.004708677530288696,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r5:keep&quot;,
+                &quot;quality&quot;: 0.8641966002035355,
+                &quot;score&quot;: 0.2021464705467224
+              },
+              {
+                &quot;id&quot;: &quot;r5:erode&quot;,
+                &quot;quality&quot;: 0.7418517572972513,
+                &quot;score&quot;: 0.19407857954502106
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-x&quot;,
+                &quot;quality&quot;: 0.8335988991091475,
+                &quot;score&quot;: 0.2037474513053894
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-y&quot;,
+                &quot;quality&quot;: 0.8344279545701948,
+                &quot;score&quot;: 0.20365147292613983
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-z&quot;,
+                &quot;quality&quot;: 0.6584955196621197,
+                &quot;score&quot;: 0.2084561288356781
+              },
+              {
+                &quot;id&quot;: &quot;r5:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.08299508690834045
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r6&quot;,
+            &quot;keep_pq&quot;: 0.874504429543341,
+            &quot;top&quot;: &quot;r6:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.18921940330511222,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.007193639874458313,
+            &quot;gap_over_runner_up&quot;: 0.005651101469993591,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r6:keep&quot;,
+                &quot;quality&quot;: 0.874504429543341,
+                &quot;score&quot;: 0.20512038469314575
+              },
+              {
+                &quot;id&quot;: &quot;r6:erode&quot;,
+                &quot;quality&quot;: 0.5579457263399136,
+                &quot;score&quot;: 0.1949387788772583
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-x&quot;,
+                &quot;quality&quot;: 0.8678001719361925,
+                &quot;score&quot;: 0.20664635300636292
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-y&quot;,
+                &quot;quality&quot;: 0.8683732925780877,
+                &quot;score&quot;: 0.20666292309761047
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-z&quot;,
+                &quot;quality&quot;: 0.6852850262382287,
+                &quot;score&quot;: 0.21231402456760406
+              },
+              {
+                &quot;id&quot;: &quot;r6:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10469594597816467
+              },
+              {
+                &quot;id&quot;: &quot;r6:split&quot;,
+                &quot;quality&quot;: 0.4512948621866933,
+                &quot;score&quot;: 0.20513933897018433
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r7&quot;,
+            &quot;keep_pq&quot;: 0.754538536797478,
+            &quot;top&quot;: &quot;r7:grow-z&quot;,
+            &quot;top_pq_delta&quot;: 0.0524259896798106,
+            &quot;oracle_pq_delta&quot;: 0.0524259896798106,
+            &quot;gain_over_keep&quot;: 0.006517753005027771,
+            &quot;gap_over_runner_up&quot;: 0.004893139004707336,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r7:keep&quot;,
+                &quot;quality&quot;: 0.754538536797478,
+                &quot;score&quot;: 0.20171602070331573
+              },
+              {
+                &quot;id&quot;: &quot;r7:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.19253060221672058
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-x&quot;,
+                &quot;quality&quot;: 0.7870635994587281,
+                &quot;score&quot;: 0.20334063470363617
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-y&quot;,
+                &quot;quality&quot;: 0.7830438781583077,
+                &quot;score&quot;: 0.2032739818096161
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-z&quot;,
+                &quot;quality&quot;: 0.8069645264772886,
+                &quot;score&quot;: 0.2082337737083435
+              },
+              {
+                &quot;id&quot;: &quot;r7:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10934790968894958
+              },
+              {
+                &quot;id&quot;: &quot;r7:split&quot;,
+                &quot;quality&quot;: 0.363969454571838,
+                &quot;score&quot;: 0.20171181857585907
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r8&quot;,
+            &quot;keep_pq&quot;: 0.8693540553666829,
+            &quot;top&quot;: &quot;r8:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.14062446257253758,
+            &quot;oracle_pq_delta&quot;: 0.01746192468223562,
+            &quot;gain_over_keep&quot;: 0.005116194486618042,
+            &quot;gap_over_runner_up&quot;: 0.003273606300354004,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r8:keep&quot;,
+                &quot;quality&quot;: 0.8693540553666829,
+                &quot;score&quot;: 0.20588809251785278
+              },
+              {
+                &quot;id&quot;: &quot;r8:erode&quot;,
+                &quot;quality&quot;: 0.5366697987240987,
+                &quot;score&quot;: 0.19719628989696503
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-x&quot;,
+                &quot;quality&quot;: 0.8868159800489185,
+                &quot;score&quot;: 0.20773068070411682
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-y&quot;,
+                &quot;quality&quot;: 0.8783382789317508,
+                &quot;score&quot;: 0.20744527876377106
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-z&quot;,
+                &quot;quality&quot;: 0.7287295927941453,
+                &quot;score&quot;: 0.21100428700447083
+              },
+              {
+                &quot;id&quot;: &quot;r8:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10762551426887512
+              },
+              {
+                &quot;id&quot;: &quot;r8:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.20585422217845917
+              }
+            ]
+          }
+        ]
+      }
+    },
+    &quot;H9_002&quot;: {
+      &quot;metrics&quot;: {
+        &quot;direct&quot;: {
+          &quot;settings&quot;: {
+            &quot;threshold&quot;: 0.0,
+            &quot;ambiguity_margin&quot;: 0.1
+          },
+          &quot;baseline&quot;: {
+            &quot;pq&quot;: 0.7442196162820733,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 5.953756930256587,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.5
+          },
+          &quot;selected&quot;: {
+            &quot;pq&quot;: 0.15350073642993137,
+            &quot;tp&quot;: 1,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 7,
+            &quot;sum_iou&quot;: 0.6907533139346912,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.0
+          },
+          &quot;zero_gates&quot;: {
+            &quot;pq&quot;: 0.0,
+            &quot;tp&quot;: 0,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 8,
+            &quot;sum_iou&quot;: 0.0,
+            &quot;detection_precision_50&quot;: 0.0,
+            &quot;detection_precision_75&quot;: 0.0
+          },
+          &quot;local_oracle&quot;: {
+            &quot;pq&quot;: 0.7549536220041018,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 6.039628976032814,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.625
+          },
+          &quot;edits&quot;: 7,
+          &quot;zero_gate_edits&quot;: 8,
+          &quot;oracle_edits&quot;: 3,
+          &quot;decisions&quot;: {
+            &quot;accepted&quot;: 7,
+            &quot;ambiguity&quot;: 1
+          },
+          &quot;rank_better_in_oracle_regions&quot;: 0,
+          &quot;oracle_regions&quot;: 3
+        },
+        &quot;predictive&quot;: {
+          &quot;settings&quot;: {
+            &quot;threshold&quot;: 0.0,
+            &quot;ambiguity_margin&quot;: 0.01
+          },
+          &quot;baseline&quot;: {
+            &quot;pq&quot;: 0.7442196162820733,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 5.953756930256587,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.5
+          },
+          &quot;selected&quot;: {
+            &quot;pq&quot;: 0.7442196162820733,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 5.953756930256587,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.5
+          },
+          &quot;zero_gates&quot;: {
+            &quot;pq&quot;: 0.6025506929918306,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 4.820405543934645,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.125
+          },
+          &quot;local_oracle&quot;: {
+            &quot;pq&quot;: 0.7549536220041018,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 6.039628976032814,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.625
+          },
+          &quot;edits&quot;: 0,
+          &quot;zero_gate_edits&quot;: 8,
+          &quot;oracle_edits&quot;: 3,
+          &quot;decisions&quot;: {
+            &quot;ambiguity&quot;: 8
+          },
+          &quot;rank_better_in_oracle_regions&quot;: 2,
+          &quot;oracle_regions&quot;: 3
+        }
+      },
+      &quot;regions&quot;: {
+        &quot;direct&quot;: [
+          {
+            &quot;region&quot;: &quot;r1&quot;,
+            &quot;keep_pq&quot;: 0.7703008881638572,
+            &quot;top&quot;: &quot;r1:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.7703008881638572,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.14925836026668549,
+            &quot;gap_over_runner_up&quot;: 0.10037018358707428,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r1:keep&quot;,
+                &quot;quality&quot;: 0.7703008881638572,
+                &quot;score&quot;: 0.16656900942325592
+              },
+              {
+                &quot;id&quot;: &quot;r1:erode&quot;,
+                &quot;quality&quot;: 0.6657314188259889,
+                &quot;score&quot;: 0.11981673538684845
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-x&quot;,
+                &quot;quality&quot;: 0.7484362013910153,
+                &quot;score&quot;: 0.17287088930606842
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-y&quot;,
+                &quot;quality&quot;: 0.7473872928418382,
+                &quot;score&quot;: 0.17271895706653595
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-z&quot;,
+                &quot;quality&quot;: 0.5626279364460474,
+                &quot;score&quot;: 0.21545718610286713
+              },
+              {
+                &quot;id&quot;: &quot;r1:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3158273696899414
+              },
+              {
+                &quot;id&quot;: &quot;r1:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.16755922138690948
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r2&quot;,
+            &quot;keep_pq&quot;: 0.7408998630848402,
+            &quot;top&quot;: &quot;r2:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.7408998630848402,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.152211531996727,
+            &quot;gap_over_runner_up&quot;: 0.1041567474603653,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r2:keep&quot;,
+                &quot;quality&quot;: 0.7408998630848402,
+                &quot;score&quot;: 0.16297878324985504
+              },
+              {
+                &quot;id&quot;: &quot;r2:erode&quot;,
+                &quot;quality&quot;: 0.6792047286405158,
+                &quot;score&quot;: 0.11710523068904877
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-x&quot;,
+                &quot;quality&quot;: 0.7108335595981536,
+                &quot;score&quot;: 0.16944099962711334
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-y&quot;,
+                &quot;quality&quot;: 0.7138960861857357,
+                &quot;score&quot;: 0.16873525083065033
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-z&quot;,
+                &quot;quality&quot;: 0.5215428533492664,
+                &quot;score&quot;: 0.21103356778621674
+              },
+              {
+                &quot;id&quot;: &quot;r2:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.31519031524658203
+              },
+              {
+                &quot;id&quot;: &quot;r2:split&quot;,
+                &quot;quality&quot;: 0.3724205413150216,
+                &quot;score&quot;: 0.16439060866832733
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r3&quot;,
+            &quot;keep_pq&quot;: 0.784417688427409,
+            &quot;top&quot;: &quot;r3:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.784417688427409,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.1671350747346878,
+            &quot;gap_over_runner_up&quot;: 0.12542055547237396,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r3:keep&quot;,
+                &quot;quality&quot;: 0.784417688427409,
+                &quot;score&quot;: 0.1793435662984848
+              },
+              {
+                &quot;id&quot;: &quot;r3:erode&quot;,
+                &quot;quality&quot;: 0.6510260207319654,
+                &quot;score&quot;: 0.13911087810993195
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-x&quot;,
+                &quot;quality&quot;: 0.766171281941623,
+                &quot;score&quot;: 0.18554545938968658
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-y&quot;,
+                &quot;quality&quot;: 0.7618844292627384,
+                &quot;score&quot;: 0.1854313462972641
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-z&quot;,
+                &quot;quality&quot;: 0.6180966194354569,
+                &quot;score&quot;: 0.22105808556079865
+              },
+              {
+                &quot;id&quot;: &quot;r3:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3464786410331726
+              },
+              {
+                &quot;id&quot;: &quot;r3:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.18039999902248383
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r4&quot;,
+            &quot;keep_pq&quot;: 0.767498938028036,
+            &quot;top&quot;: &quot;r4:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.767498938028036,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.15636835992336273,
+            &quot;gap_over_runner_up&quot;: 0.10742776095867157,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r4:keep&quot;,
+                &quot;quality&quot;: 0.767498938028036,
+                &quot;score&quot;: 0.15896017849445343
+              },
+              {
+                &quot;id&quot;: &quot;r4:erode&quot;,
+                &quot;quality&quot;: 0.6652928542404365,
+                &quot;score&quot;: 0.11205638945102692
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-x&quot;,
+                &quot;quality&quot;: 0.7389669234254644,
+                &quot;score&quot;: 0.16551445424556732
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-y&quot;,
+                &quot;quality&quot;: 0.7406295487627366,
+                &quot;score&quot;: 0.1645173877477646
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-z&quot;,
+                &quot;quality&quot;: 0.5425344627138349,
+                &quot;score&quot;: 0.2079007774591446
+              },
+              {
+                &quot;id&quot;: &quot;r4:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.31532853841781616
+              },
+              {
+                &quot;id&quot;: &quot;r4:split&quot;,
+                &quot;quality&quot;: 0.3735152091924853,
+                &quot;score&quot;: 0.1598876267671585
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r5&quot;,
+            &quot;keep_pq&quot;: 0.7072628976153555,
+            &quot;top&quot;: &quot;r5:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.7072628976153555,
+            &quot;oracle_pq_delta&quot;: 0.009010674619104209,
+            &quot;gain_over_keep&quot;: 0.15728135406970978,
+            &quot;gap_over_runner_up&quot;: 0.11169706284999847,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r5:keep&quot;,
+                &quot;quality&quot;: 0.7072628976153555,
+                &quot;score&quot;: 0.1749868243932724
+              },
+              {
+                &quot;id&quot;: &quot;r5:erode&quot;,
+                &quot;quality&quot;: 0.7162735722344598,
+                &quot;score&quot;: 0.13157568871974945
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-x&quot;,
+                &quot;quality&quot;: 0.6806847935548842,
+                &quot;score&quot;: 0.1814538687467575
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-y&quot;,
+                &quot;quality&quot;: 0.6813691892109826,
+                &quot;score&quot;: 0.18129058182239532
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-z&quot;,
+                &quot;quality&quot;: 0.5158449631299896,
+                &quot;score&quot;: 0.2205711156129837
+              },
+              {
+                &quot;id&quot;: &quot;r5:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.3322681784629822
+              },
+              {
+                &quot;id&quot;: &quot;r5:split&quot;,
+                &quot;quality&quot;: 0.3452724821875602,
+                &quot;score&quot;: 0.17671532928943634
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r6&quot;,
+            &quot;keep_pq&quot;: 0.7152096659559346,
+            &quot;top&quot;: &quot;r6:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.7152096659559346,
+            &quot;oracle_pq_delta&quot;: 0.05380622184014294,
+            &quot;gain_over_keep&quot;: 0.17319442331790924,
+            &quot;gap_over_runner_up&quot;: 0.12942905724048615,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r6:keep&quot;,
+                &quot;quality&quot;: 0.7152096659559346,
+                &quot;score&quot;: 0.10358886420726776
+              },
+              {
+                &quot;id&quot;: &quot;r6:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.06375358998775482
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-x&quot;,
+                &quot;quality&quot;: 0.7379049221708035,
+                &quot;score&quot;: 0.10962168872356415
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-y&quot;,
+                &quot;quality&quot;: 0.7310084562163673,
+                &quot;score&quot;: 0.10949061810970306
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-z&quot;,
+                &quot;quality&quot;: 0.7690158877960775,
+                &quot;score&quot;: 0.14735423028469086
+              },
+              {
+                &quot;id&quot;: &quot;r6:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.276783287525177
+              },
+              {
+                &quot;id&quot;: &quot;r6:split&quot;,
+                &quot;quality&quot;: 0.3733485954118376,
+                &quot;score&quot;: 0.10399331152439117
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r7&quot;,
+            &quot;keep_pq&quot;: 0.6907533139346912,
+            &quot;top&quot;: &quot;r7:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.6907533139346912,
+            &quot;oracle_pq_delta&quot;: 0.023055149316979162,
+            &quot;gain_over_keep&quot;: 0.14797572791576385,
+            &quot;gap_over_runner_up&quot;: 0.09688062965869904,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r7:keep&quot;,
+                &quot;quality&quot;: 0.6907533139346912,
+                &quot;score&quot;: 0.10433532297611237
+              },
+              {
+                &quot;id&quot;: &quot;r7:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.05692403018474579
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-x&quot;,
+                &quot;quality&quot;: 0.7138084632516704,
+                &quot;score&quot;: 0.11200718581676483
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-y&quot;,
+                &quot;quality&quot;: 0.7084130019120459,
+                &quot;score&quot;: 0.11066435277462006
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-z&quot;,
+                &quot;quality&quot;: 0.7048475120385232,
+                &quot;score&quot;: 0.15543042123317719
+              },
+              {
+                &quot;id&quot;: &quot;r7:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.2523110508918762
+              },
+              {
+                &quot;id&quot;: &quot;r7:split&quot;,
+                &quot;quality&quot;: 0.3645689163885044,
+                &quot;score&quot;: 0.10531635582447052
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r8&quot;,
+            &quot;keep_pq&quot;: 0.7774136750464639,
+            &quot;top&quot;: &quot;r8:delete&quot;,
+            &quot;top_pq_delta&quot;: -0.7774136750464639,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.16164244711399078,
+            &quot;gap_over_runner_up&quot;: 0.11321596801280975,
+            &quot;decision&quot;: &quot;accepted&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r8:keep&quot;,
+                &quot;quality&quot;: 0.7774136750464639,
+                &quot;score&quot;: 0.14660309255123138
+              },
+              {
+                &quot;id&quot;: &quot;r8:erode&quot;,
+                &quot;quality&quot;: 0.5943841300517251,
+                &quot;score&quot;: 0.1020553857088089
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-x&quot;,
+                &quot;quality&quot;: 0.7570119935782416,
+                &quot;score&quot;: 0.1529190093278885
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-y&quot;,
+                &quot;quality&quot;: 0.7592180621952951,
+                &quot;score&quot;: 0.15253780782222748
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-z&quot;,
+                &quot;quality&quot;: 0.5858953090254492,
+                &quot;score&quot;: 0.19502957165241241
+              },
+              {
+                &quot;id&quot;: &quot;r8:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.30824553966522217
+              },
+              {
+                &quot;id&quot;: &quot;r8:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.14792035520076752
+              }
+            ]
+          }
+        ],
+        &quot;predictive&quot;: [
+          {
+            &quot;region&quot;: &quot;r1&quot;,
+            &quot;keep_pq&quot;: 0.7703008881638572,
+            &quot;top&quot;: &quot;r1:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.20767295171780986,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.0067243874073028564,
+            &quot;gap_over_runner_up&quot;: 0.005128353834152222,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r1:keep&quot;,
+                &quot;quality&quot;: 0.7703008881638572,
+                &quot;score&quot;: 0.20632359385490417
+              },
+              {
+                &quot;id&quot;: &quot;r1:erode&quot;,
+                &quot;quality&quot;: 0.6657314188259889,
+                &quot;score&quot;: 0.19681718945503235
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-x&quot;,
+                &quot;quality&quot;: 0.7484362013910153,
+                &quot;score&quot;: 0.2079196274280548
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-y&quot;,
+                &quot;quality&quot;: 0.7473872928418382,
+                &quot;score&quot;: 0.20786890387535095
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-z&quot;,
+                &quot;quality&quot;: 0.5626279364460474,
+                &quot;score&quot;: 0.21304798126220703
+              },
+              {
+                &quot;id&quot;: &quot;r1:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.1041308343410492
+              },
+              {
+                &quot;id&quot;: &quot;r1:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.20632915198802948
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r2&quot;,
+            &quot;keep_pq&quot;: 0.7408998630848402,
+            &quot;top&quot;: &quot;r2:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.21935700973557382,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.0070700496435165405,
+            &quot;gap_over_runner_up&quot;: 0.005433961749076843,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r2:keep&quot;,
+                &quot;quality&quot;: 0.7408998630848402,
+                &quot;score&quot;: 0.20558342337608337
+              },
+              {
+                &quot;id&quot;: &quot;r2:erode&quot;,
+                &quot;quality&quot;: 0.6792047286405158,
+                &quot;score&quot;: 0.19514447450637817
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-x&quot;,
+                &quot;quality&quot;: 0.7108335595981536,
+                &quot;score&quot;: 0.20721951127052307
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-y&quot;,
+                &quot;quality&quot;: 0.7138960861857357,
+                &quot;score&quot;: 0.20707903802394867
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-z&quot;,
+                &quot;quality&quot;: 0.5215428533492664,
+                &quot;score&quot;: 0.21265347301959991
+              },
+              {
+                &quot;id&quot;: &quot;r2:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10424017906188965
+              },
+              {
+                &quot;id&quot;: &quot;r2:split&quot;,
+                &quot;quality&quot;: 0.3724205413150216,
+                &quot;score&quot;: 0.20559167861938477
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r3&quot;,
+            &quot;keep_pq&quot;: 0.784417688427409,
+            &quot;top&quot;: &quot;r3:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.1663210689919521,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.0077186524868011475,
+            &quot;gap_over_runner_up&quot;: 0.00625668466091156,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r3:keep&quot;,
+                &quot;quality&quot;: 0.784417688427409,
+                &quot;score&quot;: 0.20646071434020996
+              },
+              {
+                &quot;id&quot;: &quot;r3:erode&quot;,
+                &quot;quality&quot;: 0.6510260207319654,
+                &quot;score&quot;: 0.19699318706989288
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-x&quot;,
+                &quot;quality&quot;: 0.766171281941623,
+                &quot;score&quot;: 0.20788300037384033
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-y&quot;,
+                &quot;quality&quot;: 0.7618844292627384,
+                &quot;score&quot;: 0.20792268216609955
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-z&quot;,
+                &quot;quality&quot;: 0.6180966194354569,
+                &quot;score&quot;: 0.2141793668270111
+              },
+              {
+                &quot;id&quot;: &quot;r3:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.08915674686431885
+              },
+              {
+                &quot;id&quot;: &quot;r3:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.2064896523952484
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r4&quot;,
+            &quot;keep_pq&quot;: 0.767498938028036,
+            &quot;top&quot;: &quot;r4:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.22496447531420116,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.005908995866775513,
+            &quot;gap_over_runner_up&quot;: 0.004240110516548157,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r4:keep&quot;,
+                &quot;quality&quot;: 0.767498938028036,
+                &quot;score&quot;: 0.20442508161067963
+              },
+              {
+                &quot;id&quot;: &quot;r4:erode&quot;,
+                &quot;quality&quot;: 0.6652928542404365,
+                &quot;score&quot;: 0.19518673419952393
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-x&quot;,
+                &quot;quality&quot;: 0.7389669234254644,
+                &quot;score&quot;: 0.20609396696090698
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-y&quot;,
+                &quot;quality&quot;: 0.7406295487627366,
+                &quot;score&quot;: 0.20588430762290955
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-z&quot;,
+                &quot;quality&quot;: 0.5425344627138349,
+                &quot;score&quot;: 0.21033407747745514
+              },
+              {
+                &quot;id&quot;: &quot;r4:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10401210188865662
+              },
+              {
+                &quot;id&quot;: &quot;r4:split&quot;,
+                &quot;quality&quot;: 0.3735152091924853,
+                &quot;score&quot;: 0.2044222354888916
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r5&quot;,
+            &quot;keep_pq&quot;: 0.7072628976153555,
+            &quot;top&quot;: &quot;r5:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.19141793448536593,
+            &quot;oracle_pq_delta&quot;: 0.009010674619104209,
+            &quot;gain_over_keep&quot;: 0.0063708871603012085,
+            &quot;gap_over_runner_up&quot;: 0.004781544208526611,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r5:keep&quot;,
+                &quot;quality&quot;: 0.7072628976153555,
+                &quot;score&quot;: 0.20598413050174713
+              },
+              {
+                &quot;id&quot;: &quot;r5:erode&quot;,
+                &quot;quality&quot;: 0.7162735722344598,
+                &quot;score&quot;: 0.1975885033607483
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-x&quot;,
+                &quot;quality&quot;: 0.6806847935548842,
+                &quot;score&quot;: 0.20757347345352173
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-y&quot;,
+                &quot;quality&quot;: 0.6813691892109826,
+                &quot;score&quot;: 0.2075372189283371
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-z&quot;,
+                &quot;quality&quot;: 0.5158449631299896,
+                &quot;score&quot;: 0.21235501766204834
+              },
+              {
+                &quot;id&quot;: &quot;r5:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.09663382172584534
+              },
+              {
+                &quot;id&quot;: &quot;r5:split&quot;,
+                &quot;quality&quot;: 0.3452724821875602,
+                &quot;score&quot;: 0.20607158541679382
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r6&quot;,
+            &quot;keep_pq&quot;: 0.7152096659559346,
+            &quot;top&quot;: &quot;r6:grow-z&quot;,
+            &quot;top_pq_delta&quot;: 0.05380622184014294,
+            &quot;oracle_pq_delta&quot;: 0.05380622184014294,
+            &quot;gain_over_keep&quot;: 0.007665857672691345,
+            &quot;gap_over_runner_up&quot;: 0.005995199084281921,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r6:keep&quot;,
+                &quot;quality&quot;: 0.7152096659559346,
+                &quot;score&quot;: 0.19856558740139008
+              },
+              {
+                &quot;id&quot;: &quot;r6:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.18833869695663452
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-x&quot;,
+                &quot;quality&quot;: 0.7379049221708035,
+                &quot;score&quot;: 0.2002362459897995
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-y&quot;,
+                &quot;quality&quot;: 0.7310084562163673,
+                &quot;score&quot;: 0.20022977888584137
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-z&quot;,
+                &quot;quality&quot;: 0.7690158877960775,
+                &quot;score&quot;: 0.20623144507408142
+              },
+              {
+                &quot;id&quot;: &quot;r6:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.11797532439231873
+              },
+              {
+                &quot;id&quot;: &quot;r6:split&quot;,
+                &quot;quality&quot;: 0.3733485954118376,
+                &quot;score&quot;: 0.1985473781824112
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r7&quot;,
+            &quot;keep_pq&quot;: 0.6907533139346912,
+            &quot;top&quot;: &quot;r7:grow-z&quot;,
+            &quot;top_pq_delta&quot;: 0.014094198103832056,
+            &quot;oracle_pq_delta&quot;: 0.023055149316979162,
+            &quot;gain_over_keep&quot;: 0.007809042930603027,
+            &quot;gap_over_runner_up&quot;: 0.005702748894691467,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r7:keep&quot;,
+                &quot;quality&quot;: 0.6907533139346912,
+                &quot;score&quot;: 0.20061568915843964
+              },
+              {
+                &quot;id&quot;: &quot;r7:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.1887415200471878
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-x&quot;,
+                &quot;quality&quot;: 0.7138084632516704,
+                &quot;score&quot;: 0.2027219831943512
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-y&quot;,
+                &quot;quality&quot;: 0.7084130019120459,
+                &quot;score&quot;: 0.20240527391433716
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-z&quot;,
+                &quot;quality&quot;: 0.7048475120385232,
+                &quot;score&quot;: 0.20842473208904266
+              },
+              {
+                &quot;id&quot;: &quot;r7:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.12876930832862854
+              },
+              {
+                &quot;id&quot;: &quot;r7:split&quot;,
+                &quot;quality&quot;: 0.3645689163885044,
+                &quot;score&quot;: 0.2006070613861084
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r8&quot;,
+            &quot;keep_pq&quot;: 0.7774136750464639,
+            &quot;top&quot;: &quot;r8:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.19151836602101469,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.004429548978805542,
+            &quot;gap_over_runner_up&quot;: 0.002781093120574951,
+            &quot;decision&quot;: &quot;ambiguity&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r8:keep&quot;,
+                &quot;quality&quot;: 0.7774136750464639,
+                &quot;score&quot;: 0.2042960822582245
+              },
+              {
+                &quot;id&quot;: &quot;r8:erode&quot;,
+                &quot;quality&quot;: 0.5943841300517251,
+                &quot;score&quot;: 0.19568367302417755
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-x&quot;,
+                &quot;quality&quot;: 0.7570119935782416,
+                &quot;score&quot;: 0.20594453811645508
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-y&quot;,
+                &quot;quality&quot;: 0.7592180621952951,
+                &quot;score&quot;: 0.20590689778327942
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-z&quot;,
+                &quot;quality&quot;: 0.5858953090254492,
+                &quot;score&quot;: 0.20872563123703003
+              },
+              {
+                &quot;id&quot;: &quot;r8:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10529211163520813
+              },
+              {
+                &quot;id&quot;: &quot;r8:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.20425787568092346
+              }
+            ]
+          }
+        ]
+      }
+    },
+    &quot;H9_002_native&quot;: {
+      &quot;metrics&quot;: {
+        &quot;predictive&quot;: {
+          &quot;settings&quot;: {
+            &quot;threshold&quot;: 0.01,
+            &quot;ambiguity_margin&quot;: 0.02
+          },
+          &quot;baseline&quot;: {
+            &quot;pq&quot;: 0.7442196162820733,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 5.953756930256587,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.5
+          },
+          &quot;selected&quot;: {
+            &quot;pq&quot;: 0.7442196162820733,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 5.953756930256587,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.5
+          },
+          &quot;zero_gates&quot;: {
+            &quot;pq&quot;: 0.6025506929918306,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 4.820405543934645,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.125
+          },
+          &quot;local_oracle&quot;: {
+            &quot;pq&quot;: 0.7549536220041018,
+            &quot;tp&quot;: 8,
+            &quot;fp&quot;: 0,
+            &quot;fn&quot;: 0,
+            &quot;sum_iou&quot;: 6.039628976032814,
+            &quot;detection_precision_50&quot;: 1.0,
+            &quot;detection_precision_75&quot;: 0.625
+          },
+          &quot;edits&quot;: 0,
+          &quot;zero_gate_edits&quot;: 8,
+          &quot;oracle_edits&quot;: 3,
+          &quot;decisions&quot;: {
+            &quot;threshold&quot;: 8
+          },
+          &quot;rank_better_in_oracle_regions&quot;: 2,
+          &quot;oracle_regions&quot;: 3
+        }
+      },
+      &quot;regions&quot;: {
+        &quot;predictive&quot;: [
+          {
+            &quot;region&quot;: &quot;r1&quot;,
+            &quot;keep_pq&quot;: 0.7703008881638572,
+            &quot;top&quot;: &quot;r1:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.20767295171780986,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.0069798678159713745,
+            &quot;gap_over_runner_up&quot;: 0.005366399884223938,
+            &quot;decision&quot;: &quot;threshold&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r1:keep&quot;,
+                &quot;quality&quot;: 0.7703008881638572,
+                &quot;score&quot;: 0.20466041564941406
+              },
+              {
+                &quot;id&quot;: &quot;r1:erode&quot;,
+                &quot;quality&quot;: 0.6657314188259889,
+                &quot;score&quot;: 0.19460412859916687
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-x&quot;,
+                &quot;quality&quot;: 0.7484362013910153,
+                &quot;score&quot;: 0.2062738835811615
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-y&quot;,
+                &quot;quality&quot;: 0.7473872928418382,
+                &quot;score&quot;: 0.20622453093528748
+              },
+              {
+                &quot;id&quot;: &quot;r1:grow-z&quot;,
+                &quot;quality&quot;: 0.5626279364460474,
+                &quot;score&quot;: 0.21164028346538544
+              },
+              {
+                &quot;id&quot;: &quot;r1:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10084116458892822
+              },
+              {
+                &quot;id&quot;: &quot;r1:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.204677015542984
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r2&quot;,
+            &quot;keep_pq&quot;: 0.7408998630848402,
+            &quot;top&quot;: &quot;r2:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.21935700973557382,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.007352918386459351,
+            &quot;gap_over_runner_up&quot;: 0.005701690912246704,
+            &quot;decision&quot;: &quot;threshold&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r2:keep&quot;,
+                &quot;quality&quot;: 0.7408998630848402,
+                &quot;score&quot;: 0.20364797115325928
+              },
+              {
+                &quot;id&quot;: &quot;r2:erode&quot;,
+                &quot;quality&quot;: 0.6792047286405158,
+                &quot;score&quot;: 0.19264741241931915
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-x&quot;,
+                &quot;quality&quot;: 0.7108335595981536,
+                &quot;score&quot;: 0.20529919862747192
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-y&quot;,
+                &quot;quality&quot;: 0.7138960861857357,
+                &quot;score&quot;: 0.20515380799770355
+              },
+              {
+                &quot;id&quot;: &quot;r2:grow-z&quot;,
+                &quot;quality&quot;: 0.5215428533492664,
+                &quot;score&quot;: 0.21100088953971863
+              },
+              {
+                &quot;id&quot;: &quot;r2:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10070369392633438
+              },
+              {
+                &quot;id&quot;: &quot;r2:split&quot;,
+                &quot;quality&quot;: 0.3724205413150216,
+                &quot;score&quot;: 0.203668013215065
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r3&quot;,
+            &quot;keep_pq&quot;: 0.784417688427409,
+            &quot;top&quot;: &quot;r3:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.1663210689919521,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.007903307676315308,
+            &quot;gap_over_runner_up&quot;: 0.0064239501953125,
+            &quot;decision&quot;: &quot;threshold&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r3:keep&quot;,
+                &quot;quality&quot;: 0.784417688427409,
+                &quot;score&quot;: 0.20433294773101807
+              },
+              {
+                &quot;id&quot;: &quot;r3:erode&quot;,
+                &quot;quality&quot;: 0.6510260207319654,
+                &quot;score&quot;: 0.19439101219177246
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-x&quot;,
+                &quot;quality&quot;: 0.766171281941623,
+                &quot;score&quot;: 0.20578548312187195
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-y&quot;,
+                &quot;quality&quot;: 0.7618844292627384,
+                &quot;score&quot;: 0.20581230521202087
+              },
+              {
+                &quot;id&quot;: &quot;r3:grow-z&quot;,
+                &quot;quality&quot;: 0.6180966194354569,
+                &quot;score&quot;: 0.21223625540733337
+              },
+              {
+                &quot;id&quot;: &quot;r3:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.08575716614723206
+              },
+              {
+                &quot;id&quot;: &quot;r3:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.2043752670288086
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r4&quot;,
+            &quot;keep_pq&quot;: 0.767498938028036,
+            &quot;top&quot;: &quot;r4:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.22496447531420116,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.0062064528465271,
+            &quot;gap_over_runner_up&quot;: 0.004519805312156677,
+            &quot;decision&quot;: &quot;threshold&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r4:keep&quot;,
+                &quot;quality&quot;: 0.767498938028036,
+                &quot;score&quot;: 0.20271217823028564
+              },
+              {
+                &quot;id&quot;: &quot;r4:erode&quot;,
+                &quot;quality&quot;: 0.6652928542404365,
+                &quot;score&quot;: 0.19294506311416626
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-x&quot;,
+                &quot;quality&quot;: 0.7389669234254644,
+                &quot;score&quot;: 0.20439882576465607
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-y&quot;,
+                &quot;quality&quot;: 0.7406295487627366,
+                &quot;score&quot;: 0.20418165624141693
+              },
+              {
+                &quot;id&quot;: &quot;r4:grow-z&quot;,
+                &quot;quality&quot;: 0.5425344627138349,
+                &quot;score&quot;: 0.20891863107681274
+              },
+              {
+                &quot;id&quot;: &quot;r4:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10060511529445648
+              },
+              {
+                &quot;id&quot;: &quot;r4:split&quot;,
+                &quot;quality&quot;: 0.3735152091924853,
+                &quot;score&quot;: 0.20272153615951538
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r5&quot;,
+            &quot;keep_pq&quot;: 0.7072628976153555,
+            &quot;top&quot;: &quot;r5:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.19141793448536593,
+            &quot;oracle_pq_delta&quot;: 0.009010674619104209,
+            &quot;gain_over_keep&quot;: 0.006669402122497559,
+            &quot;gap_over_runner_up&quot;: 0.005071729421615601,
+            &quot;decision&quot;: &quot;threshold&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r5:keep&quot;,
+                &quot;quality&quot;: 0.7072628976153555,
+                &quot;score&quot;: 0.20410031080245972
+              },
+              {
+                &quot;id&quot;: &quot;r5:erode&quot;,
+                &quot;quality&quot;: 0.7162735722344598,
+                &quot;score&quot;: 0.1952555775642395
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-x&quot;,
+                &quot;quality&quot;: 0.6806847935548842,
+                &quot;score&quot;: 0.20569798350334167
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-y&quot;,
+                &quot;quality&quot;: 0.6813691892109826,
+                &quot;score&quot;: 0.20567186176776886
+              },
+              {
+                &quot;id&quot;: &quot;r5:grow-z&quot;,
+                &quot;quality&quot;: 0.5158449631299896,
+                &quot;score&quot;: 0.21076971292495728
+              },
+              {
+                &quot;id&quot;: &quot;r5:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.09319870173931122
+              },
+              {
+                &quot;id&quot;: &quot;r5:split&quot;,
+                &quot;quality&quot;: 0.3452724821875602,
+                &quot;score&quot;: 0.20419324934482574
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r6&quot;,
+            &quot;keep_pq&quot;: 0.7152096659559346,
+            &quot;top&quot;: &quot;r6:grow-z&quot;,
+            &quot;top_pq_delta&quot;: 0.05380622184014294,
+            &quot;oracle_pq_delta&quot;: 0.05380622184014294,
+            &quot;gain_over_keep&quot;: 0.008118093013763428,
+            &quot;gap_over_runner_up&quot;: 0.0064301639795303345,
+            &quot;decision&quot;: &quot;threshold&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r6:keep&quot;,
+                &quot;quality&quot;: 0.7152096659559346,
+                &quot;score&quot;: 0.19650094211101532
+              },
+              {
+                &quot;id&quot;: &quot;r6:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.18552184104919434
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-x&quot;,
+                &quot;quality&quot;: 0.7379049221708035,
+                &quot;score&quot;: 0.1981888711452484
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-y&quot;,
+                &quot;quality&quot;: 0.7310084562163673,
+                &quot;score&quot;: 0.1981818825006485
+              },
+              {
+                &quot;id&quot;: &quot;r6:grow-z&quot;,
+                &quot;quality&quot;: 0.7690158877960775,
+                &quot;score&quot;: 0.20461903512477875
+              },
+              {
+                &quot;id&quot;: &quot;r6:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.11403636634349823
+              },
+              {
+                &quot;id&quot;: &quot;r6:split&quot;,
+                &quot;quality&quot;: 0.3733485954118376,
+                &quot;score&quot;: 0.1964898407459259
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r7&quot;,
+            &quot;keep_pq&quot;: 0.6907533139346912,
+            &quot;top&quot;: &quot;r7:grow-z&quot;,
+            &quot;top_pq_delta&quot;: 0.014094198103832056,
+            &quot;oracle_pq_delta&quot;: 0.023055149316979162,
+            &quot;gain_over_keep&quot;: 0.008328810334205627,
+            &quot;gap_over_runner_up&quot;: 0.006161734461784363,
+            &quot;decision&quot;: &quot;threshold&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r7:keep&quot;,
+                &quot;quality&quot;: 0.6907533139346912,
+                &quot;score&quot;: 0.19895899295806885
+              },
+              {
+                &quot;id&quot;: &quot;r7:erode&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.18574561178684235
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-x&quot;,
+                &quot;quality&quot;: 0.7138084632516704,
+                &quot;score&quot;: 0.2011260688304901
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-y&quot;,
+                &quot;quality&quot;: 0.7084130019120459,
+                &quot;score&quot;: 0.20079278945922852
+              },
+              {
+                &quot;id&quot;: &quot;r7:grow-z&quot;,
+                &quot;quality&quot;: 0.7048475120385232,
+                &quot;score&quot;: 0.20728780329227448
+              },
+              {
+                &quot;id&quot;: &quot;r7:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.12488558888435364
+              },
+              {
+                &quot;id&quot;: &quot;r7:split&quot;,
+                &quot;quality&quot;: 0.3645689163885044,
+                &quot;score&quot;: 0.19896209239959717
+              }
+            ]
+          },
+          {
+            &quot;region&quot;: &quot;r8&quot;,
+            &quot;keep_pq&quot;: 0.7774136750464639,
+            &quot;top&quot;: &quot;r8:grow-z&quot;,
+            &quot;top_pq_delta&quot;: -0.19151836602101469,
+            &quot;oracle_pq_delta&quot;: 0.0,
+            &quot;gain_over_keep&quot;: 0.004741862416267395,
+            &quot;gap_over_runner_up&quot;: 0.0030961185693740845,
+            &quot;decision&quot;: &quot;threshold&quot;,
+            &quot;candidates&quot;: [
+              {
+                &quot;id&quot;: &quot;r8:keep&quot;,
+                &quot;quality&quot;: 0.7774136750464639,
+                &quot;score&quot;: 0.20226579904556274
+              },
+              {
+                &quot;id&quot;: &quot;r8:erode&quot;,
+                &quot;quality&quot;: 0.5943841300517251,
+                &quot;score&quot;: 0.19334523379802704
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-x&quot;,
+                &quot;quality&quot;: 0.7570119935782416,
+                &quot;score&quot;: 0.20391154289245605
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-y&quot;,
+                &quot;quality&quot;: 0.7592180621952951,
+                &quot;score&quot;: 0.20387054979801178
+              },
+              {
+                &quot;id&quot;: &quot;r8:grow-z&quot;,
+                &quot;quality&quot;: 0.5858953090254492,
+                &quot;score&quot;: 0.20700766146183014
+              },
+              {
+                &quot;id&quot;: &quot;r8:delete&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.10162132978439331
+              },
+              {
+                &quot;id&quot;: &quot;r8:split&quot;,
+                &quot;quality&quot;: 0.0,
+                &quot;score&quot;: 0.2022550255060196
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  &quot;native_cpu_cuda_max_score_drift&quot;: 0.00023296475410461426
+}</pre></section></main></body></html>

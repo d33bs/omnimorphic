@@ -1,0 +1,163 @@
+{
+  "kind": "native_volume_baseline_probe",
+  "engineering_only": true,
+  "test": {
+    "methods": {
+      "E0": {
+        "pq": 0.7784642087416221,
+        "specimen_pq": {
+          "M3": 0.756216034685219,
+          "H10": 0.8349569752575738,
+          "H9": 0.7442196162820733
+        },
+        "images": [
+          {
+            "image_id": "M3_005",
+            "specimen_id": "M3",
+            "pq": 0.756216034685219,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 6.049728277481752,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.625,
+            "delete": 0,
+            "erode": 0,
+            "grow": 0,
+            "keep": 0,
+            "split": 0,
+            "threshold": 121.76416015625,
+            "proposal_regions": 8,
+            "elapsed_seconds": 2.1809315840364434
+          },
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10",
+            "pq": 0.8349569752575738,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 6.679655802060591,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.875,
+            "delete": 0,
+            "erode": 0,
+            "grow": 0,
+            "keep": 0,
+            "split": 0,
+            "threshold": 123.2225112915039,
+            "proposal_regions": 8,
+            "elapsed_seconds": 1.6771809170022607
+          },
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9",
+            "pq": 0.7442196162820733,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.953756930256587,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.5,
+            "delete": 0,
+            "erode": 0,
+            "grow": 0,
+            "keep": 0,
+            "split": 0,
+            "threshold": 122.28433227539062,
+            "proposal_regions": 8,
+            "elapsed_seconds": 1.6094509999966249
+          }
+        ]
+      },
+      "E5": {
+        "pq": 0.8014467605224519,
+        "specimen_pq": {
+          "M3": 0.7852271825564142,
+          "H10": 0.8641594770068395,
+          "H9": 0.7549536220041018
+        },
+        "images": [
+          {
+            "image_id": "M3_005",
+            "specimen_id": "M3",
+            "pq": 0.7852271825564142,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 6.281817460451314,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.875,
+            "delete": 0,
+            "erode": 0,
+            "grow": 5,
+            "keep": 0,
+            "split": 0,
+            "threshold": 121.76416015625,
+            "proposal_regions": 8,
+            "elapsed_seconds": 2.7519624170381576
+          },
+          {
+            "image_id": "H10_015",
+            "specimen_id": "H10",
+            "pq": 0.8641594770068395,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 6.913275816054716,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 1.0,
+            "delete": 0,
+            "erode": 0,
+            "grow": 4,
+            "keep": 0,
+            "split": 0,
+            "threshold": 123.2225112915039,
+            "proposal_regions": 8,
+            "elapsed_seconds": 2.126243209000677
+          },
+          {
+            "image_id": "H9_002",
+            "specimen_id": "H9",
+            "pq": 0.7549536220041018,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 6.039628976032814,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.625,
+            "delete": 0,
+            "erode": 1,
+            "grow": 2,
+            "keep": 0,
+            "split": 0,
+            "threshold": 122.28433227539062,
+            "proposal_regions": 8,
+            "elapsed_seconds": 2.038013083045371
+          }
+        ]
+      }
+    },
+    "paired": {
+      "E5_minus_E0": {
+        "mean": 0.022982551780829752
+      }
+    }
+  },
+  "provenance": {
+    "scope": "Previously exposed development series only; same parameters for all; not held-out.",
+    "baseline": "Gaussian (0.55, 3.0, 3.0) voxels; volume percentile 99.7 threshold (sampled every 2x4x4); 6-connected; 500 to 200000 voxels",
+    "configuration_selection": "Single fixed configuration chosen from a small sweep on these same volumes; per-volume tuning was not applied.",
+    "voxel_size_um_zyx": [
+      2.0,
+      0.208,
+      0.208
+    ],
+    "frames": [
+      "M3_005",
+      "H10_015",
+      "H9_002"
+    ],
+    "confidence_interval": "Not reported for an exploratory, three-series comparison."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "scientific_manifest_ready": false,
+  "paper_doi": "10.1242/dev.202817",
+  "publisher_reported_embryos": 31,
+  "viewer_series": 55,
+  "verified_viewer_archive_frame_matches": 573,
+  "publisher_archive_counts": {
+    "train": 452,
+    "val": 31,
+    "test_lowSNR": 60,
+    "test_modSNR": 30
+  },
+  "paper_training_images": 482,
+  "count_discrepancy": "Public train ZIP has 452, and train + val have 483. The paper reports 482; do not infer exact pretrained-model exposure from these ZIP labels.",
+  "cross_archive_adjacent_examples": {
+    "F19": {
+      "065": "train",
+      "066": "val",
+      "067": "val",
+      "068": "train",
+      "069": "train",
+      "070": "train",
+      "071": "train",
+      "072": "train",
+      "073": "train",
+      "074": "train",
+      "075": "train"
+    },
+    "T2": {
+      "005": "train",
+      "006": "val",
+      "007": "train",
+      "008": "train",
+      "009": "val",
+      "010": "train",
+      "011": "train",
+      "012": "train",
+      "013": "train",
+      "014": "train",
+      "015": "val",
+      "016": "train"
+    }
+  },
+  "complete_contiguous_hypotheses": [
+    {
+      "label": "89-frame candidate",
+      "status": "inferred, not a verified embryo ID",
+      "series": [
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ],
+      "frames": 89,
+      "timestamp_range_inclusive": [
+        50,
+        138
+      ],
+      "image_npy_bytes": 304066688,
+      "mask_npy_bytes": 152033408,
+      "archives": {
+        "train": 79,
+        "val": 6,
+        "test_modSNR": 4
+      },
+      "prior_provisional_roles": {
+        "F32": "train",
+        "F33": "train",
+        "F34": "train",
+        "F35": "train",
+        "F37": "train",
+        "F38": "test",
+        "F39": "test",
+        "F40": "train"
+      }
+    },
+    {
+      "label": "100-frame candidate",
+      "status": "inferred, not a verified embryo ID",
+      "series": [
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49"
+      ],
+      "frames": 100,
+      "timestamp_range_inclusive": [
+        50,
+        149
+      ],
+      "image_npy_bytes": 304066688,
+      "mask_npy_bytes": 152033408,
+      "archives": {
+        "train": 90,
+        "val": 5,
+        "test_modSNR": 5
+      },
+      "prior_provisional_roles": {
+        "F41": "validation",
+        "F42": "train",
+        "F43": "train",
+        "F44": "train",
+        "F45": "train",
+        "F46": "train",
+        "F47": "test",
+        "F48": "train",
+        "F49": "test"
+      }
+    }
+  ],
+  "additional_same_size_unassigned": [
+    "F55"
+  ],
+  "locally_opened_publisher_train_frames": [
+    "F11_065",
+    "F16_065",
+    "F19_065",
+    "F1_095",
+    "F22_023",
+    "F23_035",
+    "F27_000",
+    "F2_008",
+    "H10_015",
+    "H9_002",
+    "M3_005"
+  ],
+  "engineering_exposed_series_quarantine": [
+    "F1",
+    "F11",
+    "F16",
+    "F19",
+    "F2",
+    "F22",
+    "F23",
+    "F27",
+    "H10",
+    "H9",
+    "M3"
+  ],
+  "old_allocation_unsafe_roles_from_known_exposure": {
+    "F1": "validation",
+    "F11": "validation",
+    "F19": "validation",
+    "F2": "validation",
+    "F22": "validation",
+    "F23": "test",
+    "F27": "validation"
+  },
+  "figshare_file_count": 500,
+  "figshare_nonstandard_array_filenames": [],
+  "supplement_public_series_mentions_in_text": [
+    "F1"
+  ],
+  "public_pipeline_repository_files": [
+    ".gitignore",
+    "LICENSE",
+    "README.md",
+    "_config.yml",
+    "doc_images/annotatorj_1.jpg",
+    "doc_images/annotatorj_2.jpg",
+    "doc_images/annotatorj_3.jpg",
+    "doc_images/fucci_SOX_stack1.gif",
+    "doc_images/registration_sigma.jpg",
+    "doc_images/registration_view.jpg",
+    "doc_images/segmentation_output.jpg",
+    "doc_images/track_view.jpg",
+    "pyproject.toml",
+    "scripts/config.yaml",
+    "scripts/runInferenceSD.cmd",
+    "src/blastospim_download/__init__.py",
+    "src/blastospim_download/__main__.py"
+  ],
+  "policy": "Do not split inferred acquisition blocks or use prior provisional assignments as a scientific manifest. Unresolved aliases stay quarantined; no embryo-level independence asserted. No publisher validation/test payload accessed.",
+  "source_sha256": {
+    "fresh-inventory.json": "6aa714f5655c6602df75f57cba3d1b1b22aece2c8c4ab8b9155e388c9dfa2a77",
+    "site-manifest.json": "425af3e370b6fa9ed0a6d125f3c2ea5ddcb6c72479f7946a663e2bcc6de6ec43",
+    "paper.xml": "b7681b9ff121ed2facf62bd36434d5947131499b77c0549fdfb9f6b93d11856f",
+    "supplement.pdf": "c267e38ab636664181162146a5257257346b921a56b8b1ef3b190403a604e9b7",
+    "supplement.txt": "caa83fad75fdce32a13bfde78ce85439120151911e288e6f38d6f21b063e333d",
+    "figshare-files-full.json": "1dcfa8d32fe29fd08091f9e1542db47d92ff2108631d2289f639e3230a639007",
+    "code-tree.json": "f438dcc261d42616dfae84e6eff4950a142eb369d4e350c01d2d513829ee1cb9",
+    "allocation-v3.json": "0752d09dcb2656d84265dcbf9535b584f816feb2696a5b536e56dc2ecb4c4fbb"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "crop-smoke",
+  "title": "Synthetic E0-E5 engineering smoke (3 crops)",
+  "generated_at": "2026-12-02T18:45:30Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "omnimorphic evaluate --engineering-only --manifest splits.json --weights weights.safetensors --output evaluation.json"
+  ],
+  "config": {
+    "crop_shape_zyx": "20,96,96",
+    "scope": "synthetic_engineering"
+  },
+  "source": "artifacts/blastospim-crop-smoke/evaluation.json",
+  "source_sha256": "f94b6386bf3f04b15c6d3de85958ce1a01272be49d38b05584f04e23dcd7ae2c",
+  "source_bytes": 552526,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}

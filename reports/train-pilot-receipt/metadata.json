@@ -1,0 +1,21 @@
+{
+  "slug": "train-pilot-receipt",
+  "title": "CPU training sanity run (4 real train volumes, 2 steps)",
+  "generated_at": "2026-12-02T21:05:15Z",
+  "git_revision": "42993b41bcc44d69ac877657f1c67e98cca89651-dirty",
+  "command": [
+    "omnimorphic train --manifest artifacts/blastospim-train-pull/splits-train.json --steps 2 --width 4 --output weights.safetensors"
+  ],
+  "config": {
+    "rows": "4",
+    "baseline": "p99.7 percentile threshold, explicit files",
+    "validation": "none",
+    "scope": "engineering_sanity"
+  },
+  "source": "artifacts/blastospim-train-pull/baseline-receipt.json",
+  "source_sha256": "e2c9af15d99965be8ff769536210d8cf201e508f0c3f68d1487f6c86f907177d",
+  "source_bytes": 262,
+  "package_version": "0.0.0.post1.dev1",
+  "python_version": "3.12.10",
+  "kind": "data"
+}
