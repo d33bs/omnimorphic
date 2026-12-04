@@ -171,6 +171,78 @@ def table(head: list[str], rows: list[list[str]]) -> str:
     return f"<table><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table>"
 
 
+def segmenter_section(pilot_metrics: Path, scorer_metrics: Path) -> str:
+    """Render the Part 2 pilot and refit-scorer results from saved run JSONs."""
+    pilot = load(pilot_metrics)
+    scorers = load(scorer_metrics)
+    for key in ("groups", "mean_oracle_gain", "headroom", "frames"):
+        if key not in pilot:
+            raise ValueError("expected the job 90 pilot metrics")
+    if not pilot["engineering_only"] or scorers.get("engineering_only") is not True:
+        raise ValueError("expected engineering-only Part 2 runs")
+    gains = {r["frame"]: r["oracle_gain"] for r in pilot["frames"]}
+    assert all(g > 0 for g in gains.values()), "pilot gains are all positive"
+    test = scorers["test"]["methods"]
+    oracle_rows = [
+        [
+            r["frame"],
+            str(r["baseline"]["objects"]),
+            pq(r["baseline"]["pq"]),
+            pq(r["oracle"]["pq"]),
+            f"{r['oracle_gain']:+.3f}",
+            f"{r['baseline']['fp']} false positives, "
+            f"{r['baseline']['missed_entirely']} missed, {r['baseline']['merges']} merges",
+        ]
+        for r in pilot["frames"]
+    ]
+    scorer_rows = [
+        [
+            key,
+            pq(test[key]["pq"]),
+            ", ".join(f"{i['image_id']} {pq(i['pq'])}" for i in test[key]["images"]),
+        ]
+        for key in ("E0", "E1", "E2", "E3", "E4", "E5")
+    ]
+    runtime = f"{pilot['runtime']['gpu']} (job 90); benchmark 2 h 10 m (job 102)"
+    oracle_mean = pq(pilot["mean_oracle_gain"])
+    groups_note = f"{len(pilot['groups'])} inferred groups, one evaluation frame each"
+    return (
+        f'<section id="part2"><h2>Part 2: a real segmenter baseline (provisional groups)</h2>'
+        "<p>A small 3D U-Net was trained on nine training frames and run on four held-out "
+        f"evaluation frames from four inferred embryo groups ({html.escape(groups_note)}). "
+        "Groups come from file-metadata similarity, not verified embryos, so this is a "
+        "feasibility result. Two runs: the U-Net pilot (job 90), then scorer training on the "
+        "same baseline's candidate pools and a full E0-E5 benchmark (jobs 99 and 102). "
+        f"Runtime: {html.escape(runtime)}.</p>"
+        "<h3>Is there headroom? Reference-guided edits (job 90)</h3>"
+        + table(
+            ["Frame", "Objects", "Baseline PQ", "Oracle PQ", "Gain", "Baseline errors"],
+            oracle_rows,
+        )
+        + f"<p>Group-weighted mean oracle gain +{oracle_mean} (above the 0.05 'real headroom' "
+        "threshold in the plan). The largest gains are on frames where the U-Net found real "
+        "nuclei; on the two frames where it found none, the oracle can only clean up fragments "
+        "of what was predicted wrong, so the mean gain partly reflects a weak segmenter.</p>"
+        "<h3>Do the scorers capture it? (jobs 99 and 102)</h3>"
+        + table(["Method", "Test PQ", "Per frame"], scorer_rows)
+        + "<ul><li>Gate settings were chosen on one held-out frame used as the benchmark's "
+        "validation role; the test role reports the other three frames.</li>"
+        "<li>Every tested scorer again scored worse than doing nothing. The selected gates "
+        "were maximally permissive (threshold 0), and under them the predictive scorer "
+        "accepted edits that removed essentially all nuclei.</li>"
+        "<li>The analytic renderer's ranking also fails here in the opposite way from Part 1: "
+        "grow, its Part 1 winner, loses against keep in 13 of 13 informative regions on these "
+        "candidates.</li>"
+        "<li>Conclusion: refinement has measured headroom, but none of the score-based "
+        "selection methods tested captures any of it. As an accuracy method it stays unproven "
+        "and currently harmful; the defensible result is this negative finding plus the "
+        "quantified headroom.</li></ul>"
+        "<p>Per-image method details: <a href='segmenter-baseline-job90/report.html'>U-Net pilot"
+        "</a> and <a href='segmenter-scorers-102/report.html'>scorer refit benchmark</a>.</p>"
+        "</section>"
+    )
+
+
 def top_edit_outcomes(regions: list[dict]) -> str:
     """Among regions where the top-ranked option is not 'keep', how PQ changed."""
     edits = [r for r in regions if not r["top"].endswith(":keep")]
@@ -413,6 +485,13 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
     consistency_html = image_consistency_section(
         output.with_name("image-consistency.json")
     )
+    part2_html = segmenter_section(
+        artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json",
+        artifacts.parent / "segmenter-scorers-102" / "scorer-metrics.json",
+    )
+    part2_gain = load(
+        artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json"
+    )["mean_oracle_gain"]
     first = dev["validation"]["methods"]["E0"]["images"][0]
     n_reference = first["tp"] + first["fn"]
     for role in roles:
@@ -433,7 +512,8 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <h1>Omnimorphic: interim results</h1></header>
 <section><h2>In plain English</h2>
 <p>Omnimorphic aims to improve computer-drawn outlines of cell nuclei in 3D mouse-embryo microscope images. The pipeline runs end to end on the GPU, but the briefly trained scorers did not improve the threshold baseline. One deleted correct nuclei, and the other made no changes. The baseline found all {n_reference} nuclei in each of the two development images. On three denser training frames it missed most nuclei, which these local edits cannot recover.</p>
-<p>The <a href="#image-consistency">Part 1 CPU check</a> ranked edits by how closely their rendered shapes matched the image. Only grow passed the pooled local rule, but random grow also passed that rule in expectation. This does not show that applying edits improves a whole volume. The frames do not establish embryo independence or held-out accuracy. Part 2, the check on a real segmenter, is pending.</p></section>
+<p>The <a href="#image-consistency">Part 1 CPU check</a> ranked edits by how closely their rendered shapes matched the image. Only grow passed the pooled local rule, but random grow also passed that rule in expectation. This does not show that applying edits improves a whole volume.</p>
+<p>The <a href="#part2">Part 2 pilot</a> answered the remaining question with two runs. A 3D U-Net we trained left real errors for refinement on three of four held-out test frames, and reference-guided edits captured some of them (mean oracle gain {pq(part2_gain)}). But when the scorers were retrained against this baseline and benchmarked again, all of them still scored worse than the unedited baseline. Refinement therefore has measured headroom but no working scorer to capture it.</p></section>
 <section class="warn"><h2>Read this first</h2><ul>
 <li>This is an engineering pilot. Nothing here is held-out accuracy. The two evaluation frames were also among the three frames used to tune the baseline threshold.</li>
 <li>"validation" and "test" below are role labels I gave to two development frames (n = 1 image each). They are not the publisher's splits. No publisher validation or test image was opened.</li>
@@ -465,6 +545,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li>The ranking looks like a fixed offset per action type, not a response to the region. That fits a 16-step, width-4 model. I have not tested it directly, for example by checking whether scores track candidate quality within an action type. I would not scale up before that test.</li>
 </ul></section>
 {consistency_html}
+{part2_html}
 <section><h2>Data split status</h2><ul>
 <li>The embryo-level split is unresolved. The paper reports 31 embryos across 573 images in 55 public series keys, and the public archives split frames of one acquisition across train, validation and test. The publisher's own split is image-level.</li>
 <li>Two public-metadata groups match the paper's sequence lengths of 89 and 100 frames: {", ".join(f"{c['frames']} frames ({c['series'][0]}-{c['series'][-1]})" for c in candidates)}. These are inferred links, not verified embryo IDs. The previous provisional allocation split both groups.</li>
@@ -472,16 +553,17 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li>A scientific claim needs a series-to-embryo map from the data owners or an explicit decision to accept an image-level split.</li>
 </ul></section>
 <section><h2>Next</h2><ul>
-<li>Part 2 is pending: measure how much local edits can improve a real segmenter baseline.</li>
-<li>Test whether scorer outputs vary with candidate quality within an action type. If not, the scorers are not yet usable at this training scale.</li>
-<li>Keep the baseline as an explicit no-edit option when choosing gates. Select gates on a development set with more than one image.</li>
-<li>Match the training patches to inference regions, then retrain at a larger scale with a pre-registered comparison to E0 and the oracle.</li>
+<li>Part 2 is measured: headroom exists (+{pq(part2_gain)} mean oracle gain across the four held-out evaluation frames), but no tested scorer captures it. Retraining at job 69's training scale is not sufficient.</li>
+<li>If refinement work continues: train the scorers much longer on this error mix, consider a delete-aware objective (delete is where the headroom is), and treat the analytic ranking as insufficient for these candidates.</li>
+<li>A scientific claim still needs verified embryo groups. The current groups come from file sizes and time ranges.</li>
+<li>Otherwise, the defensible next step is to reframe the project around the negative result and the measured headroom, not another scorer round at the same scale.</li>
 </ul></section>
 <section><h2>Detail</h2><ul>
 <li><a href="gpu-development-eval-job69/report.html">E0-E5 development comparison</a></li>
 <li><a href="scorer-diagnostics-job69/report.html">Scorer diagnostics</a> and <a href="scorer-training-targets-job69/report.html">exact training patches</a></li>
 <li><a href="gpu-training-job69/report.html">GPU training receipt</a></li>
 <li><a href="blastospim-split-audit-v4/report.html">Split audit</a></li>
+<li><a href="segmenter-baseline-job90/report.html">Part 2 U-Net pilot</a> and <a href="segmenter-scorers-102/report.html">scorer refit benchmark</a></li>
 <li><a href="index.html">All reports</a>. Earlier pilots (CPU smoke, baseline sweeps) are in the index. All snapshots record a dirty git revision because nothing is committed yet.</li>
 </ul></section>
 </main></body></html>"""

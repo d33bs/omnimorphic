@@ -35,6 +35,20 @@ On December 3, 2026 (UTC), two more jobs ran on `b300-135-019` with one B300, tw
 
 On December 3, 2026, Slurm accepted job `90` on the `b300` partition. It can run on either `b300-135-019` or `b300-137-137`. It requests one node, one B300, two CPUs, 48 GiB of RAM, and 30 minutes of run time. There is no requeue or queue deadline.
 
+Job `90` completed that evening in 4 min 41 s on `b300-137-137` with exit `0:0`. The real-input smoke passed, seven new frame pairs were fetched from the training archive with CRC checks, and the [U-Net baseline](segmenter-baseline-scope.md) pilot ran on CUDA with the independent read-back verification passing (`pilot/verified.json`). Checksum-verified copies are in `artifacts/segmenter-baseline-job90`. The large per-frame masks (3.6 GB) remain on the cluster. See [`reports.md`](reports.md) for the result snapshot.
+
+## Results at a glance
+
+- Evaluated on four provisional held-out frames, one per embryo group.
+- Reference-guided local edits improved PQ on all four: `H4_015` 0.375 → 0.678, `T1_005` 0.072 → 0.304, and two frames that started at PQ 0.
+- The group-weighted mean gain is +0.157, above the 0.05 'real headroom' threshold in the scope doc.
+- On the two frames where the unedited model found no real nuclei (`F30_006`, `F46_112`: every predicted object a false positive), the gain is small local repair. The large gains are on `H4_015` and `T1_005`.
+- One frame per group, and groups are inferred, not verified. This is a feasibility result, still not held-out science.
+
 The run is in `omni-segmenter-20261203T194439Z.jebbuJ/` under the existing project directory. It reuses the job 38 runtime and the six staged input pairs from job 69. The batch must pass the real-input smoke test before it fetches the seven new frame pairs from the training archive. See the [input manifest](segmenter-pilot-inputs.json) and [evaluation scope](segmenter-baseline-scope.md). No result is available at submission time.
 
 A successful job has a passing `pilot/verified.json` and a matching `outputs.sha256`. Check both in addition to the terminal Slurm state.
+
+## Scorer refit on the U-Net baseline
+
+Jobs 92–102 (December 3–4, 2026) carried the refit through: three failed launches from staging mistakes (`92` module path, `94` old node guard, `95`/`96` cross-directory manifest paths, `97` missing archive-frame data directory — each fixed and retried in a fresh run directory), job `99` completed the real-input smoke, predicted all 13 baselines, and trained the scorers before hitting its 1-hour cap during the benchmark, and jobs `100`/`101` hit 2-hour caps in the benchmark itself. Job `102` (evaluate-only, 4-hour cap) completed in 2 h 10 min with exit `0:0` and a passing read-back (`baselines/verified.json`). Result: all tested scorers remain worse than the unedited baseline (`E2` 0.082 vs `E0` 0.149, `E4` 0.000); see [`segmenter-baseline-scope.md`](segmenter-baseline-scope.md) and the [job 102 report](../reports/segmenter-scorers-102/report.html). Checksum-verified copies are in `artifacts/segmenter-scorers-102`. Estimated benchmark cost going forward: one B300, 2 CPUs, at least 3 hours.

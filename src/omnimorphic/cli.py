@@ -195,9 +195,9 @@ def trigger(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.device == "cuda":
-            from .smoke import require_sunk_cuda
+            from .segmenter_pilot import require_segmenter_sunk_cuda
 
-            require_sunk_cuda()
+            require_segmenter_sunk_cuda()
         print(args.run(args))
     except (OSError, ValueError, RuntimeError, ImportError) as exc:
         parser.exit(2, f"omnimorphic: {exc}\n")

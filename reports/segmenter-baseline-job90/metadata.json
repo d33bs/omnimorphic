@@ -1,0 +1,23 @@
+{
+  "slug": "segmenter-baseline-job90",
+  "title": "U-Net baseline pilot (job 90)",
+  "generated_at": "2026-12-03T21:48:06Z",
+  "git_revision": "5115f0fc2d0ea4bc3f84816d1c41de8d32b7fde9",
+  "command": [
+    "uv run python scripts/segmenter_pilot.py --manifest docs/segmenter-pilot-inputs.json --data data --output pilot (SUNK job 90, one B300, 48G, 30 min cap)"
+  ],
+  "config": {
+    "steps": "500",
+    "width": "8",
+    "seed": "0",
+    "batch_size": "2",
+    "patch_zyx": "24,96,96",
+    "groups": "provisional_held_out_only"
+  },
+  "source": "artifacts/segmenter-baseline-job90/pilot/metrics.json",
+  "source_sha256": "33da2fc0fdd79a32c6a33091eb1f8d8d172c523542c181289b8949ef4a10fee3",
+  "source_bytes": 16182,
+  "package_version": "0.0.0.post1.dev2",
+  "python_version": "3.12.10",
+  "kind": "data"
+}

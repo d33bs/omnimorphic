@@ -1,6 +1,6 @@
 # Scope: does refinement have anything to fix?
 
-Status: Part 1 is complete on CPU. Part 2 is pending.
+Status: Part 1 is complete on CPU. Part 2 ran as a feasibility pilot on SUNK job 90; see below.
 
 ## The question
 
@@ -41,7 +41,60 @@ These are local rankings, not whole-volume improvement. The run did not apply th
 
 ## Part 2 (optional): a real segmenter baseline
 
-Pending. The proposal below describes how to measure room for improvement on errors from a real segmenter.
+Status: complete as a feasibility pilot (SUNK job 90). Results measured, decision met, caveats below.
+
+### What ran
+
+A small 3D U-Net (width 8, 500 steps) trained on nine training frames, predicted on four evaluation frames from four inferred embryo groups (`F30_006`, `F46_112`, `H4_015`, `T1_005`), and refined each prediction with the same local edits, scored once per frame against the reference labels (local oracle). The run, fetches, weighting, and per-group reporting follow this document's plan; the data manifest is [`segmenter-pilot-inputs.json`](segmenter-pilot-inputs.json). One frame per group:
+
+| Frame | Baseline PQ | Oracle PQ | Gain | Baseline errors |
+| --- | ---: | ---: | ---: | --- |
+| F30_006 | 0.000 | 0.068 | +0.068 | 85 objects, all false positives |
+| F46_112 | 0.000 | 0.026 | +0.026 | 30 objects, all false positives |
+| H4_015 | 0.375 | 0.678 | +0.302 | 15 false positives, 2 merges |
+| T1_005 | 0.072 | 0.304 | +0.232 | 38 false positives, 41 objects |
+
+Group-weighted mean oracle gain: **+0.157**.
+
+### What this means against the decision rule
+
+The mean gain exceeds 0.05, the 'refinement has real headroom' branch: local edits fix parts of what this trained segmenter gets wrong, mostly deleted false positives and split merges. On the two frames where the model found essentially nothing, the oracle can only clean up small fragments of what was predicted wrong.
+
+### Limits, unchanged
+
+- One frame per inferred group. Group labels come from file-metadata similarity, not verified embryo identity, so nothing here is held-out science.
+- A weak model can exaggerate headroom. On F30_006 and F46_112 the unedited model found no real nuclei; a stronger or stage-matched segmenter could shrink the apparent headroom.
+- The oracle uses labels. No scorer has been run against this baseline; the next step per the rule would be retraining scorers on these errors.
+
+Full per-frame numbers, error counts and the image-consistency rerun on these candidates are in the [job 90 snapshot](../reports/segmenter-baseline-job90/report.html) and `artifacts/segmenter-baseline-job90`.
+
+### Scorer refit outcome (SUNK jobs 92–99, 102)
+
+Following the decision rule above, the scorers were retrained against this baseline. Job 99 trained them on the nine training frames' candidate pools (direct and predictive, 16 steps, width 4, no evaluation frames used). Job 102 ran the full E0–E5 comparison on the held-out frames. Gate settings were selected on `F30_006` as validation; the reported test set was `F46_112`, `H4_015`, `T1_005`.
+
+| Method | Test PQ | Per frame |
+| --- | ---: | --- |
+| E0 unedited U-Net baseline | 0.149 | F46 0.000, H4 0.375, T1 0.072 |
+| E1 heuristic | 0.137 | F46 0.000, H4 0.317, T1 0.095 |
+| E2 direct scorer (retrained) | 0.082 | F46 0.000, H4 0.246, T1 0.000 |
+| E3 analytic renderer | 0.126 | F46 0.000, H4 0.280, T1 0.099 |
+| E4 predictive scorer (retrained) | 0.000 | all three 0.000 |
+| E5 reference oracle | 0.336 | F46 0.026, H4 0.678, T1 0.304 |
+
+Every tested scorer again scored worse than doing nothing. The retrained direct scorer lost ground where the model had found real nuclei, the predictive scorer with the selected permissive gates removed essentially all nuclei, and only the label-using oracle captured the headroom. An image-consistency check on these same candidates showed that grow — the only passing edit type against the threshold baseline — now consistently loses against keep, and delete, the edit type with real headroom here, is indistinguishable from random deletion.
+
+### Conclusion
+
+The decision rule is met twice, with opposite readings. Refinement has quantified headroom on a real segmenter's errors (mean oracle gain +0.157, above 0.05), but neither the analytic renderer nor the retrained learned scorers capture any of it over doing nothing. As an accuracy method, local refinement remains unproven and currently harmful; the defensible deliverable is this negative result with the measured headroom, the failing mechanisms, and the still-unverified embryo grouping. See the [job 102 snapshot](../reports/segmenter-scorers-102/report.html) and `artifacts/segmenter-scorers-102`.
+
+### Options beyond this pilot
+
+- A. Cellpose 3D, pretrained, still unverified on the cluster; a cheap second baseline to compare error types.
+- B. Retrain the scorers against this U-Net's candidates, per the decision rule. Cost similar to job 69 training.
+- C. Improve the U-Net itself (more steps, stage-matched training mix). More compute, and it moves the target rather than testing refinement.
+
+Option B was carried out (see the scorer refit outcome above). If work continues, the remaining plausible mechanisms are far longer scorer training on the actual candidate distributions (the 16-step training matched job 69, not this error mix), a delete-aware scoring objective, and verified embryo groups before any scientific claim.
+
 
 | Option | New dependency | Exposure to our frames | Cost and risk |
 | --- | --- | --- | --- |

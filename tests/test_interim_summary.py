@@ -203,3 +203,63 @@ def test_image_consistency_reports_local_results_from_run_snapshot():
     assert "not whole-volume improvement" in section
     assert "not independent embryos" in section
     assert 'href="image-consistency.json"' in section
+
+
+def _part2_metrics(tmp_path):
+    pilot = {
+        "engineering_only": True,
+        "mean_oracle_gain": 0.1573,
+        "headroom": "high",
+        "groups": {"g1": {"frames": 4, "mean_oracle_gain": 0.1573}},
+        "runtime": {"gpu": "NVIDIA B300 SXM6 PC"},
+        "frames": [
+            {
+                "frame": "H4_015",
+                "oracle_gain": 0.302,
+                "baseline": {
+                    "objects": 26,
+                    "pq": 0.375,
+                    "fp": 15,
+                    "missed_entirely": 0,
+                    "merges": 2,
+                },
+                "oracle": {"pq": 0.678},
+            }
+        ],
+    }
+    scorers = {
+        "engineering_only": True,
+        "test": {
+            "methods": {
+                key: {
+                    "pq": value,
+                    "images": [
+                        {"image_id": "F46_112", "pq": 0.0},
+                        {"image_id": "H4_015", "pq": 0.375},
+                        {"image_id": "T1_005", "pq": 0.072},
+                    ],
+                }
+                for key, value in (
+                    ("E0", 0.149),
+                    ("E1", 0.137),
+                    ("E2", 0.082),
+                    ("E3", 0.126),
+                    ("E4", 0.0),
+                    ("E5", 0.336),
+                )
+            }
+        },
+    }
+    pilot_path = tmp_path / "pilot.json"
+    scorer_path = tmp_path / "scorers.json"
+    pilot_path.write_text(json.dumps(pilot))
+    scorer_path.write_text(json.dumps(scorers))
+    return summary.segmenter_section(pilot_path, scorer_path)
+
+
+def test_part2_section_reports_headroom_and_scorer_failure(tmp_path):
+    section = _part2_metrics(tmp_path)
+    assert "+0.157" in section and "0.149" in section and "0.082" in section
+    assert "0.000" in section and "0.336" in section
+    assert "segmenter-scorers-102/report.html" in section
+    assert "threshold 0" in section

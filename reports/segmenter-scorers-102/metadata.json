@@ -1,0 +1,24 @@
+{
+  "slug": "segmenter-scorers-102",
+  "title": "Scorer refit against the U-Net baseline (jobs 92-99, 102)",
+  "generated_at": "2026-12-04T05:21:32Z",
+  "git_revision": "5115f0fc2d0ea4bc3f84816d1c41de8d32b7fde9-dirty",
+  "command": [
+    "omnimorphic.cli train (job 99) + omnimorphic.cli evaluate --engineering-only (job 102) on segmenter-derived baselines; one B300, 48G"
+  ],
+  "config": {
+    "train_frames": "9",
+    "steps": "16",
+    "width": "4",
+    "seed": "0",
+    "validation_frame": "F30_006",
+    "test_frames": "F46_112,H4_015,T1_005",
+    "baseline": "job90_U-Net_predicted"
+  },
+  "source": "artifacts/segmenter-scorers-102/scorer-metrics.json",
+  "source_sha256": "d24c0662603fe915ced32c8203044e15fca740025257b1a78b4f139515c54f5e",
+  "source_bytes": 33953,
+  "package_version": "0.0.0.post1.dev2",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}
