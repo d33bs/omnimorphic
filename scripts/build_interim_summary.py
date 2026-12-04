@@ -171,7 +171,9 @@ def table(head: list[str], rows: list[list[str]]) -> str:
     return f"<table><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def segmenter_section(pilot_metrics: Path, scorer_metrics: Path) -> str:
+def segmenter_section(
+    pilot_metrics: Path, scorer_metrics: Path, cellpose_metrics: Path | None = None
+) -> str:
     """Render the Part 2 pilot and refit-scorer results from saved run JSONs."""
     pilot = load(pilot_metrics)
     scorers = load(scorer_metrics)
@@ -205,6 +207,8 @@ def segmenter_section(pilot_metrics: Path, scorer_metrics: Path) -> str:
     ]
     runtime = f"{pilot['runtime']['gpu']} (job 90); benchmark 2 h 10 m (job 102)"
     oracle_mean = pq(pilot["mean_oracle_gain"])
+    cellpose = load(cellpose_metrics) if cellpose_metrics else None
+    baseline_pq = {r["frame"]: r["baseline"]["pq"] for r in pilot["frames"]}
     groups_note = f"{len(pilot['groups'])} inferred groups, one evaluation frame each"
     return (
         f'<section id="part2"><h2>Part 2: a real segmenter baseline (provisional groups)</h2>'
@@ -237,9 +241,25 @@ def segmenter_section(pilot_metrics: Path, scorer_metrics: Path) -> str:
         "selection methods tested captures any of it. As an accuracy method it stays unproven "
         "and currently harmful; the defensible result is this negative finding plus the "
         "quantified headroom.</li></ul>"
-        "<p>Per-image method details: <a href='segmenter-baseline-job90/report.html'>U-Net pilot"
+        + cellpose_note(cellpose, baseline_pq)
+        + "<p>Per-image method details: <a href='segmenter-baseline-job90/report.html'>U-Net pilot"
         "</a> and <a href='segmenter-scorers-102/report.html'>scorer refit benchmark</a>.</p>"
         "</section>"
+    )
+
+
+def cellpose_note(cellpose: dict | None, baseline_pq: dict[str, float]) -> str:
+    """A short paragraph for the optional pretrained Cellpose comparison."""
+    if not cellpose or not cellpose.get("metrics", {}).get("pq"):
+        return ""
+    metrics = cellpose["metrics"]
+    return (
+        "<p><b>Pretrained comparison (untuned):</b> Cellpose 4 (cpsam, 3D) on the same "
+        f"frame {html.escape(str(cellpose['frame']))} scored PQ {pq(metrics['pq'])} with "
+        f"{metrics['fp']} false positives and {metrics['fn']} misses against "
+        f"{cellpose['reference_nuclei']} reference nuclei, below the U-Net baseline's "
+        f"{pq(baseline_pq[cellpose['frame']])} on that frame. Lower bound, single config. "
+        "See the <a href='cellpose-cp4-112/report.html'>Cellpose snapshot</a>.</p>"
     )
 
 
@@ -488,6 +508,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
     part2_html = segmenter_section(
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json",
         artifacts.parent / "segmenter-scorers-102" / "scorer-metrics.json",
+        artifacts.parent / "cellpose-job-112" / "metrics.json",
     )
     part2_gain = load(
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json"

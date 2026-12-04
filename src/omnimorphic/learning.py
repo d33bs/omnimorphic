@@ -410,7 +410,7 @@ def _patches(volume: TrainingVolume):
                 else volume.labels[crop].copy()
             )
             patch[within] = candidate.labels[local]
-            labels.append(patch)
+            labels.append((patch, candidate.action))
         if labels:
             is_clean = region in regions[len(regions) - len(clean[:2]) :]
             if is_clean and len(labels) > 1:
@@ -420,15 +420,30 @@ def _patches(volume: TrainingVolume):
                 yield crop, labels, "clean" if is_clean else "real_baseline"
 
 
+def _pair_weights(actions, delete_weight: float) -> list[float]:
+    """Ranking weight per candidate pair: pairs touching a delete get boosted."""
+    if delete_weight < 1:
+        raise ValueError("delete weight must be at least 1")
+    return [
+        delete_weight if ("delete" in (actions[i], actions[j])) else 1.0
+        for i in range(len(actions))
+        for j in range(i + 1, len(actions))
+    ]
+
+
 def _masked_l1(a: np.ndarray, b: np.ndarray, valid: np.ndarray) -> float:
     return float(np.abs(a - b)[valid].mean())
 
 
 def _training_signature(
-    train, validation, device, width, seed, learning_rate, tie_tolerance
+    train, validation, device, width, seed, learning_rate, tie_tolerance, delete_weight
 ):
     digest = hashlib.sha256()
-    digest.update(repr((device, width, seed, learning_rate, tie_tolerance)).encode())
+    digest.update(
+        repr(
+            (device, width, seed, learning_rate, tie_tolerance, delete_weight)
+        ).encode()
+    )
     for group in (train, validation or ()):
         digest.update(str(len(group)).encode())
         for volume in group:
@@ -470,6 +485,7 @@ def train_bundle(
     resume: bool = False,
     learning_rate: float = 1e-3,
     tie_tolerance: float = 0.01,
+    delete_weight: float = 1.0,
 ) -> LearnedBundle:
     if not train or steps < 0 or width < 1 or checkpoint_interval < 1:
         raise ValueError(
@@ -507,7 +523,14 @@ def train_bundle(
         for name, scorer in bundle.scorers.items()
     }
     signature = _training_signature(
-        train, validation, device, width, seed, learning_rate, tie_tolerance
+        train,
+        validation,
+        device,
+        width,
+        seed,
+        learning_rate,
+        tie_tolerance,
+        delete_weight,
     )
     state = None
     start = 0
@@ -674,14 +697,15 @@ def train_bundle(
                 >= bundle.validation_reconstruction["analytic_l1"]
             )
     for volume in train:
-        for _, labels, provenance in _patches(volume):
-            bundle.candidate_provenance[provenance] += len(labels)
+        for _, candidates, provenance in _patches(volume):
+            bundle.candidate_provenance[provenance] += len(candidates)
     # Both scorers traverse the same patches and targets. The renderer choice is frozen.
+    volume_patches = {id(volume): list(_patches(volume)) for volume in train}
     for name, scorer in bundle.scorers.items():
         optimizer = scorer_optimizers[name]
         for step in range(progress[name], steps):
             volume = train[step % len(train)]
-            available = list(_patches(volume))
+            available = volume_patches[id(volume)]
             if not available:
                 progress[name] = step + 1
                 save_progress()
@@ -698,10 +722,11 @@ def train_bundle(
                 continue
             image = _tensor(volume.image[crop] * valid_np).to(device)
             spac = _spacing(volume.spacing, volume.image[crop].shape).to(device)
-            scores, qualities = [], []
+            scores, qualities, actions = [], [], []
             scorer.train()
             optimizer.zero_grad()
-            for labels in candidates:
+            for labels, action in candidates:
+                actions.append(action)
                 feat = torch.from_numpy(_features(labels, volume.spacing))[None].to(
                     device
                 )
@@ -719,28 +744,26 @@ def train_bundle(
                     scorer(image, feat, spac, aux, _tensor(valid_np).to(device))
                 )
                 qualities.append(_quality(volume.labels[crop], labels, valid_np))
+            pair_weights = _pair_weights(actions, delete_weight)
             values = torch.cat(scores)
             target = torch.tensor(qualities, dtype=torch.float32, device=device)
             loss = F.mse_loss(values, target)
-            pairs = [
-                (i, j)
-                for i in range(len(qualities))
-                for j in range(i + 1, len(qualities))
-                if abs(qualities[i] - qualities[j]) > tie_tolerance
-            ]
-            if pairs:
-                loss = (
-                    loss
-                    + torch.stack(
-                        [
+            terms, weights, index = [], [], 0
+            for i in range(len(qualities)):
+                for j in range(i + 1, len(qualities)):
+                    if abs(qualities[i] - qualities[j]) > tie_tolerance:
+                        terms.append(
                             F.softplus(
                                 -np.sign(qualities[j] - qualities[i])
                                 * (values[j] - values[i])
                             )
-                            for i, j in pairs
-                        ]
-                    ).mean()
-                )
+                        )
+                        weights.append(pair_weights[index])
+                    index += 1
+            if terms:
+                loss = loss + torch.stack(terms).mul(
+                    torch.tensor(weights, device=device)
+                ).sum() / len(terms)
             loss.backward()
             bundle.scorer_gradient_norm[name] = sum(
                 float(p.grad.abs().sum())

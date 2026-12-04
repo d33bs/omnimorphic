@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pretrained Cellpose 4 (cpsam) 3D baseline, one held-out frame (job 112)</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#e5ecec}body{margin:0;padding:clamp(1rem,4vw,3rem);max-width:1100px;line-height:1.5}h1,h2{line-height:1.2;font-weight:600}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:0}section{background:#17232d;border:1px solid #334551;border-radius:12px;padding:1.25rem;margin:1.25rem 0}.muted{color:#afc1c5}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><header><p class="muted">Published snapshot</p><h1>Pretrained Cellpose 4 (cpsam) 3D baseline, one held-out frame (job 112)</h1></header><section><h2>Run metadata</h2><pre>{
+  &quot;slug&quot;: &quot;cellpose-cp4-112&quot;,
+  &quot;title&quot;: &quot;Pretrained Cellpose 4 (cpsam) 3D baseline, one held-out frame (job 112)&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-04T16:47:28Z&quot;,
+  &quot;git_revision&quot;: &quot;4e02d53ea2541e25e61c107aa39e19c64a302f58-dirty&quot;,
+  &quot;command&quot;: [
+    &quot;cellpose 4.2.1.1 cpsam_v2, do_3D, diameter 67.6 px, anisotropy 9.6; 1 B300 (job 112), 94.8 s eval&quot;
+  ],
+  &quot;config&quot;: {
+    &quot;model&quot;: &quot;cpsam_v2&quot;,
+    &quot;flow_threshold&quot;: &quot;0.4&quot;,
+    &quot;cellprob_threshold&quot;: &quot;0.0&quot;,
+    &quot;frame&quot;: &quot;H4_015&quot;,
+    &quot;untuned_single_config&quot;: &quot;true&quot;
+  },
+  &quot;source&quot;: &quot;/tmp/cellpose-sanitized.json&quot;,
+  &quot;package_version&quot;: &quot;0.0.0.post1.dev2&quot;,
+  &quot;python_version&quot;: &quot;3.12.10&quot;,
+  &quot;kind&quot;: &quot;data&quot;
+}</pre></section><section><h2>Data</h2><pre>{
+  &quot;frame&quot;: &quot;H4_015&quot;,
+  &quot;gpu&quot;: true,
+  &quot;image_shape&quot;: [
+    71,
+    1564,
+    1087
+  ],
+  &quot;image_dtype&quot;: &quot;uint16&quot;,
+  &quot;reference_nuclei&quot;: 15,
+  &quot;cellpose_version&quot;: &quot;4.2.1.1&quot;,
+  &quot;torch_version&quot;: &quot;2.15.0+cu132&quot;,
+  &quot;cuda_available&quot;: true,
+  &quot;cuda_device&quot;: &quot;NVIDIA B300 SXM6 PC&quot;,
+  &quot;cuda_capability&quot;: [
+    10,
+    3
+  ],
+  &quot;torch_threads&quot;: 8,
+  &quot;model_name&quot;: &quot;cpsam_v2&quot;,
+  &quot;diam_mean&quot;: -1.0,
+  &quot;reference_diam_um_mean&quot;: 14.06,
+  &quot;diameter_px_used&quot;: 67.6,
+  &quot;anisotropy&quot;: 9.615,
+  &quot;flow_threshold&quot;: 0.4,
+  &quot;cellprob_threshold&quot;: 0.0,
+  &quot;eval_seconds&quot;: 94.8,
+  &quot;gpu_seconds&quot;: null,
+  &quot;pred_nuclei&quot;: 25,
+  &quot;metrics&quot;: {
+    &quot;pq&quot;: 0.14575565442455957,
+    &quot;tp&quot;: 5,
+    &quot;fp&quot;: 20,
+    &quot;fn&quot;: 10,
+    &quot;sum_iou&quot;: 2.915113088491191,
+    &quot;detection_precision_50&quot;: 0.2,
+    &quot;detection_precision_75&quot;: 0.0
+  },
+  &quot;elapsed_seconds&quot;: 105.3,
+  &quot;host&quot;: &quot;b300-135-019&quot;,
+  &quot;python&quot;: &quot;3.12.3&quot;
+}</pre></section></main></body></html>

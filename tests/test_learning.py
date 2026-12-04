@@ -192,3 +192,33 @@ def test_scorer_ignores_invalid_voxels_in_pooling():
     image[~valid] = 100
     changed = scorer(image, features, spacing, auxiliary, valid)
     torch.testing.assert_close(original, changed)
+
+
+def test_patches_expose_candidate_actions():
+    from omnimorphic.learning import TrainingVolume, _patches
+
+    z, y, x = np.indices((4, 20, 20))
+    label = ((z - 2) ** 2 * 4 + (y - 10) ** 2 + (x - 10) ** 2 < 30).astype(np.uint32)
+    labels = np.where(label, 1, 0).astype(np.uint32)
+    baseline = labels.copy()
+    baseline[1:4, 1:4, 15:18] = 2  # a phantom object: delete candidates must exist
+    volume = TrainingVolume(
+        labels.astype(np.float32), labels, baseline, (1.0, 1.0, 1.0)
+    )
+    actions = [
+        action
+        for _, candidates, provenance in _patches(volume)
+        if provenance == "real_baseline"
+        for _, action in candidates
+    ]
+    assert "delete" in actions
+
+
+def test_pair_weights_boost_delete_pairs():
+    from omnimorphic.learning import _pair_weights
+
+    assert _pair_weights(["grow", "grow", "keep"], 1.0) == [1.0, 1.0, 1.0]
+    weights = _pair_weights(["delete", "keep", "grow"], 4.0)
+    assert weights == [4.0, 4.0, 1.0]
+    with pytest.raises(ValueError, match="at least 1"):
+        _pair_weights(["keep"], 0.5)

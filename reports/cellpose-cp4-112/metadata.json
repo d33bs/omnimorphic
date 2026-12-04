@@ -1,0 +1,22 @@
+{
+  "slug": "cellpose-cp4-112",
+  "title": "Pretrained Cellpose 4 (cpsam) 3D baseline, one held-out frame (job 112)",
+  "generated_at": "2026-12-04T16:47:28Z",
+  "git_revision": "4e02d53ea2541e25e61c107aa39e19c64a302f58-dirty",
+  "command": [
+    "cellpose 4.2.1.1 cpsam_v2, do_3D, diameter 67.6 px, anisotropy 9.6; 1 B300 (job 112), 94.8 s eval"
+  ],
+  "config": {
+    "model": "cpsam_v2",
+    "flow_threshold": "0.4",
+    "cellprob_threshold": "0.0",
+    "frame": "H4_015",
+    "untuned_single_config": "true"
+  },
+  "source": "/tmp/cellpose-sanitized.json",
+  "source_sha256": "6cc37633dd1be77fdd6c6c0a8906db3ca5140e3b3503da65b07dbe6b36c5d390",
+  "source_bytes": 869,
+  "package_version": "0.0.0.post1.dev2",
+  "python_version": "3.12.10",
+  "kind": "data"
+}

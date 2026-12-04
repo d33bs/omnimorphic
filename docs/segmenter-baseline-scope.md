@@ -93,7 +93,11 @@ The decision rule is met twice, with opposite readings. Refinement has quantifie
 - B. Retrain the scorers against this U-Net's candidates, per the decision rule. Cost similar to job 69 training.
 - C. Improve the U-Net itself (more steps, stage-matched training mix). More compute, and it moves the target rather than testing refinement.
 
+Option A was carried out (SUNK job 112). Pretrained Cellpose 4 (`cpsam_v2`, do_3D, diameter 67.6 px from the 14.06 µm reference mean, anisotropy 9.615) scored **PQ 0.146** on `H4_015` — 5 true positives, 20 false positives, 4 misses against 15 reference nuclei — below our U-Net's 0.375 on the same frame. The errors match the paper's report on Cellpose models: many false positives. This is an untuned single config on one frame and a lower bound rather than Cellpose's best. See the [job 112 snapshot](../reports/cellpose-cp4-112/report.html) and `artifacts/cellpose-job-112`.
+
 Option B was carried out (see the scorer refit outcome above). If work continues, the remaining plausible mechanisms are far longer scorer training on the actual candidate distributions (the 16-step training matched job 69, not this error mix), a delete-aware scoring objective, and verified embryo groups before any scientific claim.
+
+Option C contact path: a ready-to-send request for the series-to-embryo mapping is in [`contact-request-draft.md`](contact-request-draft.md).
 
 
 | Option | New dependency | Exposure to our frames | Cost and risk |

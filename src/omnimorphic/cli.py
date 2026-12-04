@@ -79,6 +79,7 @@ def _train(args):
         checkpoint=args.checkpoint,
         checkpoint_interval=args.checkpoint_interval,
         resume=args.resume,
+        delete_weight=args.delete_weight,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     bundle.save(args.output)
@@ -92,6 +93,7 @@ def _train(args):
                 "steps": args.steps,
                 "width": args.width,
                 "device": args.device,
+                "delete_weight": args.delete_weight,
                 "train_volumes": len(volumes["train"]),
                 "validation_volumes": len(volumes["validation"]),
             },
@@ -164,6 +166,12 @@ def _parser():
     )
     train.add_argument(
         "--resume", action="store_true", help="Resume a trusted local checkpoint"
+    )
+    train.add_argument(
+        "--delete-weight",
+        type=float,
+        default=1.0,
+        help="Ranking-loss weight for candidate pairs that involve a delete",
     )
     train.set_defaults(run=_train)
     evaluate = commands.add_parser(
