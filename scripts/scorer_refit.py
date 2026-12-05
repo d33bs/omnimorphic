@@ -232,13 +232,19 @@ def main() -> None:
     verify_args.add_argument("--weights", type=Path, required=True)
     verify_args.add_argument("--segmenter", type=Path, required=True)
     verify_args.add_argument("--baselines", type=Path, required=True)
+    verify_args.add_argument(
+        "--receipt",
+        type=Path,
+        help="where to write the receipt (default: verified.json in --baselines)",
+    )
     args = parser.parse_args()
     if args.command == "predict":
         predict(args, pilot_rows(args.frames))
     else:
         result = verify(args)
         result["read_back"] = "passed"
-        with (args.baselines / "verified.json").open("x") as stream:
+        receipt = args.receipt or args.baselines / "verified.json"
+        with receipt.open("x") as stream:
             json.dump(result, stream, indent=2, allow_nan=False)
             stream.write("\n")
 

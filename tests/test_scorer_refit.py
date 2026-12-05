@@ -297,6 +297,25 @@ def test_verify_rejects_metrics_that_do_not_cover_the_evaluation_frames(tmp_path
     verified = json.loads((baselines / "verified.json").read_text())
     assert verified["frames"] == ["C_001"] and verified["read_back"] == "passed"
 
+    # A reused baselines directory already holds a receipt; a new run must write
+    # its own and must not touch (or fail on) the shared one.
+    shared = (baselines / "verified.json").read_text()
+    receipt = tmp_path / "run" / "verified.json"
+    receipt.parent.mkdir()
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/scorer_refit.py"),
+            *verify_args,
+            "--receipt",
+            str(receipt),
+        ],
+        check=True,
+        timeout=60,
+    )
+    assert json.loads(receipt.read_text())["read_back"] == "passed"
+    assert (baselines / "verified.json").read_text() == shared
+
 
 def test_predict_reads_frames_across_two_data_dirs(tmp_path):
     pytest.importorskip("torch")

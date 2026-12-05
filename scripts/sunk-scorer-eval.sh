@@ -34,7 +34,7 @@ cli evaluate --device cuda --engineering-only \
 mark 'read-back verification'
 refit verify --frames "$prevrun/docs/segmenter-pilot-inputs.json" \
     --metrics scorer-metrics.json --weights "$prevrun/scorers.safetensors" \
-    --segmenter "$4" --baselines "$prevrun/baselines"
-sha256sum scorer-metrics.json "$prevrun/scorers.safetensors" \
+    --segmenter "$4" --baselines "$prevrun/baselines" --receipt verified.json
+sha256sum scorer-metrics.json "$prevrun/scorers.safetensors" verified.json \
     "$prevrun/baselines/verified.json" > outputs.sha256
 mark 'verified successfully'

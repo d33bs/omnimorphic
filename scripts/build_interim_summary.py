@@ -172,7 +172,10 @@ def table(head: list[str], rows: list[list[str]]) -> str:
 
 
 def segmenter_section(
-    pilot_metrics: Path, scorer_metrics: Path, cellpose_metrics: Path | None = None
+    pilot_metrics: Path,
+    scorer_metrics: Path,
+    cellpose_metrics: Path | None = None,
+    delete_weighted_metrics: Path | None = None,
 ) -> str:
     """Render the Part 2 pilot and refit-scorer results from saved run JSONs."""
     pilot = load(pilot_metrics)
@@ -238,13 +241,61 @@ def segmenter_section(
         "grow, its Part 1 winner, loses against keep in 13 of 13 informative regions on these "
         "candidates.</li>"
         "<li>Conclusion: refinement has measured headroom, but none of the score-based "
-        "selection methods tested captures any of it. As an accuracy method it stays unproven "
-        "and currently harmful; the defensible result is this negative finding plus the "
-        "quantified headroom.</li></ul>"
+        "selection methods tested has been shown to capture any of it. As an accuracy method "
+        "it stays unproven; the 16-step scorers were harmful, and the defensible result is "
+        "this negative finding plus the quantified headroom.</li></ul>"
+        + delete_weighted_note(
+            load(delete_weighted_metrics) if delete_weighted_metrics else None
+        )
         + cellpose_note(cellpose, baseline_pq)
         + "<p>Per-image method details: <a href='segmenter-baseline-job90/report.html'>U-Net pilot"
         "</a> and <a href='segmenter-scorers-102/report.html'>scorer refit benchmark</a>.</p>"
         "</section>"
+    )
+
+
+def delete_weighted_note(metrics: dict | None) -> str:
+    """A second scorer table for the longer delete-weighted retrain, if present."""
+    if metrics is None:
+        return ""
+    if metrics.get("engineering_only") is not True:
+        raise ValueError("expected an engineering-only delete-weighted run")
+    test = metrics["test"]
+    methods = test["methods"]
+    paired = test["paired"]["E4_minus_E0"]
+    low, high = paired["bootstrap_95_ci"]
+    if low > 0:
+        verdict = (
+            "The interval excludes zero: on these three frames the predictive scorer beats "
+            "doing nothing (engineering-only, provisional groups, so not a held-out claim)."
+        )
+    elif high < 0:
+        verdict = "The interval excludes zero: the predictive scorer is worse than doing nothing."
+    else:
+        verdict = (
+            "The interval includes zero, so this run does not separate the predictive scorer "
+            "from doing nothing; it has not been shown to beat doing nothing."
+        )
+    rows = [
+        [name, pq(methods[key]["pq"])]
+        for name, key in (
+            ("E0 unedited baseline", "E0"),
+            ("E2 direct scorer", "E2"),
+            ("E4 predictive scorer", "E4"),
+            ("E5 reference oracle", "E5"),
+        )
+    ]
+    return (
+        "<h3>Does longer, delete-weighted training help? (jobs 110 and 122)</h3>"
+        "<p>The scorers were retrained for 2,000 steps (instead of 16) with candidate pairs "
+        "that involve a delete weighted 4 times in the ranking loss, then benchmarked on the "
+        "same three test frames.</p>"
+        + table(["Method", "Test PQ"], rows)
+        + f"<p>Predictive minus unedited baseline: {paired['mean']:+.3f} mean PQ "
+        f"(95% bootstrap interval [{low:+.3f}, {high:+.3f}] over three frames). {verdict} "
+        "Unlike the 16-step predictive scorer, it no longer removes essentially every object, "
+        "which is the gain from this change. See the "
+        "<a href='segmenter-scorers-122/report.html'>delete-weighted benchmark</a>.</p>"
     )
 
 
@@ -509,6 +560,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json",
         artifacts.parent / "segmenter-scorers-102" / "scorer-metrics.json",
         artifacts.parent / "cellpose-job-112" / "metrics.json",
+        artifacts.parent / "segmenter-scorers-122" / "scorer-metrics.json",
     )
     part2_gain = load(
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json"
@@ -584,7 +636,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li><a href="scorer-diagnostics-job69/report.html">Scorer diagnostics</a> and <a href="scorer-training-targets-job69/report.html">exact training patches</a></li>
 <li><a href="gpu-training-job69/report.html">GPU training receipt</a></li>
 <li><a href="blastospim-split-audit-v4/report.html">Split audit</a></li>
-<li><a href="segmenter-baseline-job90/report.html">Part 2 U-Net pilot</a> and <a href="segmenter-scorers-102/report.html">scorer refit benchmark</a></li>
+<li><a href="segmenter-baseline-job90/report.html">Part 2 U-Net pilot</a>, <a href="segmenter-scorers-102/report.html">scorer refit benchmark</a> and <a href="segmenter-scorers-122/report.html">delete-weighted retrain benchmark</a></li>
 <li><a href="index.html">All reports</a>. Earlier pilots (CPU smoke, baseline sweeps) are in the index. All snapshots record a dirty git revision because nothing is committed yet.</li>
 </ul></section>
 </main></body></html>"""

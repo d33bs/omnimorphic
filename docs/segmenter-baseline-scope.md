@@ -83,9 +83,27 @@ Following the decision rule above, the scorers were retrained against this basel
 
 Every tested scorer again scored worse than doing nothing. The retrained direct scorer lost ground where the model had found real nuclei, the predictive scorer with the selected permissive gates removed essentially all nuclei, and only the label-using oracle captured the headroom. An image-consistency check on these same candidates showed that grow — the only passing edit type against the threshold baseline — now consistently loses against keep, and delete, the edit type with real headroom here, is indistinguishable from random deletion.
 
+### Delete-weighted retrain (SUNK jobs 110 and 122)
+
+In job 102 the direct scorer ranked delete first almost everywhere, and the predictive scorer with permissive gates removed nearly every object. Job 110 retrained both scorers on the same nine frames' candidate pools for 2,000 steps (instead of 16) and counted a delete-versus-other pair four times in the ranking loss. Job 122 then ran the same E0–E5 benchmark on the same test frames.
+
+| Method | Job 102 test PQ | Job 122 test PQ | Job 122 per frame |
+| --- | ---: | ---: | --- |
+| E0 unedited U-Net baseline | 0.149 | 0.149 | F46 0.000, H4 0.375, T1 0.072 |
+| E2 direct scorer | 0.082 | 0.082 | F46 0.000, H4 0.246, T1 0.000 |
+| E4 predictive scorer | 0.000 | 0.160 | F46 0.029, H4 0.306, T1 0.144 |
+| E5 reference oracle | 0.336 | 0.336 | F46 0.026, H4 0.678, T1 0.304 |
+
+- The predictive scorer no longer removes everything. It beats the direct scorer by +0.078 PQ (95% bootstrap interval 0.029 to 0.144).
+- It is not shown to beat doing nothing. Predictive minus baseline is +0.011 (interval −0.070 to +0.072, three frames, one per inferred group). It helped on two frames (F46 +0.029, T1 +0.072) and hurt on one (H4 −0.069).
+- The direct scorer's PQ is identical to job 102, but its edits differ (false positives fell from 30 to 26 on F46 and from 41 to 36 on T1), so the new weights were used. Two of its three frames are at exactly 0, which hides the change.
+- Still engineering-only on provisional groups. Nothing here is a held-out claim.
+
+See the [job 122 snapshot](../reports/segmenter-scorers-122/report.html) and `artifacts/segmenter-scorers-122`.
+
 ### Conclusion
 
-The decision rule is met twice, with opposite readings. Refinement has quantified headroom on a real segmenter's errors (mean oracle gain +0.157, above 0.05), but neither the analytic renderer nor the retrained learned scorers capture any of it over doing nothing. As an accuracy method, local refinement remains unproven and currently harmful; the defensible deliverable is this negative result with the measured headroom, the failing mechanisms, and the still-unverified embryo grouping. See the [job 102 snapshot](../reports/segmenter-scorers-102/report.html) and `artifacts/segmenter-scorers-102`.
+The decision rule is met twice, with opposite readings. Refinement has quantified headroom on a real segmenter's errors (mean oracle gain +0.157, above 0.05), but neither the analytic renderer nor the retrained learned scorers have been shown to capture any of it over doing nothing. The 16-step scorers were harmful; the delete-weighted predictive scorer is no longer harmful but is statistically indistinguishable from doing nothing on three frames. As an accuracy method, local refinement remains unproven; the defensible deliverable is this negative result with the measured headroom, the failing mechanisms, and the still-unverified embryo grouping. See the [job 102 snapshot](../reports/segmenter-scorers-102/report.html) and [job 122 snapshot](../reports/segmenter-scorers-122/report.html).
 
 ### Options beyond this pilot
 
@@ -95,9 +113,9 @@ The decision rule is met twice, with opposite readings. Refinement has quantifie
 
 Option A was carried out (SUNK job 112). Pretrained Cellpose 4 (`cpsam_v2`, do_3D, diameter 67.6 px from the 14.06 µm reference mean, anisotropy 9.615) scored **PQ 0.146** on `H4_015` — 5 true positives, 20 false positives, 4 misses against 15 reference nuclei — below our U-Net's 0.375 on the same frame. The errors match the paper's report on Cellpose models: many false positives. This is an untuned single config on one frame and a lower bound rather than Cellpose's best. See the [job 112 snapshot](../reports/cellpose-cp4-112/report.html) and `artifacts/cellpose-job-112`.
 
-Option B was carried out (see the scorer refit outcome above). If work continues, the remaining plausible mechanisms are far longer scorer training on the actual candidate distributions (the 16-step training matched job 69, not this error mix), a delete-aware scoring objective, and verified embryo groups before any scientific claim.
+Option B was carried out twice (see the scorer refit outcome and the delete-weighted retrain above). If work continues, the remaining plausible mechanisms are a stronger base segmenter (the U-Net and Cellpose both leave many false positives), more training frames and more than one frame per test group so that a gain of this size can be told apart from noise, and verified embryo groups before any scientific claim.
 
-Option C contact path: a ready-to-send request for the series-to-embryo mapping is in [`contact-request-draft.md`](contact-request-draft.md).
+Embryo-map contact path: a ready-to-send request for the series-to-embryo mapping is in [`contact-request-draft.md`](contact-request-draft.md).
 
 
 | Option | New dependency | Exposure to our frames | Cost and risk |

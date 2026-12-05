@@ -263,3 +263,59 @@ def test_part2_section_reports_headroom_and_scorer_failure(tmp_path):
     assert "0.000" in section and "0.336" in section
     assert "segmenter-scorers-102/report.html" in section
     assert "threshold 0" in section
+    assert "segmenter-scorers-122" not in section
+
+
+def _delete_weighted(tmp_path, low, high):
+    metrics = {
+        "engineering_only": True,
+        "test": {
+            "methods": {
+                key: {"pq": value, "images": []}
+                for key, value in (
+                    ("E0", 0.149),
+                    ("E2", 0.082),
+                    ("E4", 0.160),
+                    ("E5", 0.336),
+                )
+            },
+            "paired": {
+                "E4_minus_E0": {"mean": 0.0105, "bootstrap_95_ci": [low, high]},
+                "E4_minus_E2": {"mean": 0.0776, "bootstrap_95_ci": [0.029, 0.144]},
+            },
+        },
+    }
+    path = tmp_path / "delete-weighted.json"
+    path.write_text(json.dumps(metrics))
+    return path
+
+
+def _part2_with_delete_weighted(tmp_path, low, high):
+    _part2_metrics(tmp_path)
+    return summary.segmenter_section(
+        tmp_path / "pilot.json",
+        tmp_path / "scorers.json",
+        delete_weighted_metrics=_delete_weighted(tmp_path, low, high),
+    )
+
+
+def test_part2_reports_the_delete_weighted_run_without_overclaiming(tmp_path):
+    section = _part2_with_delete_weighted(tmp_path, -0.070, 0.072)
+    assert "segmenter-scorers-122/report.html" in section
+    assert "0.160" in section and "+0.011" in section
+    assert "[-0.070, +0.072]" in section
+    assert "includes zero" in section and "excludes zero" not in section
+    assert "has not been shown to beat doing nothing" in section
+
+
+def test_part2_says_when_the_interval_excludes_zero(tmp_path):
+    section = _part2_with_delete_weighted(tmp_path, 0.020, 0.090)
+    assert "excludes zero" in section and "includes zero" not in section
+    assert "beats doing nothing" in section
+    assert "has not been shown to beat" not in section
+
+
+def test_part2_says_when_the_predictive_scorer_is_worse(tmp_path):
+    section = _part2_with_delete_weighted(tmp_path, -0.090, -0.020)
+    assert "worse than doing nothing" in section
+    assert "has not been shown to beat" not in section

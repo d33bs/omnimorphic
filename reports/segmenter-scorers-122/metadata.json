@@ -1,0 +1,25 @@
+{
+  "slug": "segmenter-scorers-122",
+  "title": "Delete-weighted scorer retrain against the U-Net baseline (jobs 110, 122)",
+  "generated_at": "2026-12-05T13:46:11Z",
+  "git_revision": "0213bfb9e322c9c3cff37d54b75a1bcb75e742b7-dirty",
+  "command": [
+    "omnimorphic.cli train --steps 2000 --delete-weight 4 (job 110) + omnimorphic.cli evaluate --engineering-only (job 122) on the job 99 segmenter-derived baselines; one B300"
+  ],
+  "config": {
+    "train_frames": "9",
+    "steps": "2000",
+    "width": "4",
+    "seed": "0",
+    "delete_weight": "4",
+    "validation_frame": "F30_006",
+    "test_frames": "F46_112,H4_015,T1_005",
+    "baseline": "job90_U-Net_predicted"
+  },
+  "source": "artifacts/segmenter-scorers-122/scorer-metrics.json",
+  "source_sha256": "5e3487fff75e7c6e841f3fe380daad3c312ed2c072548713aa8eb791f140c6c3",
+  "source_bytes": 34378,
+  "package_version": "0.0.0.post1.dev2",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}
