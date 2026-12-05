@@ -87,11 +87,25 @@ def verify_device(device: str) -> dict:
     }
 
 
+def evaluation_rows(rows: list[dict], only: list[str] | None) -> list[dict]:
+    """The evaluation rows to score, optionally limited to the named frames."""
+    evaluation = [row for row in rows if row["split"] == "evaluation"]
+    if not only:
+        return evaluation
+    names = {row["frame"] for row in evaluation}
+    missing = [frame for frame in only if frame not in names]
+    if missing:
+        raise ValueError(f"{missing} is not an evaluation frame in this manifest")
+    return [row for row in evaluation if row["frame"] in only]
+
+
 def run(args: argparse.Namespace, rows: list[dict]) -> None:
     started = time.perf_counter()
     runtime = verify_device(args.device)
     train = [row for row in rows if row["split"] == "train"]
-    evaluation = [row for row in rows if row["split"] == "evaluation"]
+    if args.train_limit:
+        train = train[: args.train_limit]
+    evaluation = evaluation_rows(rows, args.only)
     args.output.mkdir(parents=True, exist_ok=False)
     patch = tuple(args.patch)
     print(f"Train: {len(train)} volumes, {args.steps} steps", flush=True)
@@ -174,7 +188,7 @@ def verify(args: argparse.Namespace, rows: list[dict]) -> None:
     weights = args.output / "segmenter.safetensors"
     model, receipt = load_segmenter(weights)
     report = json.loads((args.output / "metrics.json").read_text())
-    expected = [row for row in rows if row["split"] == "evaluation"]
+    expected = evaluation_rows(rows, args.only)
     if not all(
         torch.isfinite(value).all().item() for value in model.state_dict().values()
     ):
@@ -236,7 +250,19 @@ def main() -> None:
     parser.add_argument("--width", type=int, default=8)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument(
+        "--train-limit",
+        type=int,
+        help="train on only the first N training rows of the manifest",
+    )
+    parser.add_argument(
+        "--only",
+        action="append",
+        help="score only this evaluation frame (repeatable); the rest are skipped",
+    )
     args = parser.parse_args()
+    if args.train_limit is not None and args.train_limit < 1:
+        parser.error("--train-limit must be at least 1")
     if min(args.steps, args.batch_size, args.width) < 1 or any(
         size < divisor or size % divisor
         for size, divisor in zip(args.patch, MULTIPLE, strict=True)
@@ -244,6 +270,10 @@ def main() -> None:
         parser.error(f"positive sizes required; patch must be a multiple of {MULTIPLE}")
     torch.set_num_threads(1)
     rows = pilot_rows(args.manifest)
+    try:
+        evaluation_rows(rows, args.only)
+    except ValueError as error:
+        parser.error(str(error))
     if args.verify:
         verify(args, rows)
     else:

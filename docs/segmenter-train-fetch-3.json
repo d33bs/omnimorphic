@@ -1,0 +1,164 @@
+{
+  "archive": {
+    "url": "https://blastospim.flatironinstitute.org/sample/BlastoSPIM1_train.zip",
+    "archive_bytes": 32916150245,
+    "etag": "\"68026118-7a9f497e5\"",
+    "central_directory_sha256": "6578a4aede62f28986dcf52743af9099c27837d6aeca306c0e66d495ed8b7061"
+  },
+  "rows": [
+    {
+      "frame": "M10_020",
+      "group": "raw-207091792-103545960",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M10_020/images/M10_020_image_0001.npy",
+          "size": 207091792,
+          "compressed": 62057638,
+          "crc32": "fec931f7",
+          "header_offset": 29113085557
+        },
+        "masks": {
+          "name": "M10_020/masks/M10_020_masks_0001.npy",
+          "size": 103545960,
+          "compressed": 139625,
+          "crc32": "e2808d74",
+          "header_offset": 29175143262
+        }
+      }
+    },
+    {
+      "frame": "M6_014",
+      "group": "raw-147342848-73671488",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M6_014/images/M6_014_image_0001.npy",
+          "size": 147342848,
+          "compressed": 44125158,
+          "crc32": "68221be8",
+          "header_offset": 30341170464
+        },
+        "masks": {
+          "name": "M6_014/masks/M6_014_masks_0001.npy",
+          "size": 73671488,
+          "compressed": 93774,
+          "crc32": "086973fb",
+          "header_offset": 30385295687
+        }
+      }
+    },
+    {
+      "frame": "M6_020",
+      "group": "raw-147342848-73671488",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M6_020/images/M6_020_image_0001.npy",
+          "size": 147342848,
+          "compressed": 44131181,
+          "crc32": "d72b9033",
+          "header_offset": 30473849653
+        },
+        "masks": {
+          "name": "M6_020/masks/M6_020_masks_0001.npy",
+          "size": 73671488,
+          "compressed": 93374,
+          "crc32": "938006d6",
+          "header_offset": 30517980899
+        }
+      }
+    },
+    {
+      "frame": "M7_003",
+      "group": "raw-207091792-103545960",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M7_003/images/M7_003_image_0001.npy",
+          "size": 207091792,
+          "compressed": 62188698,
+          "crc32": "3a261a65",
+          "header_offset": 30580366986
+        },
+        "masks": {
+          "name": "M7_003/masks/M7_003_masks_0001.npy",
+          "size": 103545960,
+          "compressed": 127818,
+          "crc32": "6af3f763",
+          "header_offset": 30642555749
+        }
+      }
+    },
+    {
+      "frame": "M7_009",
+      "group": "raw-207091792-103545960",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M7_009/images/M7_009_image_0001.npy",
+          "size": 207091792,
+          "compressed": 62151294,
+          "crc32": "55b8ae8d",
+          "header_offset": 30767291429
+        },
+        "masks": {
+          "name": "M7_009/masks/M7_009_masks_0001.npy",
+          "size": 103545960,
+          "compressed": 132820,
+          "crc32": "33f86113",
+          "header_offset": 30829442788
+        }
+      }
+    },
+    {
+      "frame": "M8_013",
+      "group": "raw-207091792-103545960",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M8_013/images/M8_013_image_0001.npy",
+          "size": 207091792,
+          "compressed": 62151346,
+          "crc32": "fb26695c",
+          "header_offset": 31016435242
+        },
+        "masks": {
+          "name": "M8_013/masks/M8_013_masks_0001.npy",
+          "size": 103545960,
+          "compressed": 137697,
+          "crc32": "cc2758a0",
+          "header_offset": 31078586653
+        }
+      }
+    },
+    {
+      "frame": "M8_020",
+      "group": "raw-207091792-103545960",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M8_020/images/M8_020_image_0001.npy",
+          "size": 207091792,
+          "compressed": 62134228,
+          "crc32": "89026982",
+          "header_offset": 31265504378
+        },
+        "masks": {
+          "name": "M8_020/masks/M8_020_masks_0001.npy",
+          "size": 103545960,
+          "compressed": 136495,
+          "crc32": "d1e8ddda",
+          "header_offset": 31327638671
+        }
+      }
+    }
+  ]
+}

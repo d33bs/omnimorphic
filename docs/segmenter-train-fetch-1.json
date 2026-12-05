@@ -1,0 +1,362 @@
+{
+  "archive": {
+    "url": "https://blastospim.flatironinstitute.org/sample/BlastoSPIM1_train.zip",
+    "archive_bytes": 32916150245,
+    "etag": "\"68026118-7a9f497e5\"",
+    "central_directory_sha256": "6578a4aede62f28986dcf52743af9099c27837d6aeca306c0e66d495ed8b7061"
+  },
+  "rows": [
+    {
+      "frame": "M3_006",
+      "group": "raw-122828288-61414208",
+      "split": "evaluation",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M3_006/images/M3_006_image_0001.npy",
+          "size": 122828288,
+          "compressed": 36733629,
+          "crc32": "b7057ea9",
+          "header_offset": 29891888920
+        },
+        "masks": {
+          "name": "M3_006/masks/M3_006_masks_0001.npy",
+          "size": 61414208,
+          "compressed": 84522,
+          "crc32": "c9ea7bb3",
+          "header_offset": 29928622614
+        }
+      }
+    },
+    {
+      "frame": "F19_071",
+      "group": "raw-342451328-171225728",
+      "split": "evaluation",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F19_071/images/F19_071_image_0001.npy",
+          "size": 342451328,
+          "compressed": 103381843,
+          "crc32": "464d3b4c",
+          "header_offset": 1575659633
+        },
+        "masks": {
+          "name": "F19_071/masks/F19_071_masks_0001.npy",
+          "size": 171225728,
+          "compressed": 206007,
+          "crc32": "b7b5f336",
+          "header_offset": 1679041543
+        }
+      }
+    },
+    {
+      "frame": "F1_160",
+      "group": "raw-154749904-77375016",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F1_160/images/F1_160_image_0001.npy",
+          "size": 154749904,
+          "compressed": 48107989,
+          "crc32": "97a31c67",
+          "header_offset": 2141036190
+        },
+        "masks": {
+          "name": "F1_160/masks/F1_160_masks_0001.npy",
+          "size": 77375016,
+          "compressed": 261337,
+          "crc32": "80091349",
+          "header_offset": 2189144244
+        }
+      }
+    },
+    {
+      "frame": "F1_171",
+      "group": "raw-154749904-77375016",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F1_171/images/F1_171_image_0001.npy",
+          "size": 154749904,
+          "compressed": 48168193,
+          "crc32": "b126dc0a",
+          "header_offset": 2189405777
+        },
+        "masks": {
+          "name": "F1_171/masks/F1_171_masks_0001.npy",
+          "size": 77375016,
+          "compressed": 247844,
+          "crc32": "397791df",
+          "header_offset": 2237574035
+        }
+      }
+    },
+    {
+      "frame": "F11_068",
+      "group": "raw-160690112-80345120",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F11_068/images/F11_068_image_0001.npy",
+          "size": 160690112,
+          "compressed": 47584189,
+          "crc32": "2185a4ab",
+          "header_offset": 143063106
+        },
+        "masks": {
+          "name": "F11_068/masks/F11_068_masks_0001.npy",
+          "size": 80345120,
+          "compressed": 92451,
+          "crc32": "499326ed",
+          "header_offset": 190647362
+        }
+      }
+    },
+    {
+      "frame": "F11_074",
+      "group": "raw-160690112-80345120",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F11_074/images/F11_074_image_0001.npy",
+          "size": 160690112,
+          "compressed": 47578245,
+          "crc32": "ce83e747",
+          "header_offset": 333770492
+        },
+        "masks": {
+          "name": "F11_074/masks/F11_074_masks_0001.npy",
+          "size": 80345120,
+          "compressed": 91736,
+          "crc32": "3f2473e1",
+          "header_offset": 381348804
+        }
+      }
+    },
+    {
+      "frame": "F16_066",
+      "group": "raw-346951096-173475612",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F16_066/images/F16_066_image_0001.npy",
+          "size": 346951096,
+          "compressed": 104408186,
+          "crc32": "2c03dd00",
+          "header_offset": 533709335
+        },
+        "masks": {
+          "name": "F16_066/masks/F16_066_masks_0001.npy",
+          "size": 173475612,
+          "compressed": 200746,
+          "crc32": "de1516a8",
+          "header_offset": 638117588
+        }
+      }
+    },
+    {
+      "frame": "F16_074",
+      "group": "raw-346951096-173475612",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F16_074/images/F16_074_image_0001.npy",
+          "size": 346951096,
+          "compressed": 104385492,
+          "crc32": "1cce785c",
+          "header_offset": 952096943
+        },
+        "masks": {
+          "name": "F16_074/masks/F16_074_masks_0001.npy",
+          "size": 173475612,
+          "compressed": 201791,
+          "crc32": "e4a924d7",
+          "header_offset": 1056482502
+        }
+      }
+    },
+    {
+      "frame": "F2_009",
+      "group": "raw-186450128-93225128",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F2_009/images/F2_009_image_0001.npy",
+          "size": 186450128,
+          "compressed": 55588760,
+          "crc32": "116af53a",
+          "header_offset": 6693886509
+        },
+        "masks": {
+          "name": "F2_009/masks/F2_009_masks_0001.npy",
+          "size": 93225128,
+          "compressed": 190189,
+          "crc32": "d2d011d4",
+          "header_offset": 6749475334
+        }
+      }
+    },
+    {
+      "frame": "F2_011",
+      "group": "raw-186450128-93225128",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F2_011/images/F2_011_image_0001.npy",
+          "size": 186450128,
+          "compressed": 55604242,
+          "crc32": "cce17a1c",
+          "header_offset": 6805449976
+        },
+        "masks": {
+          "name": "F2_011/masks/F2_011_masks_0001.npy",
+          "size": 93225128,
+          "compressed": 195031,
+          "crc32": "f2d22e72",
+          "header_offset": 6861054283
+        }
+      }
+    },
+    {
+      "frame": "F22_026",
+      "group": "raw-157510208-78755168",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F22_026/images/F22_026_image_0001.npy",
+          "size": 157510208,
+          "compressed": 49421049,
+          "crc32": "df45a9d9",
+          "header_offset": 2386438281
+        },
+        "masks": {
+          "name": "F22_026/masks/F22_026_masks_0001.npy",
+          "size": 78755168,
+          "compressed": 167549,
+          "crc32": "827ae97f",
+          "header_offset": 2435859397
+        }
+      }
+    },
+    {
+      "frame": "F22_032",
+      "group": "raw-157510208-78755168",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F22_032/images/F22_032_image_0001.npy",
+          "size": 157510208,
+          "compressed": 49650544,
+          "crc32": "a756ca7b",
+          "header_offset": 2684577819
+        },
+        "masks": {
+          "name": "F22_032/masks/F22_032_masks_0001.npy",
+          "size": 78755168,
+          "compressed": 179160,
+          "crc32": "da76774e",
+          "header_offset": 2734228430
+        }
+      }
+    },
+    {
+      "frame": "F23_038",
+      "group": "raw-157510208-78755168",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F23_038/images/F23_038_image_0001.npy",
+          "size": 157510208,
+          "compressed": 49803176,
+          "crc32": "51f26b0a",
+          "header_offset": 2984054779
+        },
+        "masks": {
+          "name": "F23_038/masks/F23_038_masks_0001.npy",
+          "size": 78755168,
+          "compressed": 186649,
+          "crc32": "9b365536",
+          "header_offset": 3033858022
+        }
+      }
+    },
+    {
+      "frame": "F23_044",
+      "group": "raw-157510208-78755168",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F23_044/images/F23_044_image_0001.npy",
+          "size": 157510208,
+          "compressed": 49991624,
+          "crc32": "65ad51f4",
+          "header_offset": 3234328345
+        },
+        "masks": {
+          "name": "F23_044/masks/F23_044_masks_0001.npy",
+          "size": 78755168,
+          "compressed": 188549,
+          "crc32": "bcd11047",
+          "header_offset": 3284320036
+        }
+      }
+    },
+    {
+      "frame": "F24_003",
+      "group": "raw-157510208-78755168",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F24_003/images/F24_003_image_0001.npy",
+          "size": 157510208,
+          "compressed": 47960991,
+          "crc32": "98694f5f",
+          "header_offset": 3432986760
+        },
+        "masks": {
+          "name": "F24_003/masks/F24_003_masks_0001.npy",
+          "size": 78755168,
+          "compressed": 124480,
+          "crc32": "5f722a41",
+          "header_offset": 3480947818
+        }
+      }
+    },
+    {
+      "frame": "F24_008",
+      "group": "raw-157510208-78755168",
+      "split": "train",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F24_008/images/F24_008_image_0001.npy",
+          "size": 157510208,
+          "compressed": 47847154,
+          "crc32": "9fa45f50",
+          "header_offset": 3625183535
+        },
+        "masks": {
+          "name": "F24_008/masks/F24_008_masks_0001.npy",
+          "size": 78755168,
+          "compressed": 122055,
+          "crc32": "6df992d0",
+          "header_offset": 3673030756
+        }
+      }
+    }
+  ]
+}
