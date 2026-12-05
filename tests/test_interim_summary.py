@@ -367,3 +367,135 @@ def test_headline_follows_the_interval_when_it_is_above_or_below_zero():
     assert "no scorer shown to capture it" not in above
     below = summary.part2_headline(0.157, _dw_metrics(-0.090, -0.020))
     assert "below zero" in below and "no scorer that captures it" in below
+
+
+WIDE_PQ = {
+    "E0": [0.217, 0.548, 0.357, 0.269, 0.454, 0.012],
+    "E2": [0.062, 0.0, 0.357, 0.358, 0.0, 0.0],
+    "E4": [0.187, 0.531, 0.428, 0.298, 0.484, 0.014],
+    "E5": [0.380, 0.715, 0.715, 0.479, 0.611, 0.046],
+}
+
+
+def _wide_scorers(low=-0.012, high=0.042, mean=0.0143):
+    methods = {
+        key: {
+            "pq": round(sum(values) / len(values), 6),
+            "images": [
+                {"image_id": frame, "pq": value, "tp": 1}
+                for frame, value in zip(FRAMES, values, strict=True)
+            ],
+        }
+        for key, values in WIDE_PQ.items()
+    }
+    return {
+        "engineering_only": True,
+        "test": {
+            "methods": methods,
+            "paired": {
+                "E4_minus_E0": {"mean": mean, "bootstrap_95_ci": [low, high]},
+                "E4_minus_E2": {"mean": 0.19, "bootstrap_95_ci": [0.1, 0.3]},
+            },
+        },
+    }
+
+
+def _wide_candidates(proceed=True):
+    def entry(steps, mean):
+        return {"steps": steps, "mean_pq": mean, "mean_oracle_pq": mean + 0.1}
+
+    return {
+        "reference": "a9-s500",
+        "margin": 0.05,
+        "best": "w-s6000",
+        "best_steps": 6000,
+        "gain": 0.405,
+        "proceed": proceed,
+        "frames": ["F19_071", "F30_006", "M3_006"],
+        "candidates": {
+            "a9-s500": entry(500, 0.110),
+            "w-s500": entry(500, 0.229),
+            "w-s2000": entry(2000, 0.252),
+            "w-s6000": entry(6000, 0.515),
+        },
+    }
+
+
+def _wide_final():
+    pqs = [0.411, 0.217, 0.548, 0.357, 0.282, 0.454, 0.012]
+    names = ["F30_006", *FRAMES]
+    return {
+        "engineering_only": True,
+        "frames": [
+            {"frame": n, "baseline": {"pq": p}} for n, p in zip(names, pqs, strict=True)
+        ],
+    }
+
+
+def _wide_section(low=-0.012, high=0.042, proceed=True):
+    return summary.wide_segmenter_section(
+        _wide_candidates(proceed),
+        _wide_final(),
+        _dw_metrics(-0.042, 0.036),
+        _wide_scorers(low, high),
+    )
+
+
+def test_wide_section_shows_the_rule_the_settings_and_the_gain():
+    section = _wide_section()
+    assert "jobs 140 to 148" in section
+    for text in ("0.110", "0.229", "0.252", "0.515", "6000", "0.05"):
+        assert text in section
+    assert "9 volumes" in section and "51 volumes" in section
+    assert "chosen before" in section and "validation frames only" in section
+
+
+def test_wide_section_compares_the_baseline_on_the_same_test_frames():
+    section = _wide_section()
+    assert "0.105" in section and "0.309" in section  # mean E0, old and new
+    assert "F28_005 0.000 0.269" in section.replace("</td><td>", " ")
+    assert "6 of 6" in section  # frames the baseline improved on
+
+
+def test_wide_section_does_not_overclaim_when_the_interval_spans_zero():
+    section = _wide_section()
+    assert "0.324" in section and "[-0.012, +0.042]" in section
+    assert "not distinguishable from no change" in section
+    assert "has not been shown to beat doing nothing" in section
+    assert "0.491" in section  # the oracle ceiling
+
+
+def test_wide_section_follows_the_interval_above_and_below_zero():
+    above = _wide_section(0.01, 0.05)
+    assert "beats doing nothing on these 6 test frames" in above
+    assert "not shown to beat" not in above
+    below = _wide_section(-0.05, -0.01)
+    assert "worse than doing nothing" in below
+
+
+def test_wide_section_reports_where_the_two_scorings_of_a_frame_differ():
+    section = _wide_section()
+    assert "F28_005" in section and "0.282" in section and "0.269" in section
+    assert "not explained" in section
+
+
+def test_wide_section_states_the_limits():
+    section = _wide_section()
+    assert "9 training frames" in section and "memory" in section
+    assert "engineering-only" in section and "inferred" in section
+    assert "longer than 6000" in section
+
+
+def test_wide_section_refuses_a_run_that_failed_the_rule():
+    with pytest.raises(ValueError, match="rule"):
+        _wide_section(proceed=False)
+
+
+def test_headline_reports_the_wide_segmenter_when_given():
+    text = summary.part2_headline(
+        0.157, _dw_metrics(-0.042, 0.036), _wide_scorers(), _wide_candidates()
+    )
+    assert "51" in text and "0.105" in text and "0.309" in text
+    assert "0.324" in text and "[-0.012, +0.042]" in text
+    assert "not distinguishable from no change" in text
+    assert 'href="#part2"' in text

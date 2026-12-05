@@ -52,7 +52,7 @@ def _tiny_model(tmp_path):
     return weights
 
 
-def _predict(tmp_path, rows, output):
+def _predict(tmp_path, rows, output, extra=()):
     manifest, data = _write_frames(tmp_path, rows)
     weights = _tiny_model(tmp_path)
     subprocess.run(
@@ -68,6 +68,7 @@ def _predict(tmp_path, rows, output):
             str(data),
             "--output",
             str(output),
+            *extra,
         ],
         check=True,
         timeout=240,
@@ -131,6 +132,31 @@ def test_predict_baselines_writes_masks_ledger_and_manifests(tmp_path):
             assert manifest_row.labels.exists() and manifest_row.baseline.exists()
             image, labels, baseline, _ = manifest_row.load()
             assert image.shape == labels.shape == baseline.shape
+
+
+def test_predict_labels_the_segmenter_in_the_manifests(tmp_path):
+    pytest.importorskip("torch")
+    rows = [
+        {"frame": "A_001", "group": "ga", "split": "train"},
+        {"frame": "B_001", "group": "gb", "split": "evaluation"},
+        {"frame": "C_001", "group": "gc", "split": "evaluation"},
+    ]
+    (tmp_path / "d").mkdir()
+    (tmp_path / "n").mkdir()
+    default = tmp_path / "default"
+    _predict(tmp_path / "d", rows, default)
+    named = tmp_path / "named"
+    _predict(tmp_path / "n", rows, named, ["--segmenter-name", "wide U-Net (job 144)"])
+
+    def source(out):
+        document = json.loads((out / "scorer-eval.json").read_text())
+        return document["rows"][-1]["baseline_source"], document["note"]
+
+    assert source(default)[0].startswith("job 90 U-Net segmenter (weights ")
+    assert "job 90 U-Net segmenter" in source(default)[1]
+    assert source(named)[0].startswith("wide U-Net (job 144) (weights ")
+    assert "job 90" not in source(named)[0] + source(named)[1]
+    assert "wide U-Net (job 144)" in source(named)[1]
 
 
 def test_cli_train_succeeds_on_generated_manifests(tmp_path):
@@ -471,3 +497,54 @@ def test_smoke_eval_resolves_baseline_paths_against_the_source_manifest(tmp_path
     for row in rows:
         assert Path(row["baseline"]).is_absolute()
         assert Path(row["baseline"]).parent == source.resolve()
+
+
+def _train_manifest(folder, names):
+    folder.mkdir()
+    rows = [
+        {"image_id": n, "split": "train", "baseline": f"{n}.baseline.npy"}
+        for n in names
+    ]
+    path = folder / "scorer-train.json"
+    path.write_text(json.dumps({"note": "x", "scientific": False, "rows": rows}))
+    return path
+
+
+def _limit(source, output, count):
+    return subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/scorer_refit.py"),
+            "limit-train",
+            "--manifest",
+            str(source),
+            "--count",
+            str(count),
+            "--output",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+
+
+def test_limit_train_keeps_the_first_rows_with_absolute_baseline_paths(tmp_path):
+    source = _train_manifest(tmp_path / "base", ["A", "B", "C"])
+    result = _limit(source, tmp_path / "out.json", 2)
+    assert result.returncode == 0, result.stderr[-300:]
+    document = json.loads((tmp_path / "out.json").read_text())
+    assert [r["image_id"] for r in document["rows"]] == ["A", "B"]
+    assert document["scientific"] is False and document["note"] == "x"
+    for row in document["rows"]:
+        assert Path(row["baseline"]).is_absolute()
+        assert Path(row["baseline"]).parent == (tmp_path / "base").resolve()
+
+
+def test_limit_train_refuses_bad_counts_and_existing_output(tmp_path):
+    source = _train_manifest(tmp_path / "base", ["A", "B"])
+    for count in (0, 3):
+        assert _limit(source, tmp_path / f"o{count}.json", count).returncode != 0
+        assert not (tmp_path / f"o{count}.json").exists()
+    assert _limit(source, tmp_path / "ok.json", 2).returncode == 0
+    assert _limit(source, tmp_path / "ok.json", 2).returncode != 0

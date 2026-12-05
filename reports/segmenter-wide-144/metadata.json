@@ -1,0 +1,24 @@
+{
+  "slug": "segmenter-wide-144",
+  "title": "U-Net trained on 51 volumes, scored on seven evaluation frames (jobs 140, 142, 144)",
+  "generated_at": "2026-12-05T22:36:37Z",
+  "git_revision": "846b448181eef72497276bc33694b0da6ca7d8d6-dirty",
+  "command": [
+    "scripts/segmenter_pilot.py --steps 6000 on 51 training volumes (setting chosen on 3 validation frames by a rule fixed in advance); one B300, 7 min"
+  ],
+  "config": {
+    "train_volumes": "51",
+    "steps": "6000",
+    "width": "8",
+    "patch": "24x96x96",
+    "seed": "0",
+    "validation_frames": "F30_006,M3_006,F19_071",
+    "test_frames": "F46_112,H4_015,T1_005,F28_005,M14_014,O_636"
+  },
+  "source": "artifacts/segmenter-wide-144/final/final/metrics.json",
+  "source_sha256": "62c0a7b3e266a7857f1e828236df52eb9dc8e1b0bfacf2f528f069efb922fbd6",
+  "source_bytes": 28443,
+  "package_version": "0.0.0.post1.dev2",
+  "python_version": "3.12.10",
+  "kind": "data"
+}

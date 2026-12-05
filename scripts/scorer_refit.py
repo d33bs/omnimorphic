@@ -26,6 +26,7 @@ from omnimorphic.unet import load_segmenter, predict_volume
 
 SPACING = (2.0, 0.208, 0.208)
 DEFAULT_PATCH = (24, 96, 96)
+DEFAULT_SEGMENTER_NAME = "job 90 U-Net segmenter"
 PROVENANCE = "BlastoSPIM 1.0 train archive; mirrored on Figshare"
 
 
@@ -87,8 +88,9 @@ def predict(args: argparse.Namespace, rows: list[dict]) -> None:
         print(f"{frame}: {len(np.unique(labels[labels > 0]))} objects", flush=True)
     with (args.output / "baselines.sha256").open("x") as stream:
         stream.write("\n".join(ledger) + "\n")
+    name = getattr(args, "segmenter_name", None) or DEFAULT_SEGMENTER_NAME
     note = (
-        "Engineering only. The baseline comes from the job 90 U-Net segmenter; "
+        f"Engineering only. The baseline comes from the {name}; "
         "groups are inferred from file metadata, not verified embryos. The "
         "evaluation frames never touched segmenter or scorer training. The "
         "benchmark roles follow run_benchmark: train rows only fit the "
@@ -96,7 +98,7 @@ def predict(args: argparse.Namespace, rows: list[dict]) -> None:
         "only selects gate settings, and the test frames are the reported ones."
     )
     common = {"scientific": False, "baseline_provenance_opt_out": True}
-    segmenter_source = f"job 90 U-Net segmenter (weights {_hash(args.segmenter)})"
+    segmenter_source = f"{name} (weights {_hash(args.segmenter)})"
 
     def bench_row(row: dict, role: str) -> dict:
         return {
@@ -215,6 +217,29 @@ def verify(args: argparse.Namespace) -> dict:
     }
 
 
+def limit_train(args: argparse.Namespace) -> None:
+    """Write a scorer-training manifest that keeps only the first ``count`` rows.
+
+    Scorer training holds every training volume in memory at full resolution, so
+    the number of training frames is bounded by the node's memory. Baseline paths
+    become absolute because they were relative to the source manifest's folder.
+    """
+    document = json.loads(args.manifest.read_text())
+    rows = document["rows"]
+    if not 1 <= args.count <= len(rows):
+        raise ValueError(f"--count must be between 1 and {len(rows)}")
+    base = args.manifest.resolve().parent
+    kept = [{**r, "baseline": str((base / r["baseline"]).resolve())} for r in rows]
+    with args.output.open("x") as stream:
+        json.dump(
+            {**document, "rows": kept[: args.count]},
+            stream,
+            indent=2,
+            allow_nan=False,
+        )
+        stream.write("\n")
+
+
 def smoke_eval(args: argparse.Namespace) -> None:
     """Write a small benchmark manifest from a full one, for a short timed check.
 
@@ -259,6 +284,12 @@ def main() -> None:
     smoke_args.add_argument("--validation", required=True)
     smoke_args.add_argument("--test", required=True)
     smoke_args.add_argument("--output", type=Path, required=True)
+    limit_args = sub.add_parser(
+        "limit-train", help="keep only the first rows of a scorer-training manifest"
+    )
+    limit_args.add_argument("--manifest", type=Path, required=True)
+    limit_args.add_argument("--count", type=int, required=True)
+    limit_args.add_argument("--output", type=Path, required=True)
     predict_args = sub.add_parser(
         "predict", help="segment staged frames; write baselines and manifests"
     )
@@ -267,6 +298,11 @@ def main() -> None:
     predict_args.add_argument("--data", action="append", type=Path, required=True)
     predict_args.add_argument("--output", type=Path, required=True)
     predict_args.add_argument("--gpu", action="store_true")
+    predict_args.add_argument(
+        "--segmenter-name",
+        default=DEFAULT_SEGMENTER_NAME,
+        help="how the manifests describe the segmenter that made the baselines",
+    )
     verify_args = sub.add_parser("verify", help="read back scorer metrics and ledgers")
     verify_args.add_argument("--frames", type=Path, required=True)
     verify_args.add_argument("--metrics", type=Path, required=True)
@@ -283,6 +319,11 @@ def main() -> None:
         predict(args, pilot_rows(args.frames))
     elif args.command == "smoke-eval":
         smoke_eval(args)
+    elif args.command == "limit-train":
+        try:
+            limit_train(args)
+        except ValueError as error:
+            parser.error(str(error))
     else:
         result = verify(args)
         result["read_back"] = "passed"

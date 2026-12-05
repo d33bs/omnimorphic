@@ -6,7 +6,13 @@ import pytest
 
 ROOT = Path(__file__).parents[1]
 NODES = ["b300-135-019", "b300-137-137", "b300-unapproved"]
-SCRIPT_ARGS = {"stage": 5, "candidates": 3, "final": 4}
+SCRIPT_ARGS = {
+    "stage": 5,
+    "candidates": 3,
+    "final": 4,
+    "predict": 4,
+    "refit": 6,
+}
 
 
 def _shims(tmp_path):

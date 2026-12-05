@@ -176,6 +176,7 @@ def segmenter_section(
     scorer_metrics: Path,
     cellpose_metrics: Path | None = None,
     delete_weighted_metrics: Path | None = None,
+    wide_paths: tuple[Path, Path, Path] | None = None,
 ) -> str:
     """Render the Part 2 pilot and refit-scorer results from saved run JSONs."""
     pilot = load(pilot_metrics)
@@ -247,11 +248,23 @@ def segmenter_section(
         + delete_weighted_note(
             load(delete_weighted_metrics) if delete_weighted_metrics else None
         )
+        + wide_note(wide_paths, delete_weighted_metrics)
         + cellpose_note(cellpose, baseline_pq)
         + "<p>Per-image method details: <a href='segmenter-baseline-job90/report.html'>U-Net pilot"
         "</a> and <a href='segmenter-scorers-102/report.html'>scorer refit benchmark</a>.</p>"
         "</section>"
     )
+
+
+def wide_note(
+    wide_paths: tuple[Path, Path, Path] | None, previous_path: Path | None
+) -> str:
+    if wide_paths is None:
+        return ""
+    if previous_path is None:
+        raise ValueError("the wide-training section needs the earlier benchmark")
+    candidates, final, wide = (load(path) for path in wide_paths)
+    return wide_segmenter_section(candidates, final, load(previous_path), wide)
 
 
 def interval_reading(low: float, high: float) -> str:
@@ -263,8 +276,49 @@ def interval_reading(low: float, high: float) -> str:
     return "spans"
 
 
-def part2_headline(oracle_gain: float, delete_weighted: dict | None) -> str:
+def part2_headline(
+    oracle_gain: float,
+    delete_weighted: dict | None,
+    wide: dict | None = None,
+    candidates: dict | None = None,
+) -> str:
     """The plain-English Part 2 paragraph for the top of the page."""
+    text = _part2_headline(oracle_gain, delete_weighted)
+    if wide is None:
+        return text
+    if delete_weighted is None or candidates is None:
+        raise ValueError(
+            "the wide-training headline needs the earlier run and the sweep"
+        )
+    test = wide["test"]
+    low, high = test["paired"]["E4_minus_E0"]["bootstrap_95_ci"]
+    count = len(test["methods"]["E0"]["images"])
+    ending = {
+        "spans": (
+            "That interval includes zero, so the result is not distinguishable from no "
+            "change."
+        ),
+        "above": (
+            "That interval is above zero, but these are provisional groups, so this is "
+            "not a held-out result."
+        ),
+        "below": "That interval is below zero: the scorer is worse than doing nothing.",
+    }[interval_reading(low, high)]
+    return text + (
+        " The weak U-Net turned out to be the larger problem. Retrained on "
+        f"{WIDE_LABELS.get(candidates['best'], ('', '?'))[1]} volumes instead of 9 "
+        "(a setting chosen on separate validation frames), it "
+        "raised the unedited baseline from "
+        f"{pq(delete_weighted['test']['methods']['E0']['pq'])} to "
+        f"{pq(test['methods']['E0']['pq'])} on the same {count} test frames. With "
+        "scorers retrained against it, the predictive scorer scored "
+        f"{pq(test['methods']['E4']['pq'])} against {pq(test['methods']['E0']['pq'])} "
+        f"for the unedited baseline (paired 95% interval [{low:+.3f}, {high:+.3f}]). "
+        f"{ending}"
+    )
+
+
+def _part2_headline(oracle_gain: float, delete_weighted: dict | None) -> str:
     lead = (
         'The <a href="#part2">Part 2 pilot</a> answered the remaining question with two '
         "runs. A 3D U-Net we trained left real errors for refinement on three of four "
@@ -362,6 +416,135 @@ def delete_weighted_note(metrics: dict | None) -> str:
         "those frames. Unlike the 16-step predictive scorer, the delete-weighted one no "
         "longer removes essentially every object. See the "
         "<a href='segmenter-scorers-138/report.html'>delete-weighted benchmark</a>.</p>"
+    )
+
+
+def _per_frame(metrics: dict, key: str) -> dict[str, float]:
+    return {i["image_id"]: i["pq"] for i in metrics["test"]["methods"][key]["images"]}
+
+
+WIDE_LABELS = {
+    "a9-s500": ("9 volumes, 500 steps (reference)", "9"),
+    "w-s500": ("51 volumes, 500 steps", "51"),
+    "w-s2000": ("51 volumes, 2000 steps", "51"),
+    "w-s6000": ("51 volumes, 6000 steps", "51"),
+}
+
+
+def wide_segmenter_section(
+    candidates: dict, final: dict, previous: dict, wide: dict
+) -> str:
+    """Render the wide-training U-Net result (jobs 140 to 148) from saved run JSONs."""
+    if not candidates["proceed"]:
+        raise ValueError("the pre-set rule was not met; this section assumes it was")
+    for run in (final, previous, wide):
+        if run.get("engineering_only") is not True:
+            raise ValueError("expected engineering-only runs")
+    old, new = _per_frame(previous, "E0"), _per_frame(wide, "E0")
+    if set(old) != set(new):
+        raise ValueError("the two benchmarks must score the same test frames")
+    frames = sorted(new)
+    count = len(frames)
+    mean_old, mean_new = (sum(v[f] for f in frames) / count for v in (old, new))
+    improved = sum(new[f] > old[f] for f in frames)
+    setting_rows = [
+        [
+            WIDE_LABELS.get(label, (label, "?"))[0],
+            pq(entry["mean_pq"]),
+            pq(entry["mean_oracle_pq"]),
+        ]
+        for label, entry in candidates["candidates"].items()
+    ]
+    frame_rows = [[f, pq(old[f]), pq(new[f])] for f in frames]
+    methods = wide["test"]["methods"]
+    scorer_rows = [
+        [
+            name,
+            pq(previous["test"]["methods"][key]["pq"]),
+            pq(methods[key]["pq"]),
+            ", ".join(f"{i['image_id']} {pq(i['pq'])}" for i in methods[key]["images"]),
+        ]
+        for name, key in (
+            ("E0 unedited baseline", "E0"),
+            ("E2 direct scorer", "E2"),
+            ("E4 predictive scorer", "E4"),
+            ("E5 reference oracle", "E5"),
+        )
+    ]
+    paired = wide["test"]["paired"]["E4_minus_E0"]
+    low, high = paired["bootstrap_95_ci"]
+    reading = interval_reading(low, high)
+    verdict = {
+        "spans": (
+            "The interval includes zero, so the result is not distinguishable from no "
+            "change; the predictive scorer has not been shown to beat doing nothing."
+        ),
+        "above": (
+            f"The interval excludes zero: the predictive scorer beats doing nothing on "
+            f"these {count} test frames (engineering-only, provisional groups, so not a "
+            "held-out claim)."
+        ),
+        "below": "The interval excludes zero: the predictive scorer is worse than doing nothing.",
+    }[reading]
+    run_scores = {r["frame"]: r["baseline"]["pq"] for r in final["frames"]}
+    differ = [f for f in frames if abs(run_scores[f] - new[f]) > 0.005]
+    agree = count - len(differ)
+    if differ:
+        gap = (
+            "The segmenter run and the scorer benchmark score the same masks separately. "
+            + " ".join(
+                f"They disagree on {f}: {pq(run_scores[f])} against {pq(new[f])}."
+                for f in differ
+            )
+            + f" The other {agree} frames agree to within 0.005. The difference is not "
+            "explained. The tables use the benchmark's numbers throughout."
+        )
+    else:
+        gap = (
+            "The segmenter run and the scorer benchmark score the same masks "
+            "separately, and agree to within 0.005 on every test frame."
+        )
+    e4, e0 = methods["E4"]["pq"], methods["E0"]["pq"]
+    return (
+        "<h3>Does a better base segmenter change the picture? (jobs 140 to 148)</h3>"
+        "<p>The earlier results suggested that the weak U-Net, trained on 9 frames, was the "
+        "bottleneck. The U-Net was retrained on 51 volumes: the original 9 plus 42 new "
+        "frames, two per series from groups that are not test groups. Two extra groups "
+        "were held back as validation. The rule for moving on was chosen before any "
+        f"result: the best setting must beat the reference by {candidates['margin']:.2f} "
+        "mean PQ on the validation frames only.</p>"
+        + table(["Setting", "Mean validation PQ", "Mean oracle PQ"], setting_rows)
+        + f"<p>The rule picked {candidates['best_steps']} steps (gain "
+        f"{candidates['gain']:+.3f}). It was the largest setting tried, so longer than "
+        f"{candidates['best_steps']} steps is untested. The test frames were scored "
+        "once, after the setting was chosen.</p>"
+        + table(["Test frame", "9-volume U-Net PQ", "51-volume U-Net PQ"], frame_rows)
+        + f"<p>Mean baseline PQ on the {count} test frames rose from {pq(mean_old)} to "
+        f"{pq(mean_new)}, and {improved} of {count} frames improved. {html.escape(gap)}</p>"
+        "<p>The scorers were then retrained on the new U-Net's baselines, using the same "
+        "recipe as before (2,000 steps, delete weight 4).</p>"
+        + table(
+            [
+                "Method",
+                "Mean test PQ, 9-volume U-Net",
+                "Mean test PQ, 51-volume U-Net",
+                "Per frame",
+            ],
+            scorer_rows,
+        )
+        + f"<p>Predictive minus unedited baseline: {paired['mean']:+.3f} mean PQ "
+        f"({pq(e4)} against {pq(e0)}; 95% bootstrap interval [{low:+.3f}, {high:+.3f}] "
+        f"over {count} test frames). {verdict} The reference oracle reaches "
+        f"{pq(methods['E5']['pq'])}, so refinement has real headroom, but the learned "
+        "scorers capture almost none of it. The direct scorer is still worse than doing "
+        "nothing.</p>"
+        "<p>Limits: the scorers were trained on 9 training frames, not 51, because "
+        "training on all of them ran out of memory (the loader holds every training "
+        "volume at full resolution); more scorer training data is untested. This is "
+        f"engineering-only: the groups are inferred, not verified embryos, and {count} "
+        "test frames is a small set. See the "
+        "<a href='segmenter-wide-144/report.html'>wide U-Net run</a> and the "
+        "<a href='segmenter-wide-148/report.html'>scorer benchmark</a>.</p>"
     )
 
 
@@ -627,6 +810,18 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
         artifacts.parent / "segmenter-scorers-102" / "scorer-metrics.json",
         artifacts.parent / "cellpose-job-112" / "metrics.json",
         artifacts.parent / "segmenter-scorers-138" / "scorer-metrics.json",
+        wide_paths=(
+            artifacts.parent
+            / "segmenter-wide-144"
+            / "candidates"
+            / "candidates-summary.json",
+            artifacts.parent
+            / "segmenter-wide-144"
+            / "final"
+            / "final"
+            / "metrics.json",
+            artifacts.parent / "segmenter-wide-148" / "scorer-metrics.json",
+        ),
     )
     part2_gain = load(
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json"
@@ -634,6 +829,13 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
     part2_headline_html = part2_headline(
         part2_gain,
         load(artifacts.parent / "segmenter-scorers-138" / "scorer-metrics.json"),
+        load(artifacts.parent / "segmenter-wide-148" / "scorer-metrics.json"),
+        load(
+            artifacts.parent
+            / "segmenter-wide-144"
+            / "candidates"
+            / "candidates-summary.json"
+        ),
     )
     first = dev["validation"]["methods"]["E0"]["images"][0]
     n_reference = first["tp"] + first["fn"]
@@ -696,6 +898,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li>A scientific claim needs a series-to-embryo map from the data owners or an explicit decision to accept an image-level split.</li>
 </ul></section>
 <section><h2>Next</h2><ul>
+<li>The Part 2 U-Net was retrained on 51 volumes and the unedited baseline tripled on the test frames; the scorers still are not shown to help. Training them on more than 9 frames needs a lazy volume loader first.</li>
 <li>Part 2 is measured: headroom exists (+{pq(part2_gain)} mean oracle gain across the four held-out evaluation frames), but no tested scorer captures it. Retraining at job 69's training scale is not sufficient.</li>
 <li>If refinement work continues: train the scorers much longer on this error mix, consider a delete-aware objective (delete is where the headroom is), and treat the analytic ranking as insufficient for these candidates.</li>
 <li>A scientific claim still needs verified embryo groups. The current groups come from file sizes and time ranges.</li>
@@ -706,7 +909,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li><a href="scorer-diagnostics-job69/report.html">Scorer diagnostics</a> and <a href="scorer-training-targets-job69/report.html">exact training patches</a></li>
 <li><a href="gpu-training-job69/report.html">GPU training receipt</a></li>
 <li><a href="blastospim-split-audit-v4/report.html">Split audit</a></li>
-<li><a href="segmenter-baseline-job90/report.html">Part 2 U-Net pilot</a>, <a href="segmenter-scorers-102/report.html">scorer refit benchmark</a> and <a href="segmenter-scorers-138/report.html">delete-weighted retrain benchmark</a></li>
+<li><a href="segmenter-baseline-job90/report.html">Part 2 U-Net pilot</a>, <a href="segmenter-scorers-102/report.html">scorer refit benchmark</a>, <a href="segmenter-scorers-138/report.html">delete-weighted retrain benchmark</a>, <a href="segmenter-wide-144/report.html">wide-training U-Net run</a> and <a href="segmenter-wide-148/report.html">scorer benchmark on the wide U-Net</a></li>
 <li><a href="index.html">All reports</a>. Earlier pilots (CPU smoke, baseline sweeps) are in the index. All snapshots record a dirty git revision because nothing is committed yet.</li>
 </ul></section>
 </main></body></html>"""
