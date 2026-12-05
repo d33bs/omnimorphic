@@ -1,0 +1,27 @@
+{
+  "slug": "segmenter-scorers-138",
+  "title": "Delete-weighted scorer benchmark on six test frames (jobs 110, 138)",
+  "generated_at": "2026-12-05T15:31:28Z",
+  "git_revision": "c7e56f57146c9be1a99d32c38de89b3eddeacc14-dirty",
+  "command": [
+    "omnimorphic.cli evaluate --engineering-only (job 138) with the job 110 weights (2,000 steps, delete weight 4) on baselines from the stage job 136; one B300, 14 min"
+  ],
+  "config": {
+    "train_frames": "9",
+    "steps": "2000",
+    "width": "4",
+    "seed": "0",
+    "delete_weight": "4",
+    "validation_frame": "F30_006",
+    "test_frames": "F46_112,H4_015,T1_005,F28_005,M14_014,O_636",
+    "added_frames": "F28_005,M14_014,O_636",
+    "baseline": "job90_U-Net_predicted",
+    "earlier_baselines_reproduced": "13_of_13"
+  },
+  "source": "artifacts/segmenter-scorers-138/scorer-metrics.json",
+  "source_sha256": "052410f95f4d9e2eea35563ca79e2cd2c752b67b2137b7814e773b25a88a641c",
+  "source_bytes": 62960,
+  "package_version": "0.0.0.post1.dev2",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}

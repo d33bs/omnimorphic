@@ -372,3 +372,102 @@ def test_manifest_generation_rejects_split_overlap(tmp_path):
     )
     with pytest.raises(ValueError, match="share a group"):
         pilot_rows(manifest)
+
+
+def _eval_manifest(path):
+    def row(frame, role):
+        return {
+            "image_id": frame,
+            "specimen_id": f"group-{frame}",
+            "split": role,
+            "image": f"{frame}.image.npy",
+            "labels": f"{frame}.masks.npy",
+            "baseline": f"{frame}.baseline.npy",
+        }
+
+    rows = [
+        row("A1", "train"),
+        row("A2", "train"),
+        row("A3", "train"),
+        row("V1", "validation"),
+        row("T1", "test"),
+        row("T2", "test"),
+        row("T3", "test"),
+    ]
+    path.write_text(json.dumps({"note": "n", "scientific": False, "rows": rows}))
+
+
+def _smoke_eval(tmp_path, *extra):
+    return subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/scorer_refit.py"),
+            "smoke-eval",
+            "--eval-manifest",
+            str(tmp_path / "eval.json"),
+            "--output",
+            str(tmp_path / "smoke.json"),
+            *extra,
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+
+
+def test_smoke_eval_keeps_two_train_rows_and_relabels_two_test_frames(tmp_path):
+    _eval_manifest(tmp_path / "eval.json")
+    result = _smoke_eval(tmp_path, "--validation", "T1", "--test", "T3")
+    assert result.returncode == 0, result.stderr[-400:]
+    document = json.loads((tmp_path / "smoke.json").read_text())
+    roles = {row["image_id"]: row["split"] for row in document["rows"]}
+    assert roles == {"A1": "train", "A2": "train", "T1": "validation", "T3": "test"}
+    assert document["scientific"] is False
+
+
+def test_smoke_eval_rejects_bad_requests(tmp_path):
+    _eval_manifest(tmp_path / "eval.json")
+    same = _smoke_eval(tmp_path, "--validation", "T1", "--test", "T1")
+    assert same.returncode != 0 and "different" in same.stderr
+    train = _smoke_eval(tmp_path, "--validation", "A1", "--test", "T2")
+    assert train.returncode != 0 and "not an evaluation frame" in train.stderr
+    missing = _smoke_eval(tmp_path, "--validation", "T1", "--test", "ZZ")
+    assert missing.returncode != 0 and "not an evaluation frame" in missing.stderr
+
+
+def test_smoke_eval_refuses_to_overwrite(tmp_path):
+    _eval_manifest(tmp_path / "eval.json")
+    assert _smoke_eval(tmp_path, "--validation", "T1", "--test", "T2").returncode == 0
+    again = _smoke_eval(tmp_path, "--validation", "T1", "--test", "T2")
+    assert again.returncode != 0
+
+
+def test_smoke_eval_resolves_baseline_paths_against_the_source_manifest(tmp_path):
+    source = tmp_path / "baselines"
+    source.mkdir()
+    _eval_manifest(source / "eval.json")
+    output = tmp_path / "elsewhere"
+    output.mkdir()
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/scorer_refit.py"),
+            "smoke-eval",
+            "--eval-manifest",
+            str(source / "eval.json"),
+            "--validation",
+            "T1",
+            "--test",
+            "T3",
+            "--output",
+            str(output / "smoke.json"),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr[-400:]
+    rows = json.loads((output / "smoke.json").read_text())["rows"]
+    for row in rows:
+        assert Path(row["baseline"]).is_absolute()
+        assert Path(row["baseline"]).parent == source.resolve()

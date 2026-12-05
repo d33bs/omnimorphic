@@ -279,6 +279,7 @@ def part2_headline(oracle_gain: float, delete_weighted: dict | None) -> str:
         )
     test = delete_weighted["test"]
     low, high = test["paired"]["E4_minus_E0"]["bootstrap_95_ci"]
+    count = len(test["methods"]["E0"]["images"])
     reading = interval_reading(low, high)
     ending = {
         "spans": (
@@ -287,7 +288,7 @@ def part2_headline(oracle_gain: float, delete_weighted: dict | None) -> str:
             "capture it."
         ),
         "above": (
-            "That interval is above zero on these three frames, but they come from "
+            f"That interval is above zero on these {count} test frames, but they come from "
             "provisional groups, so this is not a held-out result. Refinement has "
             "measured headroom, and one scorer that beat doing nothing on this small test."
         ),
@@ -302,7 +303,7 @@ def part2_headline(oracle_gain: float, delete_weighted: dict | None) -> str:
         "(2,000 steps) stopped the predictive scorer from deleting nearly everything: it "
         f"scored {pq(test['methods']['E4']['pq'])} against "
         f"{pq(test['methods']['E0']['pq'])} for the unedited baseline, with a paired 95% "
-        f"interval of [{low:+.3f}, {high:+.3f}] over three frames. {ending}"
+        f"interval of [{low:+.3f}, {high:+.3f}] over {count} test frames. {ending}"
     )
 
 
@@ -316,11 +317,15 @@ def delete_weighted_note(metrics: dict | None) -> str:
     methods = test["methods"]
     paired = test["paired"]["E4_minus_E0"]
     low, high = paired["bootstrap_95_ci"]
+    frames = methods["E0"]["images"]
+    count = len(frames)
+    unmatched = sum(1 for frame in frames if frame["tp"] == 0)
     reading = interval_reading(low, high)
     if reading == "above":
         verdict = (
-            "The interval excludes zero: on these three frames the predictive scorer beats "
-            "doing nothing (engineering-only, provisional groups, so not a held-out claim)."
+            f"The interval excludes zero: on these {count} test frames the predictive "
+            "scorer beats doing nothing (engineering-only, provisional groups, so not "
+            "a held-out claim)."
         )
     elif reading == "below":
         verdict = "The interval excludes zero: the predictive scorer is worse than doing nothing."
@@ -330,7 +335,11 @@ def delete_weighted_note(metrics: dict | None) -> str:
             "from doing nothing; it has not been shown to beat doing nothing."
         )
     rows = [
-        [name, pq(methods[key]["pq"])]
+        [
+            name,
+            pq(methods[key]["pq"]),
+            ", ".join(f"{i['image_id']} {pq(i['pq'])}" for i in methods[key]["images"]),
+        ]
         for name, key in (
             ("E0 unedited baseline", "E0"),
             ("E2 direct scorer", "E2"),
@@ -339,16 +348,20 @@ def delete_weighted_note(metrics: dict | None) -> str:
         )
     ]
     return (
-        "<h3>Does longer, delete-weighted training help? (jobs 110 and 122)</h3>"
+        "<h3>Does longer, delete-weighted training help? (jobs 110 and 138)</h3>"
         "<p>The scorers were retrained for 2,000 steps (instead of 16) with candidate pairs "
-        "that involve a delete weighted 4 times in the ranking loss, then benchmarked on the "
-        "same three test frames.</p>"
-        + table(["Method", "Test PQ"], rows)
+        "that involve a delete weighted 4 times in the ranking loss. The benchmark then ran "
+        f"on {count} test frames, one per inferred group. The first delete-weighted benchmark "
+        "(job 122) used three; three more came from groups that were still unused. The "
+        "validation frame and gate settings did not change.</p>"
+        + table(["Method", "Mean test PQ", "Per frame"], rows)
         + f"<p>Predictive minus unedited baseline: {paired['mean']:+.3f} mean PQ "
-        f"(95% bootstrap interval [{low:+.3f}, {high:+.3f}] over three frames). {verdict} "
-        "Unlike the 16-step predictive scorer, it no longer removes essentially every object, "
-        "which is the gain from this change. See the "
-        "<a href='segmenter-scorers-122/report.html'>delete-weighted benchmark</a>.</p>"
+        f"(95% bootstrap interval [{low:+.3f}, {high:+.3f}] over {count} test frames). "
+        f"{verdict} The U-Net matched no reference nucleus on {unmatched} of {count} test "
+        "frames, and local edits cannot add a missing nucleus, so no scorer could improve "
+        "those frames. Unlike the 16-step predictive scorer, the delete-weighted one no "
+        "longer removes essentially every object. See the "
+        "<a href='segmenter-scorers-138/report.html'>delete-weighted benchmark</a>.</p>"
     )
 
 
@@ -613,14 +626,14 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json",
         artifacts.parent / "segmenter-scorers-102" / "scorer-metrics.json",
         artifacts.parent / "cellpose-job-112" / "metrics.json",
-        artifacts.parent / "segmenter-scorers-122" / "scorer-metrics.json",
+        artifacts.parent / "segmenter-scorers-138" / "scorer-metrics.json",
     )
     part2_gain = load(
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json"
     )["mean_oracle_gain"]
     part2_headline_html = part2_headline(
         part2_gain,
-        load(artifacts.parent / "segmenter-scorers-122" / "scorer-metrics.json"),
+        load(artifacts.parent / "segmenter-scorers-138" / "scorer-metrics.json"),
     )
     first = dev["validation"]["methods"]["E0"]["images"][0]
     n_reference = first["tp"] + first["fn"]
@@ -693,7 +706,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li><a href="scorer-diagnostics-job69/report.html">Scorer diagnostics</a> and <a href="scorer-training-targets-job69/report.html">exact training patches</a></li>
 <li><a href="gpu-training-job69/report.html">GPU training receipt</a></li>
 <li><a href="blastospim-split-audit-v4/report.html">Split audit</a></li>
-<li><a href="segmenter-baseline-job90/report.html">Part 2 U-Net pilot</a>, <a href="segmenter-scorers-102/report.html">scorer refit benchmark</a> and <a href="segmenter-scorers-122/report.html">delete-weighted retrain benchmark</a></li>
+<li><a href="segmenter-baseline-job90/report.html">Part 2 U-Net pilot</a>, <a href="segmenter-scorers-102/report.html">scorer refit benchmark</a> and <a href="segmenter-scorers-138/report.html">delete-weighted retrain benchmark</a></li>
 <li><a href="index.html">All reports</a>. Earlier pilots (CPU smoke, baseline sweeps) are in the index. All snapshots record a dirty git revision because nothing is committed yet.</li>
 </ul></section>
 </main></body></html>"""

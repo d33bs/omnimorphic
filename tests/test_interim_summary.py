@@ -263,25 +263,37 @@ def test_part2_section_reports_headroom_and_scorer_failure(tmp_path):
     assert "0.000" in section and "0.336" in section
     assert "segmenter-scorers-102/report.html" in section
     assert "threshold 0" in section
-    assert "segmenter-scorers-122" not in section
+    assert "segmenter-scorers-138" not in section
 
 
-def _dw_metrics(low, high):
+FRAMES = ["F46_112", "H4_015", "T1_005", "F28_005", "M14_014", "O_636"]
+PQ = {
+    "E0": [0.0, 0.375, 0.072, 0.0, 0.183, 0.0],
+    "E2": [0.0, 0.246, 0.0, 0.0, 0.117, 0.0],
+    "E4": [0.029, 0.306, 0.144, 0.0, 0.127, 0.0],
+    "E5": [0.026, 0.678, 0.304, 0.0, 0.441, 0.0],
+}
+MATCHED = [0, 11, 3, 0, 6, 0]  # reference nuclei the unedited baseline matched
+
+
+def _dw_metrics(low, high, mean=-0.0041):
+    methods = {
+        key: {
+            "pq": round(sum(values) / len(values), 6),
+            "images": [
+                {"image_id": frame, "pq": value, "tp": tp}
+                for frame, value, tp in zip(FRAMES, values, MATCHED, strict=True)
+            ],
+        }
+        for key, values in PQ.items()
+    }
     return {
         "engineering_only": True,
         "test": {
-            "methods": {
-                key: {"pq": value, "images": []}
-                for key, value in (
-                    ("E0", 0.149),
-                    ("E2", 0.082),
-                    ("E4", 0.160),
-                    ("E5", 0.336),
-                )
-            },
+            "methods": methods,
             "paired": {
-                "E4_minus_E0": {"mean": 0.0105, "bootstrap_95_ci": [low, high]},
-                "E4_minus_E2": {"mean": 0.0776, "bootstrap_95_ci": [0.029, 0.144]},
+                "E4_minus_E0": {"mean": mean, "bootstrap_95_ci": [low, high]},
+                "E4_minus_E2": {"mean": 0.0405, "bootstrap_95_ci": [0.008, 0.080]},
             },
         },
     }
@@ -303,12 +315,21 @@ def _part2_with_delete_weighted(tmp_path, low, high):
 
 
 def test_part2_reports_the_delete_weighted_run_without_overclaiming(tmp_path):
-    section = _part2_with_delete_weighted(tmp_path, -0.070, 0.072)
-    assert "segmenter-scorers-122/report.html" in section
-    assert "0.160" in section and "+0.011" in section
-    assert "[-0.070, +0.072]" in section
+    section = _part2_with_delete_weighted(tmp_path, -0.042, 0.036)
+    assert "segmenter-scorers-138/report.html" in section
+    assert "jobs 110 and 138" in section
+    assert "0.101" in section and "0.105" in section and "-0.004" in section
+    assert "[-0.042, +0.036]" in section
+    assert "6 test frames" in section
+    assert "M14_014 0.127" in section
     assert "includes zero" in section and "excludes zero" not in section
     assert "has not been shown to beat doing nothing" in section
+
+
+def test_part2_counts_frames_the_segmenter_could_not_match_from_the_data(tmp_path):
+    section = _part2_with_delete_weighted(tmp_path, -0.042, 0.036)
+    assert "matched no reference nucleus on 3 of 6 test frames" in section
+    assert "cannot add a missing nucleus" in section
 
 
 def test_part2_says_when_the_interval_excludes_zero(tmp_path):
@@ -331,9 +352,9 @@ def test_headline_without_the_second_run_keeps_the_original_wording():
 
 
 def test_headline_reports_both_scorer_runs_and_does_not_say_all_were_worse():
-    text = summary.part2_headline(0.157, _dw_metrics(-0.070, 0.072))
-    assert "16 steps" in text and "0.160" in text and "0.149" in text
-    assert "[-0.070, +0.072]" in text
+    text = summary.part2_headline(0.157, _dw_metrics(-0.042, 0.036))
+    assert "16 steps" in text and "0.101" in text and "0.105" in text
+    assert "[-0.042, +0.036]" in text and "over 6 test frames" in text
     assert "not distinguishable from no change" in text
     assert "no scorer shown to capture it" in text
     assert "all of them still scored worse" not in text

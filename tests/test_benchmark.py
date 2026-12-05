@@ -26,7 +26,7 @@ class Bundle:
         )
 
 
-def test_scientific_refusal_and_shared_candidates(tmp_path):
+def _manifest(tmp_path):
     image = np.zeros((3, 5, 9), np.float32)
     labels = np.zeros_like(image, dtype=np.uint32)
     labels[1, 2, 1:3] = 1
@@ -50,6 +50,11 @@ def test_scientific_refusal_and_shared_candidates(tmp_path):
         )
     path = tmp_path / "manifest.json"
     path.write_text(json.dumps({"rows": rows, "scientific": False}))
+    return path
+
+
+def test_scientific_refusal_and_shared_candidates(tmp_path):
+    path = _manifest(tmp_path)
     bundle = Bundle()
     with pytest.raises(ValueError, match="scientific"):
         run_benchmark(path, bundle)
@@ -61,3 +66,103 @@ def test_scientific_refusal_and_shared_candidates(tmp_path):
     predictive = [ids for method, _, ids in bundle.seen if method == "predictive"]
     assert direct == predictive
     json.dumps(result, allow_nan=False)
+
+
+def test_progress_reports_each_stage_and_does_not_change_the_result(tmp_path):
+    path = _manifest(tmp_path)
+    plain = run_benchmark(path, Bundle(), engineering_only=True)
+    messages = []
+    reported = run_benchmark(
+        path, Bundle(), engineering_only=True, progress=messages.append
+    )
+    assert reported == plain
+    text = "\n".join(messages)
+    assert "scored validation validation" in text and "scored test test" in text
+    assert "chose gates" in text and "evaluated test" in text
+    assert all(" s" in message for message in messages)
+    scored = [m for m in messages if m.startswith("scored ")]
+    assert all("regions" in m for m in scored)
+
+
+def _dense_pairs(reference, prediction, valid):
+    """The original all-pairs loop, kept as the oracle for the fast version."""
+    from scipy.optimize import linear_sum_assignment
+
+    ref = reference[valid]
+    pred = prediction[valid]
+    a = np.unique(ref[ref > 0])
+    b = np.unique(pred[pred > 0])
+    matrix = np.zeros((len(a), len(b)))
+    for i, x in enumerate(a):
+        xm = ref == x
+        for j, y in enumerate(b):
+            ym = pred == y
+            matrix[i, j] = int(np.count_nonzero(xm & ym)) / max(
+                1, int(np.count_nonzero(xm | ym))
+            )
+    if not matrix.size:
+        return [], len(a), len(b)
+    ri, pi = linear_sum_assignment(np.where(matrix > 0.5, -matrix, 1.0))
+    return (
+        [
+            (int(a[i]), int(b[j]))
+            for i, j in zip(ri, pi, strict=True)
+            if matrix[i, j] > 0.5
+        ],
+        len(a),
+        len(b),
+    )
+
+
+def _blobs(rng, shape, count, jitter=0):
+    labels = np.zeros(shape, np.uint32)
+    for n in range(1, count + 1):
+        z, y, x = (rng.integers(0, s) for s in shape)
+        size = rng.integers(2, 5)
+        labels[z : z + 1 + size // 2, y : y + size + jitter, x : x + size + jitter] = (
+            n * 7
+        )  # ids are not 1..n, to catch index/id mix-ups
+    return labels
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_fast_pairs_match_the_original_loop(seed):
+    from omnimorphic.benchmark import _pairs
+
+    rng = np.random.default_rng(seed)
+    shape = (4, 24, 24)
+    reference = _blobs(rng, shape, 9)
+    prediction = _blobs(rng, shape, 11, jitter=1)
+    prediction[reference == 14] = 21  # a near-exact overlap that must match
+    valid = rng.random(shape) > 0.1
+    assert _pairs(reference, prediction, valid) == _dense_pairs(
+        reference, prediction, valid
+    )
+
+
+def test_fast_pairs_handle_empty_volumes():
+    from omnimorphic.benchmark import _pairs
+
+    empty = np.zeros((3, 8, 8), np.uint32)
+    some = np.zeros_like(empty)
+    some[1, 2:4, 2:4] = 5
+    valid = np.ones(empty.shape, bool)
+    for reference, prediction in ((empty, some), (some, empty), (empty, empty)):
+        assert _pairs(reference, prediction, valid) == _dense_pairs(
+            reference, prediction, valid
+        )
+
+
+def test_fast_pairs_run_in_a_blink_on_a_realistic_label_count():
+    import time
+
+    from omnimorphic.benchmark import _pairs
+
+    rng = np.random.default_rng(0)
+    shape = (20, 220, 220)
+    reference = _blobs(rng, shape, 110)
+    prediction = _blobs(rng, shape, 130, jitter=1)
+    valid = np.ones(shape, bool)
+    started = time.perf_counter()
+    _pairs(reference, prediction, valid)
+    assert time.perf_counter() - started < 1.0

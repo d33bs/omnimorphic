@@ -215,9 +215,50 @@ def verify(args: argparse.Namespace) -> dict:
     }
 
 
+def smoke_eval(args: argparse.Namespace) -> None:
+    """Write a small benchmark manifest from a full one, for a short timed check.
+
+    Keeps the first two train rows (they only fit the renderer's intensity
+    means), relabels one evaluation frame as validation and another as test.
+    The result is for checking that new frames run and for timing; it is never
+    a reported benchmark.
+    """
+    document = json.loads(args.eval_manifest.read_text())
+    rows = document["rows"]
+    if args.validation == args.test:
+        raise ValueError("--validation and --test must name different frames")
+    evaluation = {
+        r["image_id"]: r for r in rows if r["split"] in ("validation", "test")
+    }
+    for name in (args.validation, args.test):
+        if name not in evaluation:
+            raise ValueError(f"{name} is not an evaluation frame in this manifest")
+    base = args.eval_manifest.resolve().parent
+
+    def absolute(row: dict) -> dict:
+        # Relative baseline paths are relative to the source manifest's folder.
+        return {**row, "baseline": str((base / row["baseline"]).resolve())}
+
+    keep = [
+        *[absolute(r) for r in rows if r["split"] == "train"][:2],
+        {**absolute(evaluation[args.validation]), "split": "validation"},
+        {**absolute(evaluation[args.test]), "split": "test"},
+    ]
+    with args.output.open("x") as stream:
+        json.dump({**document, "rows": keep}, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    smoke_args = sub.add_parser(
+        "smoke-eval", help="build a small benchmark manifest for a timed check"
+    )
+    smoke_args.add_argument("--eval-manifest", type=Path, required=True)
+    smoke_args.add_argument("--validation", required=True)
+    smoke_args.add_argument("--test", required=True)
+    smoke_args.add_argument("--output", type=Path, required=True)
     predict_args = sub.add_parser(
         "predict", help="segment staged frames; write baselines and manifests"
     )
@@ -240,6 +281,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "predict":
         predict(args, pilot_rows(args.frames))
+    elif args.command == "smoke-eval":
+        smoke_eval(args)
     else:
         result = verify(args)
         result["read_back"] = "passed"

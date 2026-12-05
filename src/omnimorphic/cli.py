@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import sys
+import time
 from pathlib import Path
 
 from . import Omnimorphic
@@ -111,8 +113,18 @@ def _evaluate(args):
     if args.output.exists():
         raise FileExistsError(args.output)
     bundle = LearnedBundle.load(args.weights, device=args.device)
+    started = time.perf_counter()
+
+    def progress(message: str) -> None:
+        elapsed = time.perf_counter() - started
+        print(f"[{elapsed:8.1f} s] {message}", file=sys.stderr, flush=True)
+
     report = run_benchmark(
-        args.manifest, bundle, seed=args.seed, engineering_only=args.engineering_only
+        args.manifest,
+        bundle,
+        seed=args.seed,
+        engineering_only=args.engineering_only,
+        progress=progress,
     )
     with args.output.open("x") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)

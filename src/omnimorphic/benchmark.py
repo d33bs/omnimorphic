@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import time
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -22,20 +24,29 @@ GRID = (0.0, 0.01, 0.05, 0.1)
 
 
 def _pairs(reference, prediction, valid):
+    """One-to-one matches at IoU > 0.5, from a sparse contingency table.
+
+    Only label pairs that actually overlap are counted, so the cost grows with
+    the number of overlapping voxels rather than with labels x voxels. The IoU
+    values and the assignment step are identical to an all-pairs count.
+    """
     ref = reference[valid]
     pred = prediction[valid]
-    a = np.unique(ref[ref > 0])
-    b = np.unique(pred[pred > 0])
-    matrix = np.zeros((len(a), len(b)))
-    for i, x in enumerate(a):
-        xm = ref == x
-        for j, y in enumerate(b):
-            ym = pred == y
-            matrix[i, j] = int(np.count_nonzero(xm & ym)) / max(
-                1, int(np.count_nonzero(xm | ym))
-            )
-    if not matrix.size:
+    a, ref_counts = np.unique(ref[ref > 0], return_counts=True)
+    b, pred_counts = np.unique(pred[pred > 0], return_counts=True)
+    if not a.size or not b.size:
         return [], len(a), len(b)
+    both = (ref > 0) & (pred > 0)
+    ref_index = np.searchsorted(a, ref[both])
+    pred_index = np.searchsorted(b, pred[both])
+    keys, overlap = np.unique(
+        ref_index.astype(np.int64) * len(b) + pred_index, return_counts=True
+    )
+    rows, columns = np.divmod(keys, len(b))
+    matrix = np.zeros((len(a), len(b)))
+    matrix[rows, columns] = overlap / (
+        ref_counts[rows] + pred_counts[columns] - overlap
+    )
     ri, pi = linear_sum_assignment(np.where(matrix > 0.5, -matrix, 1.0))
     return (
         [
@@ -120,8 +131,14 @@ def run_benchmark(
     *,
     seed: int = 0,
     engineering_only: bool = False,
+    progress: Callable[[str], None] | None = None,
 ) -> dict:
-    """Evaluate six methods on locked splits. E5 uses local truth only offline."""
+    """Evaluate six methods on locked splits. E5 uses local truth only offline.
+
+    ``progress`` receives one short line per stage with its wall time. It only
+    reports; it never changes what is computed.
+    """
+    report = progress or (lambda _message: None)
     manifest = Path(manifest)
     document = (
         json.loads(manifest.read_text()) if manifest.suffix.lower() != ".csv" else None
@@ -166,6 +183,7 @@ def run_benchmark(
     def prepare(split):
         volumes = []
         for row in splits[split]:
+            started = time.perf_counter()
             raw, reference, baseline, valid = row.load()
             _, image, spacing, _ = prepare_image(raw, voxel_size_um=row.voxel_size_um)
             assert reference is not None and baseline is not None
@@ -204,9 +222,14 @@ def run_benchmark(
             volumes.append(
                 (row, image, reference, baseline, valid, spacing, regions, scores)
             )
+            report(
+                f"scored {split} {row.image_id}: {len(regions)} regions in "
+                f"{time.perf_counter() - started:.1f} s"
+            )
         return volumes
 
     validation = prepare("validation")
+    gates_started = time.perf_counter()
     settings = {}
     for method in METHODS[1:]:
         choices = []
@@ -233,6 +256,7 @@ def run_benchmark(
                 )
         _, threshold, margin = max(choices, key=lambda x: (x[0], -x[1], -x[2]))
         settings[method] = {"threshold": threshold, "ambiguity_margin": margin}
+    report(f"chose gates on validation in {time.perf_counter() - gates_started:.1f} s")
 
     def evaluate(volumes):
         per_method = {m: defaultdict(list) for m in METHODS}
@@ -335,6 +359,13 @@ def run_benchmark(
             "risk_coverage": risk,
         }
 
+    started = time.perf_counter()
+    validation_report = evaluate(validation)
+    report(f"evaluated validation in {time.perf_counter() - started:.1f} s")
+    test_volumes = prepare("test")
+    started = time.perf_counter()
+    test_report = evaluate(test_volumes)
+    report(f"evaluated test in {time.perf_counter() - started:.1f} s")
     return {
         "seed": seed,
         "engineering_only": engineering_only,
@@ -349,6 +380,6 @@ def run_benchmark(
             "E5": "Offline local proposal oracle, not a global theoretical bound.",
             "precision": "detection_precision_50/75 are fixed-set IoU Jaccard precision, not ranked AP.",
         },
-        "validation": evaluate(validation),
-        "test": evaluate(prepare("test")),
+        "validation": validation_report,
+        "test": test_report,
     }

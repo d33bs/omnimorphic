@@ -1,0 +1,76 @@
+{
+  "archive": {
+    "url": "https://blastospim.flatironinstitute.org/sample/BlastoSPIM1_train.zip",
+    "archive_bytes": 32916150245,
+    "etag": "\"68026118-7a9f497e5\"",
+    "central_directory_sha256": "6578a4aede62f28986dcf52743af9099c27837d6aeca306c0e66d495ed8b7061"
+  },
+  "rows": [
+    {
+      "frame": "F28_005",
+      "group": "raw-314932928-157466528",
+      "split": "evaluation",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "F28_005/images/F28_005_image_0001.npy",
+          "size": 314932928,
+          "compressed": 95601577,
+          "crc32": "b4b971ef",
+          "header_offset": 5299007584
+        },
+        "masks": {
+          "name": "F28_005/masks/F28_005_masks_0001.npy",
+          "size": 157466528,
+          "compressed": 178534,
+          "crc32": "78ed41d3",
+          "header_offset": 5394609228
+        }
+      }
+    },
+    {
+      "frame": "M14_014",
+      "group": "raw-147498368-73749248",
+      "split": "evaluation",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "M14_014/images/M14_014_image_0001.npy",
+          "size": 147498368,
+          "compressed": 43999707,
+          "crc32": "081632ca",
+          "header_offset": 29369760439
+        },
+        "masks": {
+          "name": "M14_014/masks/M14_014_masks_0001.npy",
+          "size": 73749248,
+          "compressed": 96776,
+          "crc32": "079c6481",
+          "header_offset": 29413760213
+        }
+      }
+    },
+    {
+      "frame": "O_636",
+      "group": "raw-469762176-234881152",
+      "split": "evaluation",
+      "source": "archive",
+      "members": {
+        "image": {
+          "name": "O_636/images/O_636_image_0001.npy",
+          "size": 469762176,
+          "compressed": 145360167,
+          "crc32": "84a83144",
+          "header_offset": 32624695501
+        },
+        "masks": {
+          "name": "O_636/masks/O_636_masks_0001.npy",
+          "size": 234881152,
+          "compressed": 324897,
+          "crc32": "5ac6e681",
+          "header_offset": 32770055731
+        }
+      }
+    }
+  ]
+}

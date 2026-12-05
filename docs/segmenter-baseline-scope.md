@@ -101,9 +101,27 @@ In job 102 the direct scorer ranked delete first almost everywhere, and the pred
 
 See the [job 122 snapshot](../reports/segmenter-scorers-122/report.html) and `artifacts/segmenter-scorers-122`.
 
+### Larger test set (SUNK jobs 136 and 138)
+
+Three test frames could not separate a gain of about +0.01 from noise, so the test set was extended with the only three groups the public train archive still had unused. The rule uses archive index metadata only, with no labels: take the median frame of each unused group's largest series, skipping any group that holds an exposed or unresolved series (`docs/segmenter-pilot-inputs-extended.json`, built by `scripts/extend_segmenter_inputs.py`). The new frames are `F28_005`, `M14_014` and `O_636`. Job 136 fetched them and predicted all 16 baselines; the 13 earlier baselines reproduced byte for byte. Job 138 then ran the same benchmark with the same weights, validation frame and gate settings. The three original test frames scored identically to job 122 on every method and metric.
+
+| Method | Mean test PQ | Per frame |
+| --- | ---: | --- |
+| E0 unedited U-Net baseline | 0.105 | F46 0.000, H4 0.375, T1 0.072, F28 0.000, M14 0.183, O 0.000 |
+| E2 direct scorer | 0.061 | F46 0.000, H4 0.246, T1 0.000, F28 0.000, M14 0.117, O 0.000 |
+| E4 predictive scorer | 0.101 | F46 0.029, H4 0.306, T1 0.144, F28 0.000, M14 0.127, O 0.000 |
+| E5 reference oracle | 0.241 | F46 0.026, H4 0.678, T1 0.304, F28 0.000, M14 0.441, O 0.000 |
+
+- Predictive minus unedited baseline is −0.004 mean PQ (95% bootstrap interval −0.042 to +0.036, six specimens). The +0.011 on three frames was noise. The predictive scorer is better than the direct scorer by about +0.04 (interval 0.008 to 0.080).
+- The predictive scorer beat the baseline on 2 frames (F46 +0.029, T1 +0.072), lost on 2 (H4 −0.070, M14 −0.056) and tied on 2.
+- The U-Net matched no reference nucleus on 3 of 6 frames (`F46_112`, `F28_005`, `O_636`). Local edits cannot add a missing nucleus, so the oracle also scores about 0 there, and the comparison is decided on three frames: `H4_015`, `T1_005` and `M14_014`. The mean oracle gain is +0.136 (0.241 against 0.105), all from those three.
+- This is engineering-only on provisional groups. Every unused group in the public train archive is now used.
+
+See the [job 138 snapshot](../reports/segmenter-scorers-138/report.html) and `artifacts/segmenter-scorers-138`.
+
 ### Conclusion
 
-The decision rule is met twice, with opposite readings. Refinement has quantified headroom on a real segmenter's errors (mean oracle gain +0.157, above 0.05), but neither the analytic renderer nor the retrained learned scorers have been shown to capture any of it over doing nothing. The 16-step scorers were harmful; the delete-weighted predictive scorer is no longer harmful but is statistically indistinguishable from doing nothing on three frames. As an accuracy method, local refinement remains unproven; the defensible deliverable is this negative result with the measured headroom, the failing mechanisms, and the still-unverified embryo grouping. See the [job 102 snapshot](../reports/segmenter-scorers-102/report.html) and [job 122 snapshot](../reports/segmenter-scorers-122/report.html).
+The decision rule is met twice, with opposite readings. Refinement has quantified headroom on a real segmenter's errors (mean oracle gain +0.157, above 0.05), but neither the analytic renderer nor the retrained learned scorers have been shown to capture any of it over doing nothing. The 16-step scorers were harmful. The delete-weighted predictive scorer is no longer harmful, but it is not distinguishable from doing nothing: +0.011 on three test frames and −0.004 on six, with intervals that include zero both times. On half of the six frames the U-Net matched no nucleus, which no local edit can fix. As an accuracy method, local refinement remains unproven; the defensible deliverable is this negative result with the measured headroom, the failing mechanisms, and the still-unverified embryo grouping. See the [job 102](../reports/segmenter-scorers-102/report.html), [job 122](../reports/segmenter-scorers-122/report.html) and [job 138](../reports/segmenter-scorers-138/report.html) snapshots.
 
 ### Options beyond this pilot
 
@@ -113,7 +131,7 @@ The decision rule is met twice, with opposite readings. Refinement has quantifie
 
 Option A was carried out (SUNK job 112). Pretrained Cellpose 4 (`cpsam_v2`, do_3D, diameter 67.6 px from the 14.06 µm reference mean, anisotropy 9.615) scored **PQ 0.146** on `H4_015` — 5 true positives, 20 false positives, 4 misses against 15 reference nuclei — below our U-Net's 0.375 on the same frame. The errors match the paper's report on Cellpose models: many false positives. This is an untuned single config on one frame and a lower bound rather than Cellpose's best. See the [job 112 snapshot](../reports/cellpose-cp4-112/report.html) and `artifacts/cellpose-job-112`.
 
-Option B was carried out twice (see the scorer refit outcome and the delete-weighted retrain above). If work continues, the remaining plausible mechanisms are a stronger base segmenter (the U-Net and Cellpose both leave many false positives), more training frames and more than one frame per test group so that a gain of this size can be told apart from noise, and verified embryo groups before any scientific claim.
+Option B was carried out twice (see the scorer refit outcome and the delete-weighted retrain above). If work continues, the remaining plausible mechanisms are a stronger base segmenter (the U-Net and Cellpose both leave many false positives, and the U-Net matched nothing on half of the six test frames), more test specimens, and verified embryo groups before any scientific claim. The public train archive has no unused group left, so more test specimens need either verified embryo groups (to split inside the current groups) or an approved decision about the embargoed archives.
 
 Embryo-map contact path: a ready-to-send request for the series-to-embryo mapping is in [`contact-request-draft.md`](contact-request-draft.md).
 
