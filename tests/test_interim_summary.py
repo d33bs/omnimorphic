@@ -266,8 +266,8 @@ def test_part2_section_reports_headroom_and_scorer_failure(tmp_path):
     assert "segmenter-scorers-122" not in section
 
 
-def _delete_weighted(tmp_path, low, high):
-    metrics = {
+def _dw_metrics(low, high):
+    return {
         "engineering_only": True,
         "test": {
             "methods": {
@@ -285,8 +285,11 @@ def _delete_weighted(tmp_path, low, high):
             },
         },
     }
+
+
+def _delete_weighted(tmp_path, low, high):
     path = tmp_path / "delete-weighted.json"
-    path.write_text(json.dumps(metrics))
+    path.write_text(json.dumps(_dw_metrics(low, high)))
     return path
 
 
@@ -319,3 +322,27 @@ def test_part2_says_when_the_predictive_scorer_is_worse(tmp_path):
     section = _part2_with_delete_weighted(tmp_path, -0.090, -0.020)
     assert "worse than doing nothing" in section
     assert "has not been shown to beat" not in section
+
+
+def test_headline_without_the_second_run_keeps_the_original_wording():
+    text = summary.part2_headline(0.157, None)
+    assert "0.157" in text and "all of them still scored worse" in text
+    assert 'href="#part2"' in text
+
+
+def test_headline_reports_both_scorer_runs_and_does_not_say_all_were_worse():
+    text = summary.part2_headline(0.157, _dw_metrics(-0.070, 0.072))
+    assert "16 steps" in text and "0.160" in text and "0.149" in text
+    assert "[-0.070, +0.072]" in text
+    assert "not distinguishable from no change" in text
+    assert "no scorer shown to capture it" in text
+    assert "all of them still scored worse" not in text
+    assert 'href="#part2"' in text
+
+
+def test_headline_follows_the_interval_when_it_is_above_or_below_zero():
+    above = summary.part2_headline(0.157, _dw_metrics(0.020, 0.090))
+    assert "above zero" in above and "not a held-out result" in above
+    assert "no scorer shown to capture it" not in above
+    below = summary.part2_headline(0.157, _dw_metrics(-0.090, -0.020))
+    assert "below zero" in below and "no scorer that captures it" in below

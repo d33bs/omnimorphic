@@ -254,6 +254,58 @@ def segmenter_section(
     )
 
 
+def interval_reading(low: float, high: float) -> str:
+    """Where a paired interval sits against zero: 'above', 'below' or 'spans'."""
+    if low > 0:
+        return "above"
+    if high < 0:
+        return "below"
+    return "spans"
+
+
+def part2_headline(oracle_gain: float, delete_weighted: dict | None) -> str:
+    """The plain-English Part 2 paragraph for the top of the page."""
+    lead = (
+        'The <a href="#part2">Part 2 pilot</a> answered the remaining question with two '
+        "runs. A 3D U-Net we trained left real errors for refinement on three of four "
+        "held-out test frames, and reference-guided edits captured some of them "
+        f"(mean oracle gain {pq(oracle_gain)}). "
+    )
+    if delete_weighted is None:
+        return lead + (
+            "But when the scorers were retrained against this baseline and benchmarked "
+            "again, all of them still scored worse than the unedited baseline. Refinement "
+            "therefore has measured headroom but no working scorer to capture it."
+        )
+    test = delete_weighted["test"]
+    low, high = test["paired"]["E4_minus_E0"]["bootstrap_95_ci"]
+    reading = interval_reading(low, high)
+    ending = {
+        "spans": (
+            "That interval includes zero, so the result is not distinguishable from no "
+            "change. Refinement therefore has measured headroom but no scorer shown to "
+            "capture it."
+        ),
+        "above": (
+            "That interval is above zero on these three frames, but they come from "
+            "provisional groups, so this is not a held-out result. Refinement has "
+            "measured headroom, and one scorer that beat doing nothing on this small test."
+        ),
+        "below": (
+            "That interval is below zero. Refinement therefore has measured headroom but "
+            "no scorer that captures it."
+        ),
+    }[reading]
+    return lead + (
+        "The scorers were retrained twice. After a first retrain of 16 steps, all of "
+        "them scored worse than the unedited baseline. A longer, delete-weighted retrain "
+        "(2,000 steps) stopped the predictive scorer from deleting nearly everything: it "
+        f"scored {pq(test['methods']['E4']['pq'])} against "
+        f"{pq(test['methods']['E0']['pq'])} for the unedited baseline, with a paired 95% "
+        f"interval of [{low:+.3f}, {high:+.3f}] over three frames. {ending}"
+    )
+
+
 def delete_weighted_note(metrics: dict | None) -> str:
     """A second scorer table for the longer delete-weighted retrain, if present."""
     if metrics is None:
@@ -264,12 +316,13 @@ def delete_weighted_note(metrics: dict | None) -> str:
     methods = test["methods"]
     paired = test["paired"]["E4_minus_E0"]
     low, high = paired["bootstrap_95_ci"]
-    if low > 0:
+    reading = interval_reading(low, high)
+    if reading == "above":
         verdict = (
             "The interval excludes zero: on these three frames the predictive scorer beats "
             "doing nothing (engineering-only, provisional groups, so not a held-out claim)."
         )
-    elif high < 0:
+    elif reading == "below":
         verdict = "The interval excludes zero: the predictive scorer is worse than doing nothing."
     else:
         verdict = (
@@ -565,6 +618,10 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
     part2_gain = load(
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json"
     )["mean_oracle_gain"]
+    part2_headline_html = part2_headline(
+        part2_gain,
+        load(artifacts.parent / "segmenter-scorers-122" / "scorer-metrics.json"),
+    )
     first = dev["validation"]["methods"]["E0"]["images"][0]
     n_reference = first["tp"] + first["fn"]
     for role in roles:
@@ -586,14 +643,14 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <section><h2>In plain English</h2>
 <p>Omnimorphic aims to improve computer-drawn outlines of cell nuclei in 3D mouse-embryo microscope images. The pipeline runs end to end on the GPU, but the briefly trained scorers did not improve the threshold baseline. One deleted correct nuclei, and the other made no changes. The baseline found all {n_reference} nuclei in each of the two development images. On three denser training frames it missed most nuclei, which these local edits cannot recover.</p>
 <p>The <a href="#image-consistency">Part 1 CPU check</a> ranked edits by how closely their rendered shapes matched the image. Only grow passed the pooled local rule, but random grow also passed that rule in expectation. This does not show that applying edits improves a whole volume.</p>
-<p>The <a href="#part2">Part 2 pilot</a> answered the remaining question with two runs. A 3D U-Net we trained left real errors for refinement on three of four held-out test frames, and reference-guided edits captured some of them (mean oracle gain {pq(part2_gain)}). But when the scorers were retrained against this baseline and benchmarked again, all of them still scored worse than the unedited baseline. Refinement therefore has measured headroom but no working scorer to capture it.</p></section>
+<p>{part2_headline_html}</p></section>
 <section class="warn"><h2>Read this first</h2><ul>
 <li>This is an engineering pilot. Nothing here is held-out accuracy. The two evaluation frames were also among the three frames used to tune the baseline threshold.</li>
 <li>"validation" and "test" below are role labels I gave to two development frames (n = 1 image each). They are not the publisher's splits. No publisher validation or test image was opened.</li>
 <li>No confidence intervals for the learned-scorer comparison: one image per role, one seed, and the bootstrap is undefined at n = 1. Differences are descriptive.</li>
 <li>Part 1 counts local regions on development and training-archive frames, not independent embryos. Its threshold baseline was tuned on the development frames. It does not measure whole-volume gains.</li>
-<li>The learned models are essentially untrained: {training["optimizer_steps"]["renderer"]} steps per stage, width {training["receipt"]["width"]}, on {training["receipt"]["train_volumes"]} volumes.</li>
-<li>The two development frames are 8-cell embryos, the easiest stage, so the starting outline has almost nothing to fix. On three later-stage training frames ({hard_ref} reference nuclei) the same threshold outline scores PQ {hard_pq} and misses {hard_miss} nuclei. Local edits cannot add a missing nucleus. The published segmenter in the paper reports F1 above 95% at these stages, so refinement has not yet been tested where a real segmenter would leave errors.</li>
+<li>The job {html.escape(training["job_id"])} learned models are essentially untrained: {training["optimizer_steps"]["renderer"]} steps per stage, width {training["receipt"]["width"]}, on {training["receipt"]["train_volumes"]} volumes. The Part 2 scorers were trained longer (up to 2,000 steps, 9 volumes); see Part 2.</li>
+<li>The two development frames are 8-cell embryos, the easiest stage, so the starting outline has almost nothing to fix. On three later-stage training frames ({hard_ref} reference nuclei) the same threshold outline scores PQ {hard_pq} and misses {hard_miss} nuclei. Local edits cannot add a missing nucleus. The published segmenter in the paper reports F1 above 95% at these stages, so the development comparison did not test refinement where a real segmenter would leave errors; Part 2 below does, using a U-Net we trained.</li>
 </ul></section>
 {figure_html}
 {progress_table}
