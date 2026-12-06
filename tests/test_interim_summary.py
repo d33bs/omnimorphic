@@ -499,3 +499,66 @@ def test_headline_reports_the_wide_segmenter_when_given():
     assert "0.324" in text and "[-0.012, +0.042]" in text
     assert "not distinguishable from no change" in text
     assert 'href="#part2"' in text
+
+
+ALL_PQ = {
+    "E0": WIDE_PQ["E0"],
+    "E2": [0.198, 0.548, 0.357, 0.269, 0.454, 0.012],
+    "E4": [0.198, 0.548, 0.347, 0.269, 0.454, 0.012],
+    "E5": WIDE_PQ["E5"],
+}
+
+
+def _all_scorers(low=-0.0114, high=0.0, mean=-0.0048):
+    run = _wide_scorers(low, high, mean)
+    for key, values in ALL_PQ.items():
+        run["test"]["methods"][key] = {
+            "pq": round(sum(values) / len(values), 6),
+            "images": [
+                {"image_id": f, "pq": v, "tp": 1}
+                for f, v in zip(FRAMES, values, strict=True)
+            ],
+        }
+    return run
+
+
+def _section_with_all(**kwargs):
+    return summary.wide_segmenter_section(
+        _wide_candidates(),
+        _wide_final(),
+        _dw_metrics(-0.042, 0.036),
+        _wide_scorers(),
+        _all_scorers(**kwargs),
+    )
+
+
+def test_wide_section_reports_the_scorers_trained_on_all_51_frames():
+    section = _section_with_all()
+    assert "job 165" in section and "all 51 training frames" in section
+    assert "0.305" in section and "0.309" in section  # E4 and E0 with 51 frames
+    assert "-0.005" in section and "[-0.011, +0.000]" in section
+    assert "identical to the unedited baseline on 4 of 6" in section
+    assert "did not hold up" in section
+    assert "more scorer training data is untested" not in section
+
+
+def test_wide_section_does_not_claim_the_scorers_accepted_no_edits():
+    section = _section_with_all()
+    assert "do not record how many edits each scorer accepted" in section
+
+
+def test_wide_section_without_the_51_frame_run_keeps_the_untested_note():
+    section = _wide_section()
+    assert "more scorer training data is untested" in section
+    assert "job 165" not in section
+
+
+def test_headline_adds_the_51_frame_scorer_result_when_given():
+    text = summary.part2_headline(
+        0.157,
+        _dw_metrics(-0.042, 0.036),
+        _wide_scorers(),
+        _wide_candidates(),
+        _all_scorers(),
+    )
+    assert "all 51" in text and "0.305" in text and "no better" in text

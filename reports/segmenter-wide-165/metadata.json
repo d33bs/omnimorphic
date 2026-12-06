@@ -1,0 +1,24 @@
+{
+  "slug": "segmenter-wide-165",
+  "title": "Delete-weighted scorers trained on all 51 frames, six test frames (jobs 146, 165)",
+  "generated_at": "2026-12-06T17:34:33Z",
+  "git_revision": "d0743e035792bad65ed07c3d4d6ecca5a6564d82-dirty",
+  "command": [
+    "omnimorphic.cli evaluate --engineering-only (job 165) after 2,000 delete-weighted scorer steps on 51 frames of baselines from the 51-volume U-Net; one B300, 67 min, 245 GB peak"
+  ],
+  "config": {
+    "train_frames": "51",
+    "steps": "2000",
+    "width": "4",
+    "seed": "0",
+    "delete_weight": "4",
+    "baseline": "wide_U-Net_predicted",
+    "test_frames": "F46_112,H4_015,T1_005,F28_005,M14_014,O_636"
+  },
+  "source": "artifacts/segmenter-wide-165/scorer-metrics.json",
+  "source_sha256": "107dd5a71ef37fb8cc496ff3c1803e917d922c3cad9d16954531327d6ca0ba44",
+  "source_bytes": 43296,
+  "package_version": "0.0.0.post1.dev2",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}

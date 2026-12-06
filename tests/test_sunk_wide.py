@@ -12,6 +12,7 @@ SCRIPT_ARGS = {
     "final": 4,
     "predict": 4,
     "refit": 6,
+    "scorer-smoke": 4,
 }
 
 
@@ -160,3 +161,28 @@ def test_job_scripts_refuse_to_run_outside_an_allocation(tmp_path, which):
         timeout=10,
     )
     assert result.returncode != 0 and "Slurm allocation" in result.stderr
+
+
+def test_launcher_accepts_a_hyphenated_job_script_name(tmp_path):
+    env, log = _shims(tmp_path)
+    (tmp_path / "runtime").mkdir()
+    (tmp_path / "runtime/uv.lock").write_text("lock")
+    run = _run_dir(tmp_path)
+    (run / "scripts/sunk-wide-scorer-smoke.sh").write_text("#!/bin/bash\n")
+    result = subprocess.run(
+        _launch(
+            tmp_path,
+            run,
+            "preflight",
+            "00:20:00",
+            "96G",
+            "sunk-wide-scorer-smoke.sh",
+            str(tmp_path / "stage"),
+            "24",
+        ),
+        env=env,
+        timeout=10,
+        capture_output=True,
+    )
+    assert result.returncode == 0, result.stderr[-200:]
+    assert "sunk-wide-scorer-smoke.sh" in log.read_text()
