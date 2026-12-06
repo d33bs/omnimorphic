@@ -562,3 +562,114 @@ def test_headline_adds_the_51_frame_scorer_result_when_given():
         _all_scorers(),
     )
     assert "all 51" in text and "0.305" in text and "no better" in text
+    assert "same 2,000 steps" in text and "not proof that more data cannot help" in text
+
+
+def _diag(accepted, improved, worse, neutral, auroc, by_action):
+    return {
+        "accepted": accepted,
+        "accepted_improved": improved,
+        "accepted_worse": worse,
+        "accepted_neutral": neutral,
+        "ranking": {
+            "auroc": auroc,
+            "largest_gap_to_keep": 0.147,
+            "by_action": {
+                a: {"candidates": 40, "truly_better": 10, "auroc": v}
+                for a, v in by_action.items()
+            },
+        },
+    }
+
+
+def _diag_summary(e2, e4):
+    oracle = _diag(
+        {"delete": 41, "erode": 21, "grow": 29, "split": 2}, 93, 0, 0, 1.0, {}
+    )
+    return {
+        "test": {
+            "regions": 132,
+            "opportunities": {
+                "regions_with_alternatives": 132,
+                "regions_with_a_better_candidate": 97,
+                "best_action": {"delete": 41, "grow": 29, "erode": 22},
+            },
+            "methods": {"E2": e2, "E4": e4, "E5": oracle},
+        }
+    }
+
+
+DIAG9 = _diag_summary(
+    _diag({"delete": 90, "erode": 25}, 37, 34, 44, 0.522, {"delete": 0.44}),
+    _diag({"delete": 23}, 17, 3, 3, 0.544, {"delete": 0.71, "erode": 0.20}),
+)
+DIAG51 = _diag_summary(
+    _diag({"grow": 1}, 0, 1, 0, 0.444, {"delete": 0.70}),
+    _diag({"grow": 13}, 0, 2, 11, 0.440, {"delete": 0.64, "erode": 0.80}),
+)
+TRAINING = {"9": (2000, 9), "51": (2000, 51)}
+
+
+def _section_with_diagnostics():
+    return summary.wide_segmenter_section(
+        _wide_candidates(),
+        _wide_final(),
+        _dw_metrics(-0.042, 0.036),
+        _wide_scorers(),
+        _all_scorers(),
+        diagnostics=(DIAG9, DIAG51, TRAINING),
+    )
+
+
+def test_diagnostics_report_what_each_scorer_accepted_and_whether_it_helped():
+    section = _section_with_diagnostics()
+    for text in ("115", "37", "34", "23", "17", "132 test regions", "97"):
+        assert text in section
+    assert "93" in section  # the oracle's accepted edits
+
+
+def test_diagnostics_report_ranking_quality_pooled_and_per_action():
+    section = _section_with_diagnostics().replace("</td><td>", " ")
+    assert "0.522" in section and "0.440" in section
+    assert "within one action type" in section.lower()
+    assert "erode 0.80" in section and "delete 0.64" in section
+    assert "not tested" in section  # per-action gates are a hypothesis
+
+
+def test_diagnostics_correct_the_claim_that_more_data_did_not_help():
+    section = _section_with_diagnostics()
+    assert "222 steps per training volume" in section and "39 steps" in section
+    assert "undertrained" in section and "untested" in section
+    assert "at the same 2,000 steps" in section.lower()
+    assert "More scorer training data did not help here" not in section
+    assert "do not record how many edits" not in section
+
+
+def test_without_diagnostics_the_old_wording_is_unchanged():
+    assert "do not record how many edits" in _section_with_all()
+
+
+def test_diagnostics_leave_out_actions_with_too_few_better_candidates():
+    nine = json.loads(json.dumps(DIAG9))
+    fifty_one = json.loads(json.dumps(DIAG51))
+    ranking = fifty_one["test"]["methods"]["E4"]["ranking"]["by_action"]
+    ranking["merge"] = {"candidates": 16, "truly_better": 3, "auroc": 0.67}
+    ranking["split"] = {"candidates": 89, "truly_better": 2, "auroc": 0.69}
+    section = summary.wide_segmenter_section(
+        _wide_candidates(),
+        _wide_final(),
+        _dw_metrics(-0.042, 0.036),
+        _wide_scorers(),
+        _all_scorers(),
+        diagnostics=(nine, fifty_one, TRAINING),
+    )
+    assert "merge 0.67" not in section and "split 0.69" not in section
+    assert "merge and split are left out" in section.lower()
+    assert "fewer than 5" in section
+
+
+def test_diagnostics_say_the_51_frame_scorers_may_have_been_undertrained():
+    section = _section_with_diagnostics()
+    assert "may have been undertrained" in section
+    assert "probably undertrained" not in section
+    assert "abstain margins" in section and "51-frame" in section

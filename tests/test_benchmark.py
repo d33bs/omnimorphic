@@ -166,3 +166,57 @@ def test_fast_pairs_run_in_a_blink_on_a_realistic_label_count():
     started = time.perf_counter()
     _pairs(reference, prediction, valid)
     assert time.perf_counter() - started < 1.0
+
+
+def test_diagnostics_record_every_candidate_and_do_not_change_the_result(tmp_path):
+    path = _manifest(tmp_path)
+    plain = run_benchmark(path, Bundle(), engineering_only=True)
+    records = []
+    recorded = run_benchmark(path, Bundle(), engineering_only=True, diagnostics=records)
+    assert recorded == plain
+    assert {r["split"] for r in records} == {"validation", "test"}
+    for record in records:
+        assert record["image_id"] in {"validation", "test"}
+        first = record["candidates"][0]
+        assert first["action"] == "keep"
+        for candidate in record["candidates"]:
+            assert 0.0 <= candidate["truth_pq"] <= 1.0
+            assert set(candidate["scores"]) == {"E1", "E2", "E3", "E4", "E5"}
+            assert set(candidate["decisions"]) == {"E1", "E2", "E3", "E4", "E5"}
+    json.dumps(records, allow_nan=False)
+
+
+def test_diagnostic_decisions_match_what_the_benchmark_applied(tmp_path):
+    path = _manifest(tmp_path)
+    records = []
+    result = run_benchmark(path, Bundle(), engineering_only=True, diagnostics=records)
+    for method in ("E1", "E2", "E3", "E4", "E5"):
+        accepted = {"split": 0, "merge": 0}
+        for record in records:
+            if record["split"] != "test":
+                continue
+            for candidate in record["candidates"]:
+                if candidate["decisions"][method] == "accepted" and (
+                    candidate["action"] in accepted
+                ):
+                    accepted[candidate["action"]] += 1
+        reported = result["test"]["methods"][method]["images"][0]
+        assert accepted == {"split": reported["split"], "merge": reported["merge"]}
+    # The fake scorer ranks later candidates higher, so some edit must be taken.
+    taken = [
+        c
+        for r in records
+        for c in r["candidates"]
+        if c["decisions"]["E2"] == "accepted"
+    ]
+    assert taken and all(c["action"] != "keep" for c in taken)
+    reasons = {c["decisions"]["E2"] for r in records for c in r["candidates"]}
+    assert reasons <= {
+        "accepted",
+        "kept",
+        "lower_score",
+        "abstained",
+        "no_change",
+        "conflict",
+        None,
+    }

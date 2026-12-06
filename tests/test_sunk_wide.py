@@ -13,6 +13,7 @@ SCRIPT_ARGS = {
     "predict": 4,
     "refit": 6,
     "scorer-smoke": 4,
+    "diagnose": 7,
 }
 
 

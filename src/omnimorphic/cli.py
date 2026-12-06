@@ -112,8 +112,11 @@ def _evaluate(args):
 
     if args.output.exists():
         raise FileExistsError(args.output)
+    if args.diagnostics is not None and args.diagnostics.exists():
+        raise FileExistsError(args.diagnostics)
     bundle = LearnedBundle.load(args.weights, device=args.device)
     started = time.perf_counter()
+    records = [] if args.diagnostics is not None else None
 
     def progress(message: str) -> None:
         elapsed = time.perf_counter() - started
@@ -125,10 +128,15 @@ def _evaluate(args):
         seed=args.seed,
         engineering_only=args.engineering_only,
         progress=progress,
+        diagnostics=records,
     )
     with args.output.open("x") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
         stream.write("\n")
+    if records is not None:
+        with args.diagnostics.open("x") as stream:
+            json.dump(records, stream, allow_nan=False)
+            stream.write("\n")
     return args.output
 
 
@@ -193,6 +201,11 @@ def _parser():
     evaluate.add_argument("--weights", required=True, type=Path)
     evaluate.add_argument("--seed", type=int, default=0)
     evaluate.add_argument("--engineering-only", action="store_true")
+    evaluate.add_argument(
+        "--diagnostics",
+        type=Path,
+        help="also write one record per region: candidates, truth, scores, decisions",
+    )
     evaluate.set_defaults(run=_evaluate)
     demo = commands.add_parser("demo", help="Run a tiny synthetic end-to-end example")
     demo.add_argument(

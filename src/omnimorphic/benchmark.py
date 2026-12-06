@@ -132,11 +132,15 @@ def run_benchmark(
     seed: int = 0,
     engineering_only: bool = False,
     progress: Callable[[str], None] | None = None,
+    diagnostics: list | None = None,
 ) -> dict:
     """Evaluate six methods on locked splits. E5 uses local truth only offline.
 
     ``progress`` receives one short line per stage with its wall time. It only
-    reports; it never changes what is computed.
+    reports; it never changes what is computed. ``diagnostics``, when a list is
+    given, receives one record per region with every candidate's action, its
+    local truth PQ, each method's score and each method's selection decision.
+    It only records; the result is the same with or without it.
     """
     report = progress or (lambda _message: None)
     manifest = Path(manifest)
@@ -258,11 +262,12 @@ def run_benchmark(
         settings[method] = {"threshold": threshold, "ambiguity_margin": margin}
     report(f"chose gates on validation in {time.perf_counter() - gates_started:.1f} s")
 
-    def evaluate(volumes):
+    def evaluate(volumes, role):
         per_method = {m: defaultdict(list) for m in METHODS}
         details = {m: [] for m in METHODS}
         errors, uncertainties = [], []
         for row, _, ref, base, valid, spacing, regions, scores in volumes:
+            chosen_by_method = {}
             for method in METHODS:
                 selected = (
                     None
@@ -272,6 +277,8 @@ def run_benchmark(
                     )
                 )
                 output = base if selected is None else selected.labels
+                if selected is not None:
+                    chosen_by_method[method] = selected
                 metrics = _measure(ref, output, valid, spacing)
                 per_method[method][row.specimen_id].append(metrics)
                 actions = {"split": 0, "merge": 0}
@@ -312,6 +319,33 @@ def run_benchmark(
                         **actions,
                     }
                 )
+            if diagnostics is not None:
+                for region in regions:
+                    diagnostics.append(
+                        {
+                            "split": role,
+                            "image_id": row.image_id,
+                            "region_id": region.region_id,
+                            "candidates": [
+                                {
+                                    "id": c.hypothesis_id,
+                                    "action": c.action,
+                                    "truth_pq": scores["E5"][c.hypothesis_id],
+                                    "scores": {
+                                        m: scores[m][c.hypothesis_id]
+                                        for m in METHODS[1:]
+                                    },
+                                    "decisions": {
+                                        m: chosen_by_method[m].decisions.get(
+                                            c.hypothesis_id
+                                        )
+                                        for m in METHODS[1:]
+                                    },
+                                }
+                                for c in region.candidates
+                            ],
+                        }
+                    )
         summary = {}
         specimen_pq = {}
         for method in METHODS:
@@ -360,11 +394,11 @@ def run_benchmark(
         }
 
     started = time.perf_counter()
-    validation_report = evaluate(validation)
+    validation_report = evaluate(validation, "validation")
     report(f"evaluated validation in {time.perf_counter() - started:.1f} s")
     test_volumes = prepare("test")
     started = time.perf_counter()
-    test_report = evaluate(test_volumes)
+    test_report = evaluate(test_volumes, "test")
     report(f"evaluated test in {time.perf_counter() - started:.1f} s")
     return {
         "seed": seed,

@@ -177,6 +177,7 @@ def segmenter_section(
     cellpose_metrics: Path | None = None,
     delete_weighted_metrics: Path | None = None,
     wide_paths: tuple[Path, ...] | None = None,
+    diagnostic_paths: tuple[Path, Path, Path, Path] | None = None,
 ) -> str:
     """Render the Part 2 pilot and refit-scorer results from saved run JSONs."""
     pilot = load(pilot_metrics)
@@ -248,7 +249,7 @@ def segmenter_section(
         + delete_weighted_note(
             load(delete_weighted_metrics) if delete_weighted_metrics else None
         )
-        + wide_note(wide_paths, delete_weighted_metrics)
+        + wide_note(wide_paths, delete_weighted_metrics, diagnostic_paths)
         + cellpose_note(cellpose, baseline_pq)
         + "<p>Per-image method details: <a href='segmenter-baseline-job90/report.html'>U-Net pilot"
         "</a> and <a href='segmenter-scorers-102/report.html'>scorer refit benchmark</a>.</p>"
@@ -256,13 +257,34 @@ def segmenter_section(
     )
 
 
-def wide_note(wide_paths: tuple[Path, ...] | None, previous_path: Path | None) -> str:
+def _diagnostics_from_files(paths: tuple[Path, Path, Path, Path]) -> tuple:
+    """Summarize two per-region record files and read each scorer run's step budget."""
+    from omnimorphic.diagnostics import summarize
+
+    records9, records51, receipt9, receipt51 = paths
+    training = {}
+    for key, receipt in (("9", receipt9), ("51", receipt51)):
+        data = load(receipt)
+        training[key] = (data["steps"], data["train_volumes"])
+    return summarize(load(records9)), summarize(load(records51)), training
+
+
+def wide_note(
+    wide_paths: tuple[Path, ...] | None,
+    previous_path: Path | None,
+    diagnostic_paths: tuple[Path, Path, Path, Path] | None = None,
+) -> str:
     if wide_paths is None:
         return ""
     if previous_path is None:
         raise ValueError("the wide-training section needs the earlier benchmark")
     candidates, final, wide, *rest = (load(path) for path in wide_paths)
-    return wide_segmenter_section(candidates, final, load(previous_path), wide, *rest)
+    diagnostics = (
+        _diagnostics_from_files(diagnostic_paths) if diagnostic_paths else None
+    )
+    return wide_segmenter_section(
+        candidates, final, load(previous_path), wide, *rest, diagnostics=diagnostics
+    )
 
 
 def interval_reading(low: float, high: float) -> str:
@@ -307,9 +329,11 @@ def part2_headline(
     if all_frames is not None:
         every = all_frames["test"]
         more = (
-            " Retraining the scorers on all 51 training frames instead of 9 made no "
-            f"difference: the predictive scorer scored {pq(every['methods']['E4']['pq'])}, "
-            "no better than the unedited baseline."
+            " Retraining the scorers on all 51 training frames instead of 9, at the "
+            "same 2,000 steps, made no difference: the predictive scorer scored "
+            f"{pq(every['methods']['E4']['pq'])}, no better than the unedited baseline. "
+            "That is about this step budget (each frame was seen about six times less "
+            "often), not proof that more data cannot help."
         )
     return text + (
         " The weak U-Net turned out to be the larger problem. Retrained on "
@@ -438,7 +462,7 @@ WIDE_LABELS = {
 }
 
 
-def _all_frames_note(wide: dict, all_frames: dict) -> str:
+def _all_frames_note(wide: dict, all_frames: dict, diagnosed: bool = False) -> str:
     """The scorers retrained on all 51 training frames, against the 9-frame ones."""
     count = len(all_frames["test"]["methods"]["E0"]["images"])
     e0 = _per_frame(all_frames, "E0")
@@ -458,11 +482,126 @@ def _all_frames_note(wide: dict, all_frames: dict) -> str:
         f"{paired['mean']:+.3f} (95% bootstrap interval [{low:+.3f}, {high:+.3f}] over "
         f"{count} test frames). The predictive scorer's PQ is identical to the unedited "
         f"baseline on {same} of {count} test frames, and it is not better on any. The "
-        f"{nine:+.3f} seen with 9 frames did not hold up. More scorer training data did "
-        "not help here; it made the direct scorer harmless instead of harmful, and left "
-        "both scorers about equal to doing nothing. The metrics do not record how many "
-        "edits each scorer accepted, so I have not confirmed that they accept almost "
-        "none. Whether that is the cause is untested.</p>"
+        f"{nine:+.3f} seen with 9 frames did not hold up. "
+        + (
+            "At the same 2,000 steps, more scorer training frames did not help; it made "
+            "the direct scorer harmless instead of harmful, and left both scorers about "
+            "equal to doing nothing. The next paragraph shows what they accepted. "
+            if diagnosed
+            else "More scorer training data did not help here; it made the direct scorer "
+            "harmless instead of harmful, and left both scorers about equal to doing "
+            "nothing. The metrics do not record how many edits each scorer accepted, so "
+            "I have not confirmed that they accept almost none. Whether that is the "
+            "cause is untested. "
+        )
+        + "</p>"
+    )
+
+
+MIN_POSITIVES = 5
+
+
+def _diagnostics_note(nine: dict, fifty_one: dict, training: dict) -> str:
+    """What each scorer accepted on the test regions, and how well it ranked."""
+    test9, test51 = nine["test"], fifty_one["test"]
+    rows = []
+    for label, test in (("9 frames", test9), ("51 frames", test51)):
+        for key, name in (("E2", "direct"), ("E4", "predictive")):
+            d = test["methods"][key]
+            rows.append(
+                [
+                    f"{name}, trained on {label}",
+                    str(sum(d["accepted"].values())),
+                    ", ".join(f"{n} {a}" for a, n in d["accepted"].items()) or "none",
+                    str(d["accepted_improved"]),
+                    str(d["accepted_worse"]),
+                    str(d["accepted_neutral"]),
+                    f"{d['ranking']['auroc']:.3f}",
+                ]
+            )
+    oracle = test9["methods"]["E5"]
+    rows.append(
+        [
+            "reference oracle",
+            str(sum(oracle["accepted"].values())),
+            ", ".join(f"{n} {a}" for a, n in oracle["accepted"].items()),
+            str(oracle["accepted_improved"]),
+            str(oracle["accepted_worse"]),
+            str(oracle["accepted_neutral"]),
+            "1.000",
+        ]
+    )
+    opportunity = test9["opportunities"]
+    mix = ", ".join(f"{n} {a}" for a, n in opportunity["best_action"].items())
+
+    def by_action(test: dict) -> str:
+        parts = test["methods"]["E4"]["ranking"]["by_action"]
+        return ", ".join(
+            f"{a} {v['auroc']:.2f}"
+            for a, v in parts.items()
+            if v["auroc"] is not None and v["truly_better"] >= MIN_POSITIVES
+        )
+
+    left_out = sorted(
+        {
+            a
+            for test in (test9, test51)
+            for a, v in test["methods"]["E4"]["ranking"]["by_action"].items()
+            if v["truly_better"] < MIN_POSITIVES
+        }
+    )
+    left_out_note = (
+        f" {' and '.join(left_out).capitalize()} are left out: fewer than "
+        f"{MIN_POSITIVES} truly better candidates each, too few for an AUROC."
+        if left_out
+        else ""
+    )
+
+    steps9, volumes9 = training["9"]
+    steps51, volumes51 = training["51"]
+    per9, per51 = round(steps9 / volumes9), round(steps51 / volumes51)
+    return (
+        "<p>What the scorers actually did, from a rerun of the same benchmark that "
+        "reproduced the published scores exactly and recorded every candidate "
+        f"(job 167). Of the {test9['regions']} test regions, {opportunity['regions_with_a_better_candidate']} "
+        f"have a candidate that truly beats the baseline there (best edits: {mix}). "
+        "The table counts edits each scorer accepted, and whether each one raised or "
+        "lowered the local score of its region against the reference. The AUROC asks "
+        "whether the score gap to the keep option ranks truly better candidates "
+        "above worse ones; 0.5 is chance.</p>"
+        + table(
+            [
+                "Scorer",
+                "Edits accepted",
+                "By action",
+                "Improved",
+                "Worse",
+                "Neutral",
+                "AUROC (all candidates)",
+            ],
+            rows,
+        )
+        + "<p>The 9-frame predictive scorer took 23 deletes and most of them helped, "
+        "but that is a quarter of what the oracle takes. The 9-frame direct scorer "
+        "took many more edits with about as many harmful as helpful, which is the "
+        "collapse seen in the PQ. The 51-frame scorers accept almost nothing useful. "
+        "Pooled over all candidates, every learned scorer ranks near chance. Within "
+        "one action type there is some signal, which the pooled number hides. The "
+        f"51-frame predictive scorer's AUROC by action is {by_action(test51)}; the "
+        f"9-frame one is {by_action(test9)}.{left_out_note} A possible reason is that scores are not "
+        "calibrated across action types, so one shared gate cannot use them. Separate "
+        "gates per action type are not tested: the validation set has too few regions "
+        "to tune them without peeking at the test frames. For the 51-frame scorers the "
+        "largest score gap to keep is close to the abstain margins "
+        f"({test51['methods']['E2']['ranking']['largest_gap_to_keep']:.3f} for the "
+        f"direct scorer, {test51['methods']['E4']['ranking']['largest_gap_to_keep']:.3f} "
+        "for the predictive scorer, against margins of 0.05 and 0.1), so the gates "
+        "reject nearly every edit.</p>"
+        f"<p>One confound: both scorer runs used {steps9:,} steps, which is {per9} steps "
+        f"per training volume with 9 frames but only {per51} steps per training volume "
+        "with 51. The 51-frame scorers may have been undertrained, so the null result "
+        "is about this step budget, not about more data in general. Training them for "
+        "about as many steps per volume (roughly 11,000 steps) is untested.</p>"
     )
 
 
@@ -472,6 +611,7 @@ def wide_segmenter_section(
     previous: dict,
     wide: dict,
     all_frames: dict | None = None,
+    diagnostics: tuple[dict, dict, dict] | None = None,
 ) -> str:
     """Render the wide-training U-Net result (jobs 140 to 148) from saved run JSONs."""
     if not candidates["proceed"]:
@@ -577,7 +717,12 @@ def wide_segmenter_section(
         f"{pq(methods['E5']['pq'])}, so refinement has real headroom, but the learned "
         "scorers capture almost none of it. The direct scorer is still worse than doing "
         "nothing.</p>"
-        + (_all_frames_note(wide, all_frames) if all_frames is not None else "")
+        + (
+            _all_frames_note(wide, all_frames, diagnostics is not None)
+            if all_frames is not None
+            else ""
+        )
+        + (_diagnostics_note(*diagnostics) if diagnostics is not None else "")
         + "<p>Limits: "
         + (
             "the first scorer run used 9 training frames because training on all of them "
@@ -877,6 +1022,16 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
             artifacts.parent / "segmenter-wide-148" / "scorer-metrics.json",
             artifacts.parent / "segmenter-wide-165" / "scorer-metrics.json",
         ),
+        diagnostic_paths=(
+            artifacts.parent / "segmenter-wide-167" / "records-scorers-9.json",
+            artifacts.parent / "segmenter-wide-167" / "records-scorers-51.json",
+            artifacts.parent
+            / "segmenter-wide-148"
+            / "scorers.safetensors.training.json",
+            artifacts.parent
+            / "segmenter-wide-165"
+            / "scorers.safetensors.training.json",
+        ),
     )
     part2_gain = load(
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json"
@@ -954,7 +1109,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li>A scientific claim needs a series-to-embryo map from the data owners or an explicit decision to accept an image-level split.</li>
 </ul></section>
 <section><h2>Next</h2><ul>
-<li>The Part 2 U-Net was retrained on 51 volumes and the unedited baseline tripled on the test frames; the scorers still are not shown to help. Retraining them on all 51 training frames made no difference.</li>
+<li>The Part 2 U-Net was retrained on 51 volumes and the unedited baseline tripled on the test frames; the scorers still are not shown to help. Retraining them on all 51 training frames at the same step count made no difference, which is confounded with seeing each frame about six times less often.</li>
 <li>Part 2 is measured: headroom exists (+{pq(part2_gain)} mean oracle gain across the four held-out evaluation frames), but no tested scorer captures it. Retraining at job 69's training scale is not sufficient.</li>
 <li>If refinement work continues: train the scorers much longer on this error mix, consider a delete-aware objective (delete is where the headroom is), and treat the analytic ranking as insufficient for these candidates.</li>
 <li>A scientific claim still needs verified embryo groups. The current groups come from file sizes and time ranges.</li>

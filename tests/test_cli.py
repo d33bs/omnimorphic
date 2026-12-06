@@ -78,6 +78,26 @@ def test_train_evaluate_segment_cli_tiny(monkeypatch, tmp_path):
     )
     metrics = json.loads(report.read_text())
     assert set(metrics["test"]["methods"]) == {"E0", "E1", "E2", "E3", "E4", "E5"}
+    diagnosed = tmp_path / "diagnosed.json"
+    records_path = tmp_path / "records.json"
+    trigger(
+        [
+            "evaluate",
+            "--manifest",
+            str(manifest),
+            "--weights",
+            str(weights),
+            "--engineering-only",
+            "--diagnostics",
+            str(records_path),
+            "--output",
+            str(diagnosed),
+        ]
+    )
+    assert json.loads(diagnosed.read_text()) == metrics
+    records = json.loads(records_path.read_text())
+    assert records and {r["split"] for r in records} == {"validation", "test"}
+    assert records[0]["candidates"][0]["action"] == "keep"
     output = tmp_path / "segment"
     trigger(
         [
