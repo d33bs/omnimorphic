@@ -13,6 +13,9 @@ class Bundle:
         self.scorer_steps = {"direct": 1, "predictive": 1}
         self.seen = []
 
+    def render(self, labels, spacing):
+        return (labels > 0).astype(np.float32)
+
     def score(self, method, region, image, spacing):
         self.seen.append(
             (
@@ -59,7 +62,7 @@ def test_scientific_refusal_and_shared_candidates(tmp_path):
     with pytest.raises(ValueError, match="scientific"):
         run_benchmark(path, bundle)
     result = run_benchmark(path, bundle, engineering_only=True)
-    assert set(result["test"]["methods"]) == {f"E{i}" for i in range(6)}
+    assert set(result["test"]["methods"]) == {f"E{i}" for i in range(9)}
     assert result["test"]["methods"]["E0"]["pq"] == 1
     assert "local proposal oracle" in result["method_notes"]["E5"]
     direct = [ids for method, _, ids in bundle.seen if method == "direct"]
@@ -181,8 +184,8 @@ def test_diagnostics_record_every_candidate_and_do_not_change_the_result(tmp_pat
         assert first["action"] == "keep"
         for candidate in record["candidates"]:
             assert 0.0 <= candidate["truth_pq"] <= 1.0
-            assert set(candidate["scores"]) == {"E1", "E2", "E3", "E4", "E5"}
-            assert set(candidate["decisions"]) == {"E1", "E2", "E3", "E4", "E5"}
+            assert set(candidate["scores"]) == {f"E{i}" for i in range(1, 9)}
+            assert set(candidate["decisions"]) == {f"E{i}" for i in range(1, 9)}
     json.dumps(records, allow_nan=False)
 
 
@@ -220,3 +223,177 @@ def test_diagnostic_decisions_match_what_the_benchmark_applied(tmp_path):
         "conflict",
         None,
     }
+
+
+class OffsetBundle(Bundle):
+    """Ranks deletes correctly but scores the right one slightly below keep."""
+
+    def score(self, method, region, image, spacing):
+        false_positive = region.region_id == "r3"  # the added object
+        values = []
+        for candidate in region.candidates:
+            if candidate.action == "keep":
+                values.append(0.0)
+            elif candidate.action == "delete":
+                values.append(-0.02 if false_positive else -0.5)
+            else:
+                values.append(-1.0)
+        return values, [0.0] * len(values)
+
+
+def _false_positive_manifest(tmp_path):
+    path = _manifest(tmp_path)
+    for split in ("train", "validation", "test"):
+        baseline = np.load(tmp_path / f"{split}-baseline.npy").copy()
+        baseline[1, 4, 3:5] = 3  # not in the reference: deleting it is correct
+        np.save(tmp_path / f"{split}-baseline.npy", baseline)
+    return path
+
+
+def test_calibration_is_off_by_default_and_leaves_settings_alone(tmp_path):
+    result = run_benchmark(_manifest(tmp_path), Bundle(), engineering_only=True)
+    for method in ("E1", "E2", "E3", "E4", "E5"):
+        assert "action_bias" not in result["settings"][method]
+
+
+def test_calibration_fits_biases_on_validation_for_every_scored_method(tmp_path):
+    path = _false_positive_manifest(tmp_path)
+    plain = run_benchmark(path, OffsetBundle(), engineering_only=True)
+    calibrated = run_benchmark(
+        path, OffsetBundle(), engineering_only=True, calibrate_actions=True
+    )
+    for method in ("E1", "E2", "E3", "E4"):
+        assert set(calibrated["settings"][method]["action_bias"]) == {
+            "delete",
+            "grow",
+            "erode",
+            "merge",
+            "split",
+        }
+    assert "action_bias" not in calibrated["settings"]["E5"]
+    # Deleting the false positive raises validation PQ, so E4 takes a delete bias
+    # that lifts its -0.02 gap over the gate, and the test frame improves.
+    assert calibrated["settings"]["E4"]["action_bias"]["delete"] == 0.025
+    assert (
+        calibrated["test"]["methods"]["E4"]["pq"] > plain["test"]["methods"]["E4"]["pq"]
+    )
+    assert calibrated["test"]["methods"]["E0"] == plain["test"]["methods"]["E0"]
+    json.dumps(calibrated, allow_nan=False)
+
+
+def test_calibration_changes_nothing_when_no_offset_helps(tmp_path):
+    path = _manifest(tmp_path)
+    plain = run_benchmark(path, Bundle(), engineering_only=True)
+    calibrated = run_benchmark(
+        path, Bundle(), engineering_only=True, calibrate_actions=True
+    )
+    for method in ("E1", "E2", "E3", "E4"):
+        assert set(calibrated["settings"][method]["action_bias"].values()) == {0.0}
+    assert calibrated["test"] == plain["test"]
+    assert calibrated["validation"] == plain["validation"]
+
+
+class ResidualBundle(Bundle):
+    """Scores are uninformative; the learned renderer fits the right delete best."""
+
+    def score(self, method, region, image, spacing):
+        self.seen.append(
+            (
+                method,
+                region.region_id,
+                tuple(c.hypothesis_id for c in region.candidates),
+            )
+        )
+        residuals = []
+        for candidate in region.candidates:
+            if candidate.action == "keep":
+                residuals.append(0.2)
+            elif candidate.action == "delete" and region.region_id == "r3":
+                residuals.append(0.1)  # deleting the false positive fits better
+            else:
+                residuals.append(0.5)
+        return [0.0] * len(residuals), residuals
+
+
+def test_e6_scores_candidates_by_the_learned_renderer_residual(tmp_path):
+    path = _false_positive_manifest(tmp_path)
+    result = run_benchmark(path, ResidualBundle(), engineering_only=True)
+    methods = result["test"]["methods"]
+    # E2 and E4 see only zeros and keep the baseline; E6 uses the residuals.
+    assert methods["E2"]["pq"] == methods["E0"]["pq"]
+    assert methods["E4"]["pq"] == methods["E0"]["pq"]
+    assert methods["E6"]["pq"] > methods["E0"]["pq"]
+
+
+def test_e6_adds_no_extra_scoring_pass(tmp_path):
+    path = _false_positive_manifest(tmp_path)
+    plain, with_e6 = Bundle(), ResidualBundle()
+    run_benchmark(path, plain, engineering_only=True)
+    run_benchmark(path, with_e6, engineering_only=True)
+    assert len(with_e6.seen) == len(plain.seen)
+
+
+def test_calibration_covers_e6_but_never_the_oracle(tmp_path):
+    result = run_benchmark(
+        _false_positive_manifest(tmp_path),
+        ResidualBundle(),
+        engineering_only=True,
+        calibrate_actions=True,
+    )
+    assert "action_bias" in result["settings"]["E6"]
+    assert "action_bias" not in result["settings"]["E5"]
+
+
+def _signal_manifest(tmp_path):
+    """Three blocks in the baseline; the image and reference show only two of them."""
+    reference = np.zeros((5, 9, 27), np.uint32)
+    reference[1:4, 2:7, 2:7] = 1
+    reference[1:4, 2:7, 10:15] = 2
+    baseline = reference.copy()
+    baseline[1:4, 2:7, 20:25] = 3  # unsupported by the image: delete it
+    image = (reference > 0).astype(np.float32)
+    rows = []
+    for split in ("train", "validation", "test"):
+        for kind, data in [
+            ("image", image),
+            ("labels", reference),
+            ("baseline", baseline),
+        ]:
+            np.save(tmp_path / f"{split}-{kind}.npy", data)
+        rows.append(
+            {
+                "image_id": split,
+                "specimen_id": split,
+                "split": split,
+                "image": f"{split}-image.npy",
+                "labels": f"{split}-labels.npy",
+                "baseline": f"{split}-baseline.npy",
+                "voxel_size_um": [1, 1, 1],
+                "baseline_source": "manual",
+                "baseline_exposed_specimens": [],
+            }
+        )
+    path = tmp_path / "signal.json"
+    path.write_text(json.dumps({"rows": rows, "scientific": False}))
+    return path
+
+
+def test_local_evidence_methods_delete_the_unsupported_object_without_calibration(
+    tmp_path,
+):
+    result = run_benchmark(_signal_manifest(tmp_path), Bundle(), engineering_only=True)
+    methods = result["test"]["methods"]
+    assert methods["E7"]["pq"] > methods["E0"]["pq"]
+    assert methods["E8"]["pq"] > methods["E0"]["pq"]
+
+
+def test_local_evidence_methods_are_calibrated_but_the_oracle_is_not(tmp_path):
+    result = run_benchmark(
+        _signal_manifest(tmp_path),
+        Bundle(),
+        engineering_only=True,
+        calibrate_actions=True,
+    )
+    for method in ("E7", "E8"):
+        assert "action_bias" in result["settings"][method]
+    assert "action_bias" not in result["settings"]["E5"]

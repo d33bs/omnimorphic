@@ -222,3 +222,49 @@ def test_pair_weights_boost_delete_pairs():
     assert weights == [4.0, 4.0, 1.0]
     with pytest.raises(ValueError, match="at least 1"):
         _pair_weights(["keep"], 0.5)
+
+
+def test_reconstruction_compares_learned_and_analytic_renderers():
+    import torch
+
+    torch.set_num_threads(1)
+    v = volume()
+    bundle = train_bundle([v], steps=2, width=4, seed=7, validation=[v])
+    result = bundle.reconstruction([v], seed=7)
+    assert result["volumes"] == 1 and result["crops"] >= 1
+    assert result["learned_l1"] >= 0.0 and result["analytic_l1"] >= 0.0
+    # Training records the same numbers, so the check is the training check.
+    assert result["learned_l1"] == pytest.approx(
+        bundle.validation_reconstruction["learned_l1"]
+    )
+    assert result["analytic_l1"] == pytest.approx(
+        bundle.validation_reconstruction["analytic_l1"]
+    )
+
+
+def test_reconstruction_does_not_change_the_bundle():
+    import torch
+
+    torch.set_num_threads(1)
+    v = volume()
+    bundle = train_bundle([v], steps=2, width=4, seed=7)
+    assert bundle.validation_reconstruction is None
+    before = bundle.use_analytic
+    bundle.reconstruction([v], seed=7)
+    assert bundle.use_analytic is before
+    assert bundle.validation_reconstruction is None
+
+
+def test_reconstruction_needs_a_volume_with_valid_voxels():
+    import torch
+
+    torch.set_num_threads(1)
+    v = volume()
+    bundle = train_bundle([v], steps=2, width=4, seed=7)
+    with pytest.raises(ValueError, match="no volume"):
+        bundle.reconstruction([], seed=7)
+    empty = TrainingVolume(
+        v.image, v.labels, v.baseline, v.spacing, np.zeros(v.image.shape, bool)
+    )
+    with pytest.raises(ValueError, match="valid voxel"):
+        bundle.reconstruction([empty], seed=7)

@@ -49,14 +49,11 @@ def _segment(args):
     return result.save(args.output)
 
 
-def _train(args):
-    from .learning import TrainingVolume, train_bundle
+def _training_volumes(rows, splits: tuple[str, ...]) -> dict:
+    """Load reference-labelled volumes for the named splits."""
+    from .learning import TrainingVolume
 
-    receipt = args.output.with_name(args.output.name + ".training.json")
-    if args.output.exists() or receipt.exists():
-        raise FileExistsError(args.output)
-    rows = load_manifest(args.manifest)
-    volumes = {"train": [], "validation": []}
+    volumes = {split: [] for split in splits}
     for row in rows:
         if row.split not in volumes:
             continue
@@ -71,6 +68,16 @@ def _train(args):
         volumes[row.split].append(
             TrainingVolume(normalized, reference, baseline, spacing, valid)
         )
+    return volumes
+
+
+def _train(args):
+    from .learning import train_bundle
+
+    receipt = args.output.with_name(args.output.name + ".training.json")
+    if args.output.exists() or receipt.exists():
+        raise FileExistsError(args.output)
+    volumes = _training_volumes(load_manifest(args.manifest), ("train", "validation"))
     bundle = train_bundle(
         volumes["train"],
         validation=volumes["validation"],
@@ -129,6 +136,7 @@ def _evaluate(args):
         engineering_only=args.engineering_only,
         progress=progress,
         diagnostics=records,
+        calibrate_actions=args.calibrate_actions,
     )
     with args.output.open("x") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
@@ -137,6 +145,35 @@ def _evaluate(args):
         with args.diagnostics.open("x") as stream:
             json.dump(records, stream, allow_nan=False)
             stream.write("\n")
+    return args.output
+
+
+def _renderer_check(args):
+    from .learning import LearnedBundle
+
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    volumes = _training_volumes(load_manifest(args.manifest), ("validation", "test"))
+    bundle = LearnedBundle.load(args.weights, device=args.device)
+    validation = bundle.reconstruction(volumes["validation"], args.seed)
+    test = bundle.reconstruction(volumes["test"], args.seed)
+    keep = validation["learned_l1"] < validation["analytic_l1"]
+    report = {
+        "seed": args.seed,
+        "validation": validation,
+        "test": {**test, "exploratory": True},
+        "decision": {
+            "rule": (
+                "keep the learned renderer only if its masked L1 is below the "
+                "analytic renderer's on the validation frames; test frames are "
+                "reported but never used to decide"
+            ),
+            "keep_learned_renderer": keep,
+        },
+    }
+    with args.output.open("x") as stream:
+        json.dump(report, stream, indent=2, allow_nan=False)
+        stream.write("\n")
     return args.output
 
 
@@ -206,7 +243,20 @@ def _parser():
         type=Path,
         help="also write one record per region: candidates, truth, scores, decisions",
     )
+    evaluate.add_argument(
+        "--calibrate-actions",
+        action="store_true",
+        help="fit one score offset per action type on validation frames only",
+    )
     evaluate.set_defaults(run=_evaluate)
+    check = commands.add_parser(
+        "renderer-check",
+        help="Compare the learned and analytic renderers on held-out frames",
+    )
+    check.add_argument("--manifest", required=True, type=Path)
+    check.add_argument("--weights", required=True, type=Path)
+    check.add_argument("--seed", type=int, default=0)
+    check.set_defaults(run=_renderer_check)
     demo = commands.add_parser("demo", help="Run a tiny synthetic end-to-end example")
     demo.add_argument(
         "--learned",
@@ -214,7 +264,7 @@ def _parser():
         help="Also train and reload smoke-only weights",
     )
     demo.set_defaults(run=_demo)
-    for command in (segment, train, evaluate, demo):
+    for command in (segment, train, evaluate, check, demo):
         command.add_argument(
             "--output", required=True, type=Path, help="A new output path"
         )

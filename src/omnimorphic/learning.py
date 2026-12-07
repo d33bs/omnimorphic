@@ -241,6 +241,58 @@ class LearnedBundle:
             residuals.append(float((image - prediction).abs().mean().item()))
         return scores, residuals
 
+    @torch.no_grad()
+    def _reconstruction_errors(
+        self, volumes, seed: int, crops: int = 3
+    ) -> tuple[list[float], list[float]]:
+        """Masked L1 of the rendered image against the observed one, per crop."""
+        learned_errors, analytic_errors = [], []
+        for index, volume in enumerate(volumes):
+            for window in _observation_crops(volume, seed + index, limit=crops):
+                crop = _window(window)
+                valid = (
+                    np.ones(volume.image[crop].shape, bool)
+                    if volume.valid is None
+                    else volume.valid[crop].astype(bool)
+                )
+                if not valid.any():
+                    continue
+                labels = volume.labels[crop]
+                base = _analytic(labels, volume.spacing, self.analytic_renderer)
+                prediction = self.renderer(
+                    torch.from_numpy(_features(labels, volume.spacing))[None].to(
+                        self.device
+                    ),
+                    _spacing(volume.spacing, labels.shape).to(self.device),
+                    _tensor(base).to(self.device),
+                )
+                learned_errors.append(
+                    _masked_l1(
+                        prediction[0, 0].cpu().numpy(), volume.image[crop], valid
+                    )
+                )
+                analytic_errors.append(_masked_l1(base, volume.image[crop], valid))
+        return learned_errors, analytic_errors
+
+    def reconstruction(self, volumes, seed: int) -> dict:
+        """Compare the learned and analytic renderers on reference masks.
+
+        Read only: it does not change which renderer the bundle uses.
+        """
+        if not len(volumes):
+            raise ValueError(
+                "reconstruction needs at least one volume; no volume given"
+            )
+        learned, analytic = self._reconstruction_errors(volumes, seed)
+        if not learned:
+            raise ValueError("reconstruction needs at least one valid voxel")
+        return {
+            "learned_l1": float(np.mean(learned)),
+            "analytic_l1": float(np.mean(analytic)),
+            "crops": len(learned),
+            "volumes": len(volumes),
+        }
+
     def save(self, path: Path) -> None:
         path = Path(path)
         if path.exists():
@@ -660,33 +712,9 @@ def train_bundle(
         parameter.requires_grad_(False)
     bundle.renderer_steps = steps
     if validation:
-        learned_errors, analytic_errors = [], []
-        for index, volume in enumerate(validation):
-            for window in _observation_crops(volume, seed + index, limit=3):
-                crop = _window(window)
-                valid = (
-                    np.ones(volume.image[crop].shape, bool)
-                    if volume.valid is None
-                    else volume.valid[crop].astype(bool)
-                )
-                if not valid.any():
-                    continue
-                with torch.no_grad():
-                    labels = volume.labels[crop]
-                    base = _analytic(labels, volume.spacing, analytic)
-                    prediction = renderer(
-                        torch.from_numpy(_features(labels, volume.spacing))[None].to(
-                            device
-                        ),
-                        _spacing(volume.spacing, labels.shape).to(device),
-                        _tensor(base).to(device),
-                    )
-                    learned_errors.append(
-                        _masked_l1(
-                            prediction[0, 0].cpu().numpy(), volume.image[crop], valid
-                        )
-                    )
-                    analytic_errors.append(_masked_l1(base, volume.image[crop], valid))
+        learned_errors, analytic_errors = bundle._reconstruction_errors(
+            validation, seed
+        )
         if learned_errors:
             bundle.validation_reconstruction = {
                 "learned_l1": float(np.mean(learned_errors)),

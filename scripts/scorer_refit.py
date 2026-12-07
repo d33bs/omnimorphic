@@ -132,10 +132,19 @@ def predict(args: argparse.Namespace, rows: list[dict]) -> None:
     # intensity means (two frames are enough); the first evaluation frame
     # drives gate selection only; the remaining evaluation frames are the
     # reported test set. One frame per group, so no group is measured twice.
+    extra = set(getattr(args, "validation", None) or [])
+    names = {row["frame"] for row in evaluation[1:]}
+    if extra - names:
+        raise ValueError(
+            f"--validation must name evaluation frames after the first: {sorted(extra - names)}"
+        )
     eval_rows = [
         *[bench_row(row, "train") for row in rows if row["split"] == "train"][:2],
         bench_row(evaluation[0], "validation"),
-        *[bench_row(row, "test") for row in evaluation[1:]],
+        *[
+            bench_row(row, "validation" if row["frame"] in extra else "test")
+            for row in evaluation[1:]
+        ],
     ]
     overlap = {row["specimen_id"] for row in eval_rows if row["split"] != "train"} & {
         row["specimen_id"] for row in manifest_rows
@@ -298,6 +307,11 @@ def main() -> None:
     predict_args.add_argument("--data", action="append", type=Path, required=True)
     predict_args.add_argument("--output", type=Path, required=True)
     predict_args.add_argument("--gpu", action="store_true")
+    predict_args.add_argument(
+        "--validation",
+        action="append",
+        help="also use this evaluation frame to choose gate settings (repeatable)",
+    )
     predict_args.add_argument(
         "--segmenter-name",
         default=DEFAULT_SEGMENTER_NAME,

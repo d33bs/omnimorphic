@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 
 from scipy.stats import rankdata
 
-METHODS = ("E1", "E2", "E3", "E4", "E5")
+METHODS = ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8")
 # When several non-keep candidates of one region have different decisions, the
 # region is described by the first of these that occurs.
 OUTCOME_ORDER = ("accepted", "conflict", "no_change", "abstained", "lower_score")
@@ -46,7 +46,8 @@ def _summarize_split(records: list[dict]) -> dict:
             opportunities["regions_with_a_better_candidate"] += 1
             best_action[max(better, key=lambda c: c["truth_pq"])["action"]] += 1
     methods = {}
-    for method in METHODS:
+    scored = set(records[0]["candidates"][0]["scores"])
+    for method in (m for m in METHODS if m in scored):
         accepted = Counter()
         changes = []
         outcomes = Counter()

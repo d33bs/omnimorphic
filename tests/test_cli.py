@@ -77,7 +77,7 @@ def test_train_evaluate_segment_cli_tiny(monkeypatch, tmp_path):
         ]
     )
     metrics = json.loads(report.read_text())
-    assert set(metrics["test"]["methods"]) == {"E0", "E1", "E2", "E3", "E4", "E5"}
+    assert set(metrics["test"]["methods"]) == {f"E{i}" for i in range(9)}
     diagnosed = tmp_path / "diagnosed.json"
     records_path = tmp_path / "records.json"
     trigger(
@@ -118,3 +118,79 @@ def test_train_evaluate_segment_cli_tiny(monkeypatch, tmp_path):
         json.loads((output / "run.json").read_text())["model_weights_checksum"]
         == loaded.weights_checksum
     )
+
+
+def test_renderer_check_cli_reports_validation_decision_and_marks_test_exploratory(
+    tmp_path,
+):
+    torch = pytest.importorskip("torch")
+    torch.set_num_threads(1)
+    rows = []
+    for index, split in enumerate(("train", "validation", "test")):
+        image, labels, baseline = fixture(index)
+        files = {}
+        for field, array in (
+            ("image", image),
+            ("labels", labels),
+            ("baseline", baseline),
+        ):
+            path = tmp_path / f"{split}-{field}.npy"
+            np.save(path, array, allow_pickle=False)
+            files[field] = path.name
+        rows.append(
+            {
+                **files,
+                "image_id": split,
+                "specimen_id": split,
+                "split": split,
+                "voxel_size_um": SPACING,
+            }
+        )
+    manifest = tmp_path / "splits.json"
+    manifest.write_text(json.dumps({"baseline_provenance_opt_out": True, "rows": rows}))
+    weights = tmp_path / "pilot.safetensors"
+    trigger(
+        [
+            "train",
+            "--manifest",
+            str(manifest),
+            "--width",
+            "4",
+            "--steps",
+            "2",
+            "--output",
+            str(weights),
+        ]
+    )
+    report = tmp_path / "renderer.json"
+    trigger(
+        [
+            "renderer-check",
+            "--manifest",
+            str(manifest),
+            "--weights",
+            str(weights),
+            "--output",
+            str(report),
+        ]
+    )
+    result = json.loads(report.read_text())
+    assert result["validation"]["volumes"] == 1
+    assert result["test"]["exploratory"] is True
+    assert "exploratory" not in result["validation"]
+    learned = result["validation"]["learned_l1"]
+    analytic = result["validation"]["analytic_l1"]
+    assert result["decision"]["keep_learned_renderer"] is (learned < analytic)
+    assert "validation" in result["decision"]["rule"]
+    with pytest.raises(SystemExit):
+        trigger(
+            [
+                "renderer-check",
+                "--manifest",
+                str(manifest),
+                "--weights",
+                str(weights),
+                "--output",
+                str(report),
+            ]
+        )

@@ -14,6 +14,8 @@ SCRIPT_ARGS = {
     "refit": 6,
     "scorer-smoke": 4,
     "diagnose": 7,
+    "calibrate": 5,
+    "validation3": 6,
 }
 
 
@@ -187,3 +189,56 @@ def test_launcher_accepts_a_hyphenated_job_script_name(tmp_path):
     )
     assert result.returncode == 0, result.stderr[-200:]
     assert "sunk-wide-scorer-smoke.sh" in log.read_text()
+
+
+def test_refit_script_records_per_candidate_diagnostics():
+    text = (ROOT / "scripts" / "sunk-wide-refit.sh").read_text()
+    assert "--diagnostics scorer-records.json" in text
+    assert "scorer-records.json" in text.split("sha256sum scorers.safetensors")[1]
+
+
+def test_calibrate_script_checks_the_renderer_and_calibrates_on_validation_only():
+    text = (ROOT / "scripts" / "sunk-wide-calibrate.sh").read_text()
+    assert "renderer-check" in text and "--calibrate-actions" in text
+    assert "--diagnostics" in text
+    # Pairs of label and weights, each label a plain lowercase name.
+    assert "^[a-z0-9-]+$" in text
+    assert "sha256sum -c payload.sha256" in text
+
+
+def test_calibrate_script_also_runs_the_uncalibrated_benchmark_on_the_same_frames():
+    text = (ROOT / "scripts" / "sunk-wide-calibrate.sh").read_text()
+    assert "metrics-$label.json" in text and "records-$label.json" in text
+    assert "metrics-cal-$label.json" in text and "records-cal-$label.json" in text
+
+
+def test_validation3_script_adds_two_validation_frames_then_calibrates():
+    text = (ROOT / "scripts" / "sunk-wide-validation3.sh").read_text()
+    assert "--validation M3_006" in text and "--validation F19_071" in text
+    assert "docs/segmenter-pilot-inputs-wide.json" in text
+    assert "sunk-wide-calibrate.sh" in text
+    assert "sha256sum -c --quiet baselines.sha256" in text
+
+
+def test_launcher_accepts_a_job_script_name_with_a_digit(tmp_path):
+    env, log = _shims(tmp_path)
+    (tmp_path / "runtime").mkdir()
+    (tmp_path / "runtime/uv.lock").write_text("lock")
+    run = _run_dir(tmp_path)
+    (run / "scripts/sunk-wide-validation3.sh").write_text("#!/bin/bash\n")
+    result = subprocess.run(
+        _launch(
+            tmp_path,
+            run,
+            "preflight",
+            "00:20:00",
+            "96G",
+            "sunk-wide-validation3.sh",
+            str(tmp_path / "stage"),
+        ),
+        env=env,
+        timeout=10,
+        capture_output=True,
+    )
+    assert result.returncode == 0, result.stderr[-200:]
+    assert "sunk-wide-validation3.sh" in log.read_text()

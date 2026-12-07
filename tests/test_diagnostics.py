@@ -160,3 +160,14 @@ def test_ranking_is_also_reported_per_action_type():
     by_action = summarize(records)["test"]["methods"]["E4"]["ranking"]["by_action"]
     assert by_action["delete"] == {"candidates": 2, "truly_better": 1, "auroc": 1.0}
     assert by_action["grow"] == {"candidates": 2, "truly_better": 1, "auroc": 0.0}
+
+
+def test_methods_without_scores_in_the_records_are_skipped_and_new_ones_are_summarized():
+    records = _records()
+    for record in records:
+        for candidate in record["candidates"]:
+            candidate["scores"]["E6"] = candidate["scores"]["E4"]
+            candidate["decisions"]["E6"] = candidate["decisions"]["E4"]
+    result = summarize(records)["test"]["methods"]
+    assert "E6" in result and result["E6"]["accepted"] == result["E4"]["accepted"]
+    assert "E6" not in summarize(_records())["test"]["methods"]

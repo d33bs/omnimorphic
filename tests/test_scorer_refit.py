@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).parents[1]
-SHAPES = ((8, 44, 48), (8, 40, 40), (10, 52, 46))  # unlike each other
+SHAPES = ((8, 44, 48), (8, 40, 40), (10, 52, 46), (9, 42, 44))  # unlike each other
 
 
 def _write_frames(tmp_path, rows):
@@ -548,3 +548,38 @@ def test_limit_train_refuses_bad_counts_and_existing_output(tmp_path):
         assert not (tmp_path / f"o{count}.json").exists()
     assert _limit(source, tmp_path / "ok.json", 2).returncode == 0
     assert _limit(source, tmp_path / "ok.json", 2).returncode != 0
+
+
+def test_predict_can_mark_more_evaluation_frames_as_validation(tmp_path):
+    pytest.importorskip("torch")
+    rows = [
+        {"frame": "A_001", "group": "ga", "split": "train"},
+        {"frame": "B_001", "group": "gb", "split": "evaluation"},
+        {"frame": "C_001", "group": "gc", "split": "evaluation"},
+        {"frame": "D_001", "group": "gd", "split": "evaluation"},
+    ]
+    out = tmp_path / "out"
+    _predict(tmp_path, rows, out, ["--validation", "D_001"])
+    evaluate = json.loads((out / "scorer-eval.json").read_text())
+    roles = {r["image_id"]: r["split"] for r in evaluate["rows"]}
+    assert roles == {
+        "A_001": "train",
+        "B_001": "validation",
+        "C_001": "test",
+        "D_001": "validation",
+    }
+
+
+def test_predict_rejects_a_validation_frame_that_is_not_an_evaluation_frame(tmp_path):
+    pytest.importorskip("torch")
+    rows = [
+        {"frame": "A_001", "group": "ga", "split": "train"},
+        {"frame": "B_001", "group": "gb", "split": "evaluation"},
+        {"frame": "C_001", "group": "gc", "split": "evaluation"},
+    ]
+    for bad in ("A_001", "Z_999"):
+        (tmp_path / bad).mkdir()
+        with pytest.raises(subprocess.CalledProcessError):
+            _predict(
+                tmp_path / bad, rows, tmp_path / f"out-{bad}", ["--validation", bad]
+            )

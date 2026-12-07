@@ -12,14 +12,17 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import rankdata
 
+from .calibrate import fit_action_biases
 from .candidates import generate_candidates
 from .data import load_manifest, prepare_image
 from .learning import LearnedBundle
 from .metrics import instance_metrics, morphology
-from .refine import refine_region, select_candidates
+from .refine import local_evidence, refine_region, select_candidates
 from .render import AnalyticRenderer
 
-METHODS = ("E0", "E1", "E2", "E3", "E4", "E5")
+METHODS = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8")
+# E5 scores are the reference itself, so the oracle is never calibrated.
+ORACLE = "E5"
 GRID = (0.0, 0.01, 0.05, 0.1)
 
 
@@ -133,6 +136,7 @@ def run_benchmark(
     engineering_only: bool = False,
     progress: Callable[[str], None] | None = None,
     diagnostics: list | None = None,
+    calibrate_actions: bool = False,
 ) -> dict:
     """Evaluate six methods on locked splits. E5 uses local truth only offline.
 
@@ -141,6 +145,9 @@ def run_benchmark(
     given, receives one record per region with every candidate's action, its
     local truth PQ, each method's score and each method's selection decision.
     It only records; the result is the same with or without it.
+    ``calibrate_actions`` also fits one score offset per action type for E1 to
+    E4 on the validation frames only (see ``calibrate``); the test frames never
+    influence it.
     """
     report = progress or (lambda _message: None)
     manifest = Path(manifest)
@@ -172,7 +179,7 @@ def run_benchmark(
     train_images, train_masks = [], []
     for row in splits["train"]:
         image, labels, _, valid = row.load()
-        _, image, spacing, _ = prepare_image(image, voxel_size_um=row.voxel_size_um)
+        _, image, _, _ = prepare_image(image, voxel_size_um=row.voxel_size_um)
         assert labels is not None
         mask = np.ones(image.shape, bool) if valid is None else valid
         train_images.append(image[mask])
@@ -199,19 +206,36 @@ def run_benchmark(
             for region in regions:
                 patch = image[region.roi]
                 candidates = region.candidates
+                predictive, residuals = bundle.score(
+                    "predictive", region, patch, spacing
+                )
                 values = {
                     "E1": _heuristic(region, patch, spacing),
                     "E2": bundle.score("direct", region, patch, spacing)[0],
                     "E3": list(
                         refine_region(region, patch, spacing, renderer)[0].values()
                     ),
-                    "E4": bundle.score("predictive", region, patch, spacing)[0],
+                    "E4": predictive,
                     "E5": [
                         instance_metrics(
                             reference[region.roi], c.labels, valid=valid[region.roi]
                         )["pq"]
                         for c in candidates
                     ],
+                    # The learned renderer's own fit to the image, with no ranker.
+                    "E6": [-float(r) for r in residuals],
+                    # Change-local evidence: how much better each edit explains the
+                    # image where it edits, under the analytic and learned renderers.
+                    "E7": list(
+                        local_evidence(
+                            region, patch, lambda x: renderer(x, spacing)
+                        ).values()
+                    ),
+                    "E8": list(
+                        local_evidence(
+                            region, patch, lambda x: bundle.render(x, spacing)
+                        ).values()
+                    ),
                 }
                 for method, nums in values.items():
                     if len(nums) != len(candidates) or not np.all(np.isfinite(nums)):
@@ -234,33 +258,51 @@ def run_benchmark(
 
     validation = prepare("validation")
     gates_started = time.perf_counter()
+
+    def validation_pq(method, threshold, margin, bias=None):
+        per_specimen = defaultdict(list)
+        for row, _, ref, base, valid, spacing, regions, scores in validation:
+            selected = select_candidates(
+                base,
+                regions,
+                scores[method],
+                threshold=threshold,
+                ambiguity_margin=margin,
+                action_bias=bias,
+            )
+            per_specimen[row.specimen_id].append(
+                _measure(ref, selected.labels, valid, spacing)["pq"]
+            )
+        return float(np.mean([np.mean(v) for v in per_specimen.values()]))
+
     settings = {}
     for method in METHODS[1:]:
-        choices = []
-        for threshold in GRID:
-            for margin in GRID:
-                per_specimen = defaultdict(list)
-                for row, _, ref, base, valid, spacing, regions, scores in validation:
-                    selected = select_candidates(
-                        base,
-                        regions,
-                        scores[method],
-                        threshold=threshold,
-                        ambiguity_margin=margin,
-                    )
-                    per_specimen[row.specimen_id].append(
-                        _measure(ref, selected.labels, valid, spacing)["pq"]
-                    )
-                choices.append(
-                    (
-                        float(np.mean([np.mean(v) for v in per_specimen.values()])),
-                        threshold,
-                        margin,
-                    )
-                )
+        choices = [
+            (validation_pq(method, threshold, margin), threshold, margin)
+            for threshold in GRID
+            for margin in GRID
+        ]
         _, threshold, margin = max(choices, key=lambda x: (x[0], -x[1], -x[2]))
         settings[method] = {"threshold": threshold, "ambiguity_margin": margin}
     report(f"chose gates on validation in {time.perf_counter() - gates_started:.1f} s")
+    if calibrate_actions:
+        calibration_started = time.perf_counter()
+
+        def fit(method):
+            gate = settings[method]
+            return fit_action_biases(
+                lambda bias: validation_pq(
+                    method, gate["threshold"], gate["ambiguity_margin"], bias
+                )
+            )
+
+        for method in METHODS[1:]:
+            if method != ORACLE:
+                settings[method]["action_bias"] = fit(method)
+        report(
+            "fitted action offsets on validation in "
+            f"{time.perf_counter() - calibration_started:.1f} s"
+        )
 
     def evaluate(volumes, role):
         per_method = {m: defaultdict(list) for m in METHODS}

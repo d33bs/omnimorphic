@@ -43,12 +43,13 @@ cli train --device cuda --manifest scorer-train-limited.json --steps "$steps" \
     --checkpoint-interval 100 --output scorers.safetensors
 mark 'E0-E5 evaluation on the test frames'
 cli evaluate --device cuda --engineering-only --manifest "$baselines/scorer-eval.json" \
-    --weights scorers.safetensors --seed 0 --output scorer-metrics.json
+    --weights scorers.safetensors --seed 0 --diagnostics scorer-records.json \
+    --output scorer-metrics.json
 mark 'read-back verification'
 refit verify --frames docs/segmenter-pilot-inputs-wide-final.json \
     --metrics scorer-metrics.json --weights scorers.safetensors \
     --segmenter "$segmenter" --baselines "$baselines" --receipt verified.json
 sha256sum scorers.safetensors scorers.safetensors.training.json scorer-train-limited.json \
-    scorer-metrics.json \
+    scorer-metrics.json scorer-records.json \
     verified.json "$baselines/prediction.json" "$baselines/scorer-eval.json" > outputs.sha256
 mark 'scorer refit verified'

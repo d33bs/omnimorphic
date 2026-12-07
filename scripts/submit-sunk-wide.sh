@@ -19,7 +19,7 @@ shift 8
 [[ $account =~ ^[a-zA-Z0-9_-]+$ && $qos =~ ^[a-zA-Z0-9_-]+$ ]] || fail 'Bad account or QoS.'
 [[ $walltime =~ ^[0-9]{2}:[0-9]{2}:[0-9]{2}$ && $memory =~ ^[0-9]+G$ ]] ||
     fail 'Wall time must look like 02:00:00 and memory like 96G.'
-[[ $script =~ ^sunk-wide-[a-z-]+\.sh$ ]] || fail 'Script must be one of the sunk-wide-*.sh jobs.'
+[[ $script =~ ^sunk-wide-[a-z0-9-]+\.sh$ ]] || fail 'Script must be one of the sunk-wide-*.sh jobs.'
 for arg in "$@"; do
     [[ $arg =~ ^[A-Za-z0-9_./=:-]+$ ]] || fail "Unsafe job argument: $arg"
 done

@@ -1,6 +1,6 @@
 """Local analytic scoring and conflict-aware edit selection."""
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 import numpy as np
@@ -35,6 +35,36 @@ def refine_region(
     return {key: -value for key, value in residuals.items()}, residuals
 
 
+def local_evidence(
+    region: Region,
+    observed: np.ndarray,
+    render: Callable[[np.ndarray], np.ndarray],
+    halo: int = 2,
+) -> dict[str, float]:
+    """Score each candidate by how much better it explains the image where it edits.
+
+    The score is the mean drop in absolute residual against the keep option,
+    over the edited voxels plus a small halo. Keep scores 0 and a candidate that
+    changes nothing scores 0. Positive means the candidate fits the image better
+    than the baseline does there. Unlike a whole-patch mean, a small edit is not
+    diluted by the rest of the patch.
+    """
+    keep = region.candidates[0]
+    keep_residual = np.abs(render(keep.labels) - observed)
+    scores = {keep.hypothesis_id: 0.0}
+    for candidate in region.candidates[1:]:
+        change = candidate.labels != keep.labels
+        if not change.any():
+            scores[candidate.hypothesis_id] = 0.0
+            continue
+        zone = ndi.binary_dilation(change, iterations=halo)
+        residual = np.abs(render(candidate.labels) - observed)
+        scores[candidate.hypothesis_id] = float(
+            (keep_residual[zone] - residual[zone]).mean()
+        )
+    return scores
+
+
 def select_candidates(
     labels: np.ndarray,
     regions: tuple[Region, ...],
@@ -42,8 +72,23 @@ def select_candidates(
     *,
     threshold: float,
     ambiguity_margin: float,
+    action_bias: Mapping[str, float] | None = None,
 ) -> Selection:
-    """Accept clear improvements without overlapping edits or shared baseline IDs."""
+    """Accept clear improvements without overlapping edits or shared baseline IDs.
+
+    ``action_bias`` adds one offset per action type to every candidate of that
+    type before ranking and gating, which calibrates scores across action types.
+    The keep option is never shifted.
+    """
+    bias = dict(action_bias or {})
+    if "keep" in bias or any(not np.isfinite(v) for v in bias.values()):
+        raise ValueError("action_bias must be finite and cannot shift keep")
+    if bias:
+        scores = {
+            c.hypothesis_id: scores[c.hypothesis_id] + bias.get(c.action, 0.0)
+            for region in regions
+            for c in region.candidates
+        }
     output = np.asarray(labels, dtype=np.uint32).copy()
     chosen = {}
     decisions = {}
