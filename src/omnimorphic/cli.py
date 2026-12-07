@@ -17,6 +17,14 @@ def _segment(args):
     for name in ("threshold", "ambiguity_margin"):
         if getattr(args, name) is not None:
             options[name] = getattr(args, name)
+    if args.calibration is not None:
+        from .calibrate import load_calibration
+
+        if options:
+            raise ValueError("--calibration already sets the threshold and margin")
+        options = load_calibration(args.calibration, args.calibration_method)
+    elif args.calibration_method is not None:
+        raise ValueError("--calibration-method needs --calibration")
     if args.weights:
         model = Omnimorphic.from_pretrained(
             args.weights,
@@ -26,7 +34,7 @@ def _segment(args):
         )
     else:
         model = Omnimorphic(method=args.method or "analytic", **options)
-    if args.device != "cpu" and model.method == "analytic":
+    if args.device != "cpu" and model.method in ("analytic", "analytic-local"):
         raise ValueError(
             "Analytic segmentation runs on CPU; use learned weights for CUDA"
         )
@@ -200,7 +208,20 @@ def _parser():
         "--voxel-size-um", nargs=3, type=float, metavar=("Z", "Y", "X")
     )
     segment.add_argument("--weights", type=Path)
-    segment.add_argument("--method", choices=("analytic", "direct", "predictive"))
+    segment.add_argument(
+        "--method",
+        choices=("analytic", "analytic-local", "direct", "predictive", "observation"),
+    )
+    segment.add_argument(
+        "--calibration",
+        type=Path,
+        help="gate settings and per-action offsets fitted on validation frames "
+        "(a settings JSON, or a benchmark report with --calibration-method)",
+    )
+    segment.add_argument(
+        "--calibration-method",
+        help="which method's settings to read from a benchmark report, e.g. E8",
+    )
     segment.add_argument("--threshold", type=float)
     segment.add_argument("--ambiguity-margin", type=float)
     segment.add_argument("--evidence", action="store_true")

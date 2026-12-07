@@ -9,7 +9,10 @@ validation score by at least ``MIN_GAIN``. An offset on the edge of the grid is
 doubled while validation keeps gaining, up to ``EXTENSION_LIMIT``.
 """
 
+import json
+import math
 from collections.abc import Callable, Mapping
+from pathlib import Path
 
 ACTIONS = ("delete", "grow", "erode", "merge", "split")
 BIAS_GRID = (-0.05, 0.0, 0.025, 0.05, 0.1)
@@ -49,3 +52,49 @@ def fit_action_biases(
             biases[action] = value
             best = score
     return biases
+
+
+def validate_action_bias(bias: Mapping[str, float] | None) -> dict[str, float]:
+    """Check an offsets mapping and return a plain dict copy."""
+    if bias is None:
+        return {}
+    if not isinstance(bias, Mapping):
+        raise ValueError("action_bias must be a mapping from action to offset")
+    checked = {}
+    for action, value in bias.items():
+        if action == "keep" or not isinstance(action, str):
+            raise ValueError("action_bias cannot shift keep and needs named actions")
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int | float)
+            or not math.isfinite(value)
+        ):
+            raise ValueError("action_bias offsets must be finite numbers")
+        checked[action] = float(value)
+    return checked
+
+
+def load_calibration(path: Path, method: str | None = None) -> dict:
+    """Read gate settings and offsets fitted on validation frames.
+
+    ``path`` is either a plain settings object, or a benchmark report, in which
+    case ``method`` names which method's fitted settings to use.
+    """
+    document = json.loads(Path(path).read_text())
+    if isinstance(document, dict) and "settings" in document:
+        if method is None:
+            raise ValueError("a benchmark report needs --calibration-method")
+        if method not in document["settings"]:
+            raise ValueError(f"report has no settings for {method}")
+        document = document["settings"][method]
+    if not isinstance(document, dict):
+        raise ValueError("calibration must be a JSON object")
+    for key in ("threshold", "ambiguity_margin"):
+        value = document.get(key)
+        if isinstance(value, bool) or not isinstance(value, int | float):
+            raise ValueError(f"calibration needs a numeric {key}")
+    return {
+        "threshold": float(document["threshold"]),
+        "ambiguity_margin": float(document["ambiguity_margin"]),
+        "action_bias": validate_action_bias(document.get("action_bias", {})),
+    }

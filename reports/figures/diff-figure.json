@@ -1,16 +1,16 @@
 {
-  "frame": "H9_002",
+  "frame": "F28_005",
   "spacing_zyx_um": [
     2.0,
     0.208,
     0.208
   ],
   "shape_zyx": [
-    34,
-    392,
-    419
+    24,
+    412,
+    698
   ],
-  "initial_pq": 0.7442196162820733,
+  "initial_pq": 0.2694542131683545,
   "colors": {
     "initial": [
       46,
@@ -49,8 +49,8 @@
       99.7
     ],
     "surface_levels": [
-      125.86224632263185,
-      134.38524398803742
+      120.30252574920655,
+      198.29605972290992
     ]
   },
   "mesh_reduction": 0.7,
@@ -60,7 +60,7 @@
       "file": "raw.png",
       "scene": "raw.scene.b64",
       "title": "Raw image: smoothed intensity surfaces",
-      "nonblank": 0.07773426573426573,
+      "nonblank": 0.05188461538461538,
       "removed_red": 0,
       "added_blue": 0,
       "relabelled_yellow": 0,
@@ -71,29 +71,51 @@
       "file": "initial.png",
       "scene": "initial.scene.b64",
       "title": "Initial mask",
-      "nonblank": 0.11595104895104895,
-      "objects": 8,
+      "nonblank": 0.040594405594405594,
+      "objects": 5,
       "removed_red": 0,
       "added_blue": 0,
       "relabelled_yellow": 0,
-      "initial_green": 27522,
+      "initial_green": 6558,
       "sampled": 286000
     },
     {
-      "file": "diff-predictive_as_benchmarked.png",
-      "scene": "diff-predictive_as_benchmarked.scene.b64",
-      "title": "Diff: Predictive scorer, as benchmarked",
-      "nonblank": 0.11449125874125875,
-      "variant": "predictive_as_benchmarked",
-      "pq": 0.7442196162820733,
+      "file": "diff-calibrated.png",
+      "scene": "diff-calibrated.scene.b64",
+      "title": "Diff: Analytic renderer evidence (E3), calibrated gates and offsets",
+      "nonblank": 0.04133566433566434,
+      "variant": "calibrated",
+      "pq": 0.29781781455449713,
       "diff": {
-        "unchanged": 153148,
+        "unchanged": 50688,
+        "removed": 8672,
+        "added": 0,
+        "relabelled": 0,
+        "changed": 8672,
+        "objects_before": 5,
+        "objects_after": 3
+      },
+      "removed_red": 1393,
+      "added_blue": 0,
+      "relabelled_yellow": 0,
+      "initial_green": 0,
+      "sampled": 286000
+    },
+    {
+      "file": "diff-uncalibrated.png",
+      "scene": "diff-uncalibrated.scene.b64",
+      "title": "Diff: Analytic renderer evidence (E3), one shared gate (before calibration)",
+      "nonblank": 0.04084965034965035,
+      "variant": "uncalibrated",
+      "pq": 0.2694542131683545,
+      "diff": {
+        "unchanged": 59360,
         "removed": 0,
         "added": 0,
         "relabelled": 0,
         "changed": 0,
-        "objects_before": 8,
-        "objects_after": 8
+        "objects_before": 5,
+        "objects_after": 5
       },
       "removed_red": 0,
       "added_blue": 0,
@@ -102,48 +124,69 @@
       "sampled": 286000
     },
     {
-      "file": "diff-predictive_without_gates.png",
-      "scene": "diff-predictive_without_gates.scene.b64",
-      "title": "Diff: Predictive scorer, gates removed (counterfactual)",
-      "nonblank": 0.1285,
-      "variant": "predictive_without_gates",
-      "pq": 0.6025506929918306,
+      "file": "diff-learned_scorer.png",
+      "scene": "diff-learned_scorer.scene.b64",
+      "title": "Diff: Learned predictive scorer (E4, 9-frame scorers), as benchmarked",
+      "nonblank": 0.041473776223776224,
+      "variant": "learned_scorer",
+      "pq": 0.29781781455449713,
       "diff": {
-        "unchanged": 153148,
-        "removed": 0,
-        "added": 66027,
+        "unchanged": 50320,
+        "removed": 9040,
+        "added": 0,
         "relabelled": 0,
-        "changed": 66027,
-        "objects_before": 8,
-        "objects_after": 8
+        "changed": 9040,
+        "objects_before": 5,
+        "objects_after": 3
       },
-      "removed_red": 0,
-      "added_blue": 30631,
+      "removed_red": 1486,
+      "added_blue": 0,
       "relabelled_yellow": 0,
       "initial_green": 0,
       "sampled": 286000
     },
     {
-      "file": "diff-direct_as_benchmarked.png",
-      "scene": "diff-direct_as_benchmarked.scene.b64",
-      "title": "Diff: Direct scorer, as benchmarked",
-      "nonblank": 0.11625524475524475,
-      "variant": "direct_as_benchmarked",
-      "pq": 0.15350073642993137,
+      "file": "diff-also_calibrated.png",
+      "scene": "diff-also_calibrated.scene.b64",
+      "title": "Diff: Learned renderer residual (E6), 9-frame scorers, calibrated gates and offsets",
+      "nonblank": 0.041267482517482516,
+      "variant": "also_calibrated",
+      "pq": 0.29781781455449713,
       "diff": {
-        "unchanged": 8928,
-        "removed": 144220,
+        "unchanged": 50688,
+        "removed": 8672,
         "added": 0,
         "relabelled": 0,
-        "changed": 144220,
-        "objects_before": 8,
-        "objects_after": 1
+        "changed": 8672,
+        "objects_before": 5,
+        "objects_after": 3
       },
-      "removed_red": 25088,
+      "removed_red": 1393,
       "added_blue": 0,
       "relabelled_yellow": 0,
       "initial_green": 0,
       "sampled": 286000
     }
-  ]
+  ],
+  "full_shape_zyx": [
+    91,
+    1442,
+    1200
+  ],
+  "crop_zyx": [
+    [
+      0,
+      24
+    ],
+    [
+      858,
+      1270
+    ],
+    [
+      0,
+      698
+    ]
+  ],
+  "role": "test",
+  "note": "This frame was chosen by a rule fixed beforehand: the third of the six test frames when ranked by the gain of calibrated E3 over the baseline (the lower median). It is meant to be representative, not the best case. The largest gain is on another frame; see the per-frame table in Part 3."
 }

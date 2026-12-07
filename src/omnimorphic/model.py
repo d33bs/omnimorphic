@@ -16,11 +16,12 @@ import numpy as np
 import pyarrow as pa
 
 from .baseline import watershed_labels
+from .calibrate import validate_action_bias
 from .candidates import generate_candidates
 from .data import array_checksum, prepare_image, prepare_labels
 from .io import HYPOTHESES, LINEAGE, OBJECTS, SENSITIVITY, Result
 from .metrics import morphology
-from .refine import select_candidates
+from .refine import local_evidence, select_candidates
 from .render import AnalyticRenderer
 
 if TYPE_CHECKING:
@@ -175,6 +176,13 @@ def _collect(image_id, regions, selection, scores, residuals, spacing):
     return rows, sensitivity, alternatives, review_labels, edited_labels
 
 
+# "analytic-local" and "observation" score each edit by how much better it explains
+# the image where it edits, with the analytic and the learned renderer.
+LOCAL_METHODS = ("analytic-local", "observation")
+LEARNED_METHODS = ("direct", "predictive", "observation")
+METHODS = ("analytic", "analytic-local", "direct", "predictive", "observation")
+
+
 class Omnimorphic:
     """Refine a normal 3D grayscale image, optionally from supplied instance labels."""
 
@@ -186,15 +194,17 @@ class Omnimorphic:
         ambiguity_margin=0.02,
         renderer=None,
         bundle: "LearnedBundle | None" = None,
+        action_bias=None,
     ):
-        if method not in {"analytic", "direct", "predictive"}:
+        if method not in METHODS:
             raise ValueError(f"Unknown method: {method}")
-        if method != "analytic" and bundle is None:
+        if method in LEARNED_METHODS and bundle is None:
             raise ValueError("Learned scoring requires SafeTensors weights")
         if any(not math.isfinite(v) or v < 0 for v in (threshold, ambiguity_margin)):
             raise ValueError(
                 "Score margin and threshold must be finite and nonnegative"
             )
+        self.action_bias = validate_action_bias(action_bias)
         self.method = method
         self.threshold = threshold
         self.ambiguity_margin = ambiguity_margin
@@ -256,6 +266,7 @@ class Omnimorphic:
             scores,
             threshold=self.threshold,
             ambiguity_margin=self.ambiguity_margin,
+            action_bias=self.action_bias,
         )
         rows, sensitivity, alternatives, review, edited = _collect(
             image_id,
@@ -306,6 +317,7 @@ class Omnimorphic:
                 "method": self.method,
                 "threshold": self.threshold,
                 "ambiguity_margin": self.ambiguity_margin,
+                "action_bias": dict(self.action_bias),
                 "passes": 1,
             },
             "seed": None,
@@ -334,10 +346,20 @@ class Omnimorphic:
 
     def _score(self, regions, image, spacing, include_evidence):
         scores, residuals, evidence = {}, {}, {}
+        render = (
+            self.bundle.render
+            if self.method in ("predictive", "observation")
+            else self.renderer
+        )
         for region in regions:
             observed = image[region.roi]
             keys = _titles(region.candidates)
-            if self.method != "analytic":
+            if self.method in LOCAL_METHODS:
+                gains = local_evidence(
+                    region, observed, lambda labels: render(labels, spacing)
+                )
+                scores.update(zip(keys, map(float, gains.values()), strict=True))
+            elif self.method in ("direct", "predictive"):
                 local_scores, errors = self.bundle.score(
                     self.method, region, observed, spacing
                 )
@@ -348,18 +370,19 @@ class Omnimorphic:
                         for key, val in zip(keys, errors, strict=True)
                         if val is not None
                     )
-            if self.method == "analytic" or include_evidence:
+            if (
+                self.method == "analytic"
+                or self.method in LOCAL_METHODS
+                or include_evidence
+            ):
                 for key, candidate in zip(keys, region.candidates, strict=True):
-                    renderer = (
-                        self.bundle.render
-                        if self.method == "predictive"
-                        else self.renderer
-                    )
-                    predicted = renderer(candidate.labels, spacing)
+                    predicted = render(candidate.labels, spacing)
                     residual = observed - predicted
                     if self.method == "analytic":
                         residuals[key] = float(np.abs(residual).mean(dtype=np.float64))
                         scores[key] = -residuals[key]
+                    elif self.method in LOCAL_METHODS:
+                        residuals[key] = float(np.abs(residual).mean(dtype=np.float64))
                     if include_evidence:
                         evidence[key] = (
                             predicted,

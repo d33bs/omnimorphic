@@ -46,6 +46,7 @@ VARIANTS = (
     ("predictive_without_gates", "Predictive scorer, gates removed (counterfactual)"),
     ("direct_as_benchmarked", "Direct scorer, as benchmarked"),
 )
+RAW_STRIDE_ABOVE = 10_000_000  # voxels in the display crop
 RAW_TITLE = "Raw image: smoothed intensity surfaces"
 
 
@@ -209,6 +210,12 @@ def main(variants_dir: Path, output: Path) -> None:
     shape = tuple(frame["shape_zyx"])
     initial = data["initial"]
     smooth, raw_info = raw_for_display(data["image"])
+    raw_spacing = spacing
+    if smooth.size > RAW_STRIDE_ABOVE:
+        # Display only: a half-resolution raw layer keeps the page small.
+        smooth = np.ascontiguousarray(smooth[:, ::2, ::2])
+        raw_spacing = (spacing[0], spacing[1] * 2, spacing[2] * 2)
+        raw_info["display_stride_zyx"] = [1, 2, 2]
 
     # One definition per panel: (file stem, title, extra JSON fields, draw function).
     scenes = [
@@ -216,16 +223,21 @@ def main(variants_dir: Path, output: Path) -> None:
             "raw",
             RAW_TITLE,
             {},
-            lambda p: add_raw_surfaces(p, smooth, raw_info, spacing),
+            lambda p: add_raw_surfaces(p, smooth, raw_info, raw_spacing),
         ),
         (
             "initial",
             "Initial mask",
-            {"objects": frame["variants"][VARIANTS[0][0]]["diff"]["objects_before"]},
+            {
+                "objects": next(iter(frame["variants"].values()))["diff"][
+                    "objects_before"
+                ]
+            },
             lambda p: add_surface(p, initial > 0, spacing, DIFF_COLORS["initial"]),
         ),
     ]
-    for key, label in VARIANTS:
+    for key, info in frame["variants"].items():
+        label = info.get("label") or dict(VARIANTS)[key]
         diff = classify_label_diff(initial, data[key])
 
         def draw(plotter, diff=diff):
@@ -299,6 +311,11 @@ def main(variants_dir: Path, output: Path) -> None:
         "mesh_reduction": MESH_REDUCTION,
         "viewer": "viewer.js",
         "panels": panels,
+        **{
+            k: frame[k]
+            for k in ("full_shape_zyx", "crop_zyx", "role", "note")
+            if k in frame
+        },
     }
     (output / "diff-figure.json").write_text(
         json.dumps(summary, indent=2, allow_nan=False) + "\n"

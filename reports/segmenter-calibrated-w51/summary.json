@@ -1,0 +1,2552 @@
+{
+  "seed": 0,
+  "engineering_only": true,
+  "settings": {
+    "E1": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.05,
+      "action_bias": {
+        "delete": 0.05,
+        "grow": 0.0,
+        "erode": 0.0,
+        "merge": 0.0,
+        "split": 0.0
+      }
+    },
+    "E2": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.05,
+      "action_bias": {
+        "delete": 0.0,
+        "grow": 0.0,
+        "erode": 0.0,
+        "merge": 0.0,
+        "split": 0.0
+      }
+    },
+    "E3": {
+      "threshold": 0.05,
+      "ambiguity_margin": 0.0,
+      "action_bias": {
+        "delete": 0.1,
+        "grow": 0.0,
+        "erode": 0.0,
+        "merge": 0.0,
+        "split": 0.0
+      }
+    },
+    "E4": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.1,
+      "action_bias": {
+        "delete": 0.0,
+        "grow": 0.0,
+        "erode": 0.0,
+        "merge": 0.0,
+        "split": 0.0
+      }
+    },
+    "E5": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.0
+    },
+    "E6": {
+      "threshold": 0.05,
+      "ambiguity_margin": 0.0,
+      "action_bias": {
+        "delete": 0.05,
+        "grow": 0.0,
+        "erode": 0.0,
+        "merge": 0.0,
+        "split": 0.0
+      }
+    },
+    "E7": {
+      "threshold": 0.1,
+      "ambiguity_margin": 0.0,
+      "action_bias": {
+        "delete": 0.0,
+        "grow": 0.0,
+        "erode": 0.0,
+        "merge": 0.0,
+        "split": 0.0
+      }
+    },
+    "E8": {
+      "threshold": 0.0,
+      "ambiguity_margin": 0.05,
+      "action_bias": {
+        "delete": 0.1,
+        "grow": 0.0,
+        "erode": 0.0,
+        "merge": 0.0,
+        "split": 0.0
+      }
+    }
+  },
+  "analytic_renderer": {
+    "foreground": 0.90915846824646,
+    "background": 0.4308556020259857,
+    "sigma_um": 1.0,
+    "fit_split": "train"
+  },
+  "method_notes": {
+    "E5": "Offline local proposal oracle, not a global theoretical bound.",
+    "precision": "detection_precision_50/75 are fixed-set IoU Jaccard precision, not ranked AP."
+  },
+  "validation": {
+    "methods": {
+      "E0": {
+        "pq": 0.5149001593708268,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.41151334160450403,
+          "raw-122828288-61414208": 0.709128849363407,
+          "raw-342451328-171225728": 0.4240582871445695
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.41151334160450403,
+            "tp": 7,
+            "fp": 6,
+            "fn": 1,
+            "sum_iou": 4.320890086847292,
+            "detection_precision_50": 0.5384615384615384,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 820.9158582857142,
+            "diameter_error_um": 3.3938888378445187,
+            "count_error": 5,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 6,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.709128849363407,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.673030794907256,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 398.688576,
+            "diameter_error_um": 1.9637052235052332,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.4240582871445695,
+            "tp": 12,
+            "fp": 10,
+            "fn": 6,
+            "sum_iou": 8.48116574289139,
+            "detection_precision_50": 0.5454545454545454,
+            "detection_precision_75": 0.13636363636363635,
+            "volume_error_um3": 191.854208,
+            "diameter_error_um": 1.4772729751901712,
+            "count_error": 4,
+            "unmatched_reference": 6,
+            "unmatched_prediction": 10,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E1": {
+        "pq": 0.5306060218576627,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.41151334160450403,
+          "raw-122828288-61414208": 0.709128849363407,
+          "raw-342451328-171225728": 0.4711758746050772
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.41151334160450403,
+            "tp": 7,
+            "fp": 6,
+            "fn": 1,
+            "sum_iou": 4.320890086847292,
+            "detection_precision_50": 0.5384615384615384,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 820.9158582857142,
+            "diameter_error_um": 3.3938888378445187,
+            "count_error": 5,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 6,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.709128849363407,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.673030794907256,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 398.688576,
+            "diameter_error_um": 1.9637052235052332,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.4711758746050772,
+            "tp": 12,
+            "fp": 6,
+            "fn": 6,
+            "sum_iou": 8.48116574289139,
+            "detection_precision_50": 0.6666666666666666,
+            "detection_precision_75": 0.16666666666666666,
+            "volume_error_um3": 191.854208,
+            "diameter_error_um": 1.4772729751901712,
+            "count_error": 0,
+            "unmatched_reference": 6,
+            "unmatched_prediction": 6,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E2": {
+        "pq": 0.5149001593708268,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.41151334160450403,
+          "raw-122828288-61414208": 0.709128849363407,
+          "raw-342451328-171225728": 0.4240582871445695
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.41151334160450403,
+            "tp": 7,
+            "fp": 6,
+            "fn": 1,
+            "sum_iou": 4.320890086847292,
+            "detection_precision_50": 0.5384615384615384,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 820.9158582857142,
+            "diameter_error_um": 3.3938888378445187,
+            "count_error": 5,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 6,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.709128849363407,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.673030794907256,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 398.688576,
+            "diameter_error_um": 1.9637052235052332,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.4240582871445695,
+            "tp": 12,
+            "fp": 10,
+            "fn": 6,
+            "sum_iou": 8.48116574289139,
+            "detection_precision_50": 0.5454545454545454,
+            "detection_precision_75": 0.13636363636363635,
+            "volume_error_um3": 191.854208,
+            "diameter_error_um": 1.4772729751901712,
+            "count_error": 4,
+            "unmatched_reference": 6,
+            "unmatched_prediction": 10,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E3": {
+        "pq": 0.5627066168083393,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.48009889853858806,
+          "raw-122828288-61414208": 0.709128849363407,
+          "raw-342451328-171225728": 0.49889210252302296
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.48009889853858806,
+            "tp": 7,
+            "fp": 3,
+            "fn": 1,
+            "sum_iou": 4.320890086847292,
+            "detection_precision_50": 0.7,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 820.9158582857142,
+            "diameter_error_um": 3.3938888378445187,
+            "count_error": 2,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.709128849363407,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.673030794907256,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 398.688576,
+            "diameter_error_um": 1.9637052235052332,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.49889210252302296,
+            "tp": 12,
+            "fp": 4,
+            "fn": 6,
+            "sum_iou": 8.48116574289139,
+            "detection_precision_50": 0.75,
+            "detection_precision_75": 0.1875,
+            "volume_error_um3": 191.854208,
+            "diameter_error_um": 1.4772729751901712,
+            "count_error": 2,
+            "unmatched_reference": 6,
+            "unmatched_prediction": 4,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E4": {
+        "pq": 0.5125552924361789,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.41151334160450403,
+          "raw-122828288-61414208": 0.71269062139277,
+          "raw-342451328-171225728": 0.4134619143112627
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.41151334160450403,
+            "tp": 7,
+            "fp": 6,
+            "fn": 1,
+            "sum_iou": 4.320890086847292,
+            "detection_precision_50": 0.5384615384615384,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 820.9158582857142,
+            "diameter_error_um": 3.3938888378445187,
+            "count_error": 5,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 6,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.71269062139277,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.70152497114216,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 357.825728,
+            "diameter_error_um": 1.9475570352989828,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.4134619143112627,
+            "tp": 12,
+            "fp": 10,
+            "fn": 6,
+            "sum_iou": 8.269238286225255,
+            "detection_precision_50": 0.5454545454545454,
+            "detection_precision_75": 0.09090909090909091,
+            "volume_error_um3": 248.616576,
+            "diameter_error_um": 1.648054831480988,
+            "count_error": 4,
+            "unmatched_reference": 6,
+            "unmatched_prediction": 10,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E5": {
+        "pq": 0.6374388350808108,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.5797191931626997,
+          "raw-122828288-61414208": 0.7546917716132637,
+          "raw-342451328-171225728": 0.5779055404664688
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.5797191931626997,
+            "tp": 7,
+            "fp": 1,
+            "fn": 1,
+            "sum_iou": 4.637753545301598,
+            "detection_precision_50": 0.875,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 342.3912959999999,
+            "diameter_error_um": 2.009926369820576,
+            "count_error": 0,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 1,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.7546917716132637,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 6.03753417290611,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.375,
+            "volume_error_um3": 138.78009600000001,
+            "diameter_error_um": 0.9810235810128458,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.5779055404664688,
+            "tp": 15,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 10.402299728396438,
+            "detection_precision_50": 0.8333333333333334,
+            "detection_precision_75": 0.16666666666666666,
+            "volume_error_um3": 206.17891839999996,
+            "diameter_error_um": 1.8606140749240891,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 1,
+            "merge": 0
+          }
+        ]
+      },
+      "E6": {
+        "pq": 0.5627066168083393,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.48009889853858806,
+          "raw-122828288-61414208": 0.709128849363407,
+          "raw-342451328-171225728": 0.49889210252302296
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.48009889853858806,
+            "tp": 7,
+            "fp": 3,
+            "fn": 1,
+            "sum_iou": 4.320890086847292,
+            "detection_precision_50": 0.7,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 820.9158582857142,
+            "diameter_error_um": 3.3938888378445187,
+            "count_error": 2,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.709128849363407,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.673030794907256,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 398.688576,
+            "diameter_error_um": 1.9637052235052332,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.49889210252302296,
+            "tp": 12,
+            "fp": 4,
+            "fn": 6,
+            "sum_iou": 8.48116574289139,
+            "detection_precision_50": 0.75,
+            "detection_precision_75": 0.1875,
+            "volume_error_um3": 191.854208,
+            "diameter_error_um": 1.4772729751901712,
+            "count_error": 2,
+            "unmatched_reference": 6,
+            "unmatched_prediction": 4,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E7": {
+        "pq": 0.5306060218576627,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.41151334160450403,
+          "raw-122828288-61414208": 0.709128849363407,
+          "raw-342451328-171225728": 0.4711758746050772
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.41151334160450403,
+            "tp": 7,
+            "fp": 6,
+            "fn": 1,
+            "sum_iou": 4.320890086847292,
+            "detection_precision_50": 0.5384615384615384,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 820.9158582857142,
+            "diameter_error_um": 3.3938888378445187,
+            "count_error": 5,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 6,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.709128849363407,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.673030794907256,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 398.688576,
+            "diameter_error_um": 1.9637052235052332,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.4711758746050772,
+            "tp": 12,
+            "fp": 6,
+            "fn": 6,
+            "sum_iou": 8.48116574289139,
+            "detection_precision_50": 0.6666666666666666,
+            "detection_precision_75": 0.16666666666666666,
+            "volume_error_um3": 191.854208,
+            "diameter_error_um": 1.4772729751901712,
+            "count_error": 0,
+            "unmatched_reference": 6,
+            "unmatched_prediction": 6,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E8": {
+        "pq": 0.5627066168083393,
+        "specimen_pq": {
+          "raw-289816928-144908528": 0.48009889853858806,
+          "raw-122828288-61414208": 0.709128849363407,
+          "raw-342451328-171225728": 0.49889210252302296
+        },
+        "images": [
+          {
+            "image_id": "F30_006",
+            "specimen_id": "raw-289816928-144908528",
+            "pq": 0.48009889853858806,
+            "tp": 7,
+            "fp": 3,
+            "fn": 1,
+            "sum_iou": 4.320890086847292,
+            "detection_precision_50": 0.7,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 820.9158582857142,
+            "diameter_error_um": 3.3938888378445187,
+            "count_error": 2,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M3_006",
+            "specimen_id": "raw-122828288-61414208",
+            "pq": 0.709128849363407,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 5.673030794907256,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 398.688576,
+            "diameter_error_um": 1.9637052235052332,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F19_071",
+            "specimen_id": "raw-342451328-171225728",
+            "pq": 0.49889210252302296,
+            "tp": 12,
+            "fp": 4,
+            "fn": 6,
+            "sum_iou": 8.48116574289139,
+            "detection_precision_50": 0.75,
+            "detection_precision_75": 0.1875,
+            "volume_error_um3": 191.854208,
+            "diameter_error_um": 1.4772729751901712,
+            "count_error": 2,
+            "unmatched_reference": 6,
+            "unmatched_prediction": 4,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      }
+    },
+    "paired": {
+      "E4_minus_E2": {
+        "mean": -0.0023448669346479525,
+        "bootstrap_95_ci": [
+          -0.010596372833306777,
+          0.0035617720293629196
+        ]
+      },
+      "E4_minus_E0": {
+        "mean": -0.0023448669346479525,
+        "bootstrap_95_ci": [
+          -0.010596372833306777,
+          0.0035617720293629196
+        ]
+      }
+    },
+    "error_enrichment_auroc": null,
+    "risk_coverage": [
+      {
+        "coverage": 0.018518518518518517,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.037037037037037035,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05555555555555555,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07407407407407407,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09259259259259259,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1111111111111111,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12962962962962962,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.14814814814814814,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.16666666666666666,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.18518518518518517,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.2037037037037037,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.2222222222222222,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.24074074074074073,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.25925925925925924,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.2777777777777778,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.2962962962962963,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3148148148148148,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3333333333333333,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.35185185185185186,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.37037037037037035,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3888888888888889,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4074074074074074,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.42592592592592593,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4444444444444444,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.46296296296296297,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.48148148148148145,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5185185185185185,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5370370370370371,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5555555555555556,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5740740740740741,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5925925925925926,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6111111111111112,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6296296296296297,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6481481481481481,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6666666666666666,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6851851851851852,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7037037037037037,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7222222222222222,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7407407407407407,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7592592592592593,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7777777777777778,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7962962962962963,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8148148148148148,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8333333333333334,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8518518518518519,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8703703703703703,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8888888888888888,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9074074074074074,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9259259259259259,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9444444444444444,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9629629629629629,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9814814814814815,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 1.0,
+        "error_rate": 1.0
+      }
+    ]
+  },
+  "test": {
+    "methods": {
+      "E0": {
+        "pq": 0.3094656955310102,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.2165856028281441,
+          "raw-241409784-120704956": 0.5476912306663693,
+          "raw-118053248-59026688": 0.35682495692968386,
+          "raw-314932928-157466528": 0.2694542131683545,
+          "raw-147498368-73749248": 0.45404506607499007,
+          "raw-469762176-234881152": 0.012193103518519462
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.2165856028281441,
+            "tp": 11,
+            "fp": 16,
+            "fn": 22,
+            "sum_iou": 6.497568084844323,
+            "detection_precision_50": 0.4074074074074074,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1076.7465658181818,
+            "diameter_error_um": 5.154770792212118,
+            "count_error": 6,
+            "unmatched_reference": 22,
+            "unmatched_prediction": 16,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.5476912306663693,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 8.215368459995538,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.13333333333333333,
+            "volume_error_um3": 383.7372586666666,
+            "diameter_error_um": 2.2313100762364844,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.35682495692968386,
+            "tp": 4,
+            "fp": 10,
+            "fn": 0,
+            "sum_iou": 3.211424612367155,
+            "detection_precision_50": 0.2857142857142857,
+            "detection_precision_75": 0.2857142857142857,
+            "volume_error_um3": 197.69484799999992,
+            "diameter_error_um": 1.022380254366837,
+            "count_error": 10,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 10,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.2694542131683545,
+            "tp": 5,
+            "fp": 7,
+            "fn": 4,
+            "sum_iou": 2.8292692382677225,
+            "detection_precision_50": 0.4166666666666667,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1364.4081151999999,
+            "diameter_error_um": 4.73480589557128,
+            "count_error": 3,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 7,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.45404506607499007,
+            "tp": 5,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 3.6323605285999205,
+            "detection_precision_50": 0.625,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 425.7523712,
+            "diameter_error_um": 1.7664868579266109,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.012193103518519462,
+            "tp": 1,
+            "fp": 39,
+            "fn": 47,
+            "sum_iou": 0.5364965548148564,
+            "detection_precision_50": 0.025,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 72.3374080000001,
+            "diameter_error_um": 7.9122518270227555,
+            "count_error": 8,
+            "unmatched_reference": 47,
+            "unmatched_prediction": 39,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E1": {
+        "pq": 0.31279455566501796,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.2362752030852481,
+          "raw-241409784-120704956": 0.5476912306663693,
+          "raw-118053248-59026688": 0.35682495692968386,
+          "raw-314932928-157466528": 0.2694542131683545,
+          "raw-147498368-73749248": 0.45404506607499007,
+          "raw-469762176-234881152": 0.012476664065461775
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.2362752030852481,
+            "tp": 11,
+            "fp": 11,
+            "fn": 22,
+            "sum_iou": 6.497568084844323,
+            "detection_precision_50": 0.5,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1076.7465658181818,
+            "diameter_error_um": 5.154770792212118,
+            "count_error": 11,
+            "unmatched_reference": 22,
+            "unmatched_prediction": 11,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.5476912306663693,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 8.215368459995538,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.13333333333333333,
+            "volume_error_um3": 383.7372586666666,
+            "diameter_error_um": 2.2313100762364844,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.35682495692968386,
+            "tp": 4,
+            "fp": 10,
+            "fn": 0,
+            "sum_iou": 3.211424612367155,
+            "detection_precision_50": 0.2857142857142857,
+            "detection_precision_75": 0.2857142857142857,
+            "volume_error_um3": 197.69484799999992,
+            "diameter_error_um": 1.022380254366837,
+            "count_error": 10,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 10,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.2694542131683545,
+            "tp": 5,
+            "fp": 7,
+            "fn": 4,
+            "sum_iou": 2.8292692382677225,
+            "detection_precision_50": 0.4166666666666667,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1364.4081151999999,
+            "diameter_error_um": 4.73480589557128,
+            "count_error": 3,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 7,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.45404506607499007,
+            "tp": 5,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 3.6323605285999205,
+            "detection_precision_50": 0.625,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 425.7523712,
+            "diameter_error_um": 1.7664868579266109,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.012476664065461775,
+            "tp": 1,
+            "fp": 37,
+            "fn": 47,
+            "sum_iou": 0.5364965548148564,
+            "detection_precision_50": 0.02631578947368421,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 72.3374080000001,
+            "diameter_error_um": 7.9122518270227555,
+            "count_error": 10,
+            "unmatched_reference": 47,
+            "unmatched_prediction": 37,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E2": {
+        "pq": 0.30636315466730735,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.19797035764592696,
+          "raw-241409784-120704956": 0.5476912306663693,
+          "raw-118053248-59026688": 0.35682495692968386,
+          "raw-314932928-157466528": 0.2694542131683545,
+          "raw-147498368-73749248": 0.45404506607499007,
+          "raw-469762176-234881152": 0.012193103518519462
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.19797035764592696,
+            "tp": 10,
+            "fp": 17,
+            "fn": 23,
+            "sum_iou": 5.939110729377809,
+            "detection_precision_50": 0.37037037037037035,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1024.3703808,
+            "diameter_error_um": 4.848389680003569,
+            "count_error": 6,
+            "unmatched_reference": 23,
+            "unmatched_prediction": 17,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.5476912306663693,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 8.215368459995538,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.13333333333333333,
+            "volume_error_um3": 383.7372586666666,
+            "diameter_error_um": 2.2313100762364844,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.35682495692968386,
+            "tp": 4,
+            "fp": 10,
+            "fn": 0,
+            "sum_iou": 3.211424612367155,
+            "detection_precision_50": 0.2857142857142857,
+            "detection_precision_75": 0.2857142857142857,
+            "volume_error_um3": 197.69484799999992,
+            "diameter_error_um": 1.022380254366837,
+            "count_error": 10,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 10,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.2694542131683545,
+            "tp": 5,
+            "fp": 7,
+            "fn": 4,
+            "sum_iou": 2.8292692382677225,
+            "detection_precision_50": 0.4166666666666667,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1364.4081151999999,
+            "diameter_error_um": 4.73480589557128,
+            "count_error": 3,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 7,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.45404506607499007,
+            "tp": 5,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 3.6323605285999205,
+            "detection_precision_50": 0.625,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 425.7523712,
+            "diameter_error_um": 1.7664868579266109,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.012193103518519462,
+            "tp": 1,
+            "fp": 39,
+            "fn": 47,
+            "sum_iou": 0.5364965548148564,
+            "detection_precision_50": 0.025,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 72.3374080000001,
+            "diameter_error_um": 7.9122518270227555,
+            "count_error": 8,
+            "unmatched_reference": 47,
+            "unmatched_prediction": 39,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E3": {
+        "pq": 0.3629200035526197,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.24990646480170473,
+          "raw-241409784-120704956": 0.5476912306663693,
+          "raw-118053248-59026688": 0.5443557084814672,
+          "raw-314932928-157466528": 0.29781781455449713,
+          "raw-147498368-73749248": 0.5072642842180165,
+          "raw-469762176-234881152": 0.03048451859366365
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.24990646480170473,
+            "tp": 11,
+            "fp": 8,
+            "fn": 22,
+            "sum_iou": 6.497568084844323,
+            "detection_precision_50": 0.5789473684210527,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1076.7465658181818,
+            "diameter_error_um": 5.154770792212118,
+            "count_error": 14,
+            "unmatched_reference": 22,
+            "unmatched_prediction": 8,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.5476912306663693,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 8.215368459995538,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.13333333333333333,
+            "volume_error_um3": 383.7372586666666,
+            "diameter_error_um": 2.2313100762364844,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.5443557084814672,
+            "tp": 3,
+            "fp": 2,
+            "fn": 1,
+            "sum_iou": 2.449600688166602,
+            "detection_precision_50": 0.6,
+            "detection_precision_75": 0.6,
+            "volume_error_um3": 214.12795733333328,
+            "diameter_error_um": 0.630551987262912,
+            "count_error": 1,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 2,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.29781781455449713,
+            "tp": 5,
+            "fp": 5,
+            "fn": 4,
+            "sum_iou": 2.8292692382677225,
+            "detection_precision_50": 0.5,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1364.4081151999999,
+            "diameter_error_um": 4.73480589557128,
+            "count_error": 1,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 5,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.5072642842180165,
+            "tp": 4,
+            "fp": 0,
+            "fn": 4,
+            "sum_iou": 3.0435857053080992,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.5,
+            "volume_error_um3": 332.786688,
+            "diameter_error_um": 1.379712980353311,
+            "count_error": 4,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.03048451859366365,
+            "tp": 2,
+            "fp": 20,
+            "fn": 46,
+            "sum_iou": 1.0669581507782278,
+            "detection_precision_50": 0.09090909090909091,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 221.46841600000005,
+            "diameter_error_um": 4.3131546299122325,
+            "count_error": 26,
+            "unmatched_reference": 46,
+            "unmatched_prediction": 20,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E4": {
+        "pq": 0.3046468822147175,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.19797035764592696,
+          "raw-241409784-120704956": 0.5476912306663693,
+          "raw-118053248-59026688": 0.3465273222141443,
+          "raw-314932928-157466528": 0.2694542131683545,
+          "raw-147498368-73749248": 0.45404506607499007,
+          "raw-469762176-234881152": 0.012193103518519462
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.19797035764592696,
+            "tp": 10,
+            "fp": 17,
+            "fn": 23,
+            "sum_iou": 5.939110729377809,
+            "detection_precision_50": 0.37037037037037035,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1024.3703808,
+            "diameter_error_um": 4.848389680003569,
+            "count_error": 6,
+            "unmatched_reference": 23,
+            "unmatched_prediction": 17,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.5476912306663693,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 8.215368459995538,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.13333333333333333,
+            "volume_error_um3": 383.7372586666666,
+            "diameter_error_um": 2.2313100762364844,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.3465273222141443,
+            "tp": 4,
+            "fp": 10,
+            "fn": 0,
+            "sum_iou": 3.1187458999272986,
+            "detection_precision_50": 0.2857142857142857,
+            "detection_precision_75": 0.21428571428571427,
+            "volume_error_um3": 323.54982399999994,
+            "diameter_error_um": 0.4780234205632299,
+            "count_error": 10,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 10,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.2694542131683545,
+            "tp": 5,
+            "fp": 7,
+            "fn": 4,
+            "sum_iou": 2.8292692382677225,
+            "detection_precision_50": 0.4166666666666667,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1364.4081151999999,
+            "diameter_error_um": 4.73480589557128,
+            "count_error": 3,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 7,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.45404506607499007,
+            "tp": 5,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 3.6323605285999205,
+            "detection_precision_50": 0.625,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 425.7523712,
+            "diameter_error_um": 1.7664868579266109,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.012193103518519462,
+            "tp": 1,
+            "fp": 39,
+            "fn": 47,
+            "sum_iou": 0.5364965548148564,
+            "detection_precision_50": 0.025,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 72.3374080000001,
+            "diameter_error_um": 7.9122518270227555,
+            "count_error": 8,
+            "unmatched_reference": 47,
+            "unmatched_prediction": 39,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E5": {
+        "pq": 0.4909441828873944,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.37977025758067656,
+          "raw-241409784-120704956": 0.7146212135121585,
+          "raw-118053248-59026688": 0.7150038912140935,
+          "raw-314932928-157466528": 0.47941297025600044,
+          "raw-147498368-73749248": 0.6113042346530614,
+          "raw-469762176-234881152": 0.04555253010837566
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.37977025758067656,
+            "tp": 15,
+            "fp": 3,
+            "fn": 18,
+            "sum_iou": 9.684141568307252,
+            "detection_precision_50": 0.8333333333333334,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 351.03255893333335,
+            "diameter_error_um": 3.304616073217985,
+            "count_error": 15,
+            "unmatched_reference": 18,
+            "unmatched_prediction": 3,
+            "split": 1,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.7146212135121585,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "sum_iou": 10.719318202682377,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.4,
+            "volume_error_um3": 248.28344320000002,
+            "diameter_error_um": 1.0265215055328853,
+            "count_error": 0,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.7150038912140935,
+            "tp": 4,
+            "fp": 1,
+            "fn": 0,
+            "sum_iou": 3.2175175104634204,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.8,
+            "volume_error_um3": 184.3262719999999,
+            "diameter_error_um": 1.0640948394712302,
+            "count_error": 1,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 1,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.47941297025600044,
+            "tp": 7,
+            "fp": 2,
+            "fn": 2,
+            "sum_iou": 4.314716732304004,
+            "detection_precision_50": 0.7777777777777778,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 474.37121828571424,
+            "diameter_error_um": 2.7935028420739596,
+            "count_error": 0,
+            "unmatched_reference": 2,
+            "unmatched_prediction": 2,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.6113042346530614,
+            "tp": 7,
+            "fp": 1,
+            "fn": 1,
+            "sum_iou": 4.890433877224491,
+            "detection_precision_50": 0.875,
+            "detection_precision_75": 0.5,
+            "volume_error_um3": 407.29965714285714,
+            "diameter_error_um": 0.729067825588112,
+            "count_error": 0,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 1,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.04555253010837566,
+            "tp": 3,
+            "fp": 19,
+            "fn": 45,
+            "sum_iou": 1.5943385537931483,
+            "detection_precision_50": 0.13636363636363635,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 223.93446400000002,
+            "diameter_error_um": 3.838530396539103,
+            "count_error": 26,
+            "unmatched_reference": 45,
+            "unmatched_prediction": 19,
+            "split": 1,
+            "merge": 0
+          }
+        ]
+      },
+      "E6": {
+        "pq": 0.3430714305258857,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.24990646480170473,
+          "raw-241409784-120704956": 0.5476912306663693,
+          "raw-118053248-59026688": 0.4940653249795623,
+          "raw-314932928-157466528": 0.29781781455449713,
+          "raw-147498368-73749248": 0.45404506607499007,
+          "raw-469762176-234881152": 0.014902682078190455
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.24990646480170473,
+            "tp": 11,
+            "fp": 8,
+            "fn": 22,
+            "sum_iou": 6.497568084844323,
+            "detection_precision_50": 0.5789473684210527,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1076.7465658181818,
+            "diameter_error_um": 5.154770792212118,
+            "count_error": 14,
+            "unmatched_reference": 22,
+            "unmatched_prediction": 8,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.5476912306663693,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 8.215368459995538,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.13333333333333333,
+            "volume_error_um3": 383.7372586666666,
+            "diameter_error_um": 2.2313100762364844,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.4940653249795623,
+            "tp": 4,
+            "fp": 5,
+            "fn": 0,
+            "sum_iou": 3.211424612367155,
+            "detection_precision_50": 0.4444444444444444,
+            "detection_precision_75": 0.4444444444444444,
+            "volume_error_um3": 197.69484799999992,
+            "diameter_error_um": 1.022380254366837,
+            "count_error": 5,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 5,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.29781781455449713,
+            "tp": 5,
+            "fp": 5,
+            "fn": 4,
+            "sum_iou": 2.8292692382677225,
+            "detection_precision_50": 0.5,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1364.4081151999999,
+            "diameter_error_um": 4.73480589557128,
+            "count_error": 1,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 5,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.45404506607499007,
+            "tp": 5,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 3.6323605285999205,
+            "detection_precision_50": 0.625,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 425.7523712,
+            "diameter_error_um": 1.7664868579266109,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.014902682078190455,
+            "tp": 1,
+            "fp": 23,
+            "fn": 47,
+            "sum_iou": 0.5364965548148564,
+            "detection_precision_50": 0.041666666666666664,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 72.3374080000001,
+            "diameter_error_um": 7.9122518270227555,
+            "count_error": 24,
+            "unmatched_reference": 47,
+            "unmatched_prediction": 23,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E7": {
+        "pq": 0.31435572385849225,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.24519124848469143,
+          "raw-241409784-120704956": 0.5476912306663693,
+          "raw-118053248-59026688": 0.35682495692968386,
+          "raw-314932928-157466528": 0.2694542131683545,
+          "raw-147498368-73749248": 0.45404506607499007,
+          "raw-469762176-234881152": 0.012927627826864008
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.24519124848469143,
+            "tp": 11,
+            "fp": 9,
+            "fn": 22,
+            "sum_iou": 6.497568084844323,
+            "detection_precision_50": 0.55,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1076.7465658181818,
+            "diameter_error_um": 5.154770792212118,
+            "count_error": 13,
+            "unmatched_reference": 22,
+            "unmatched_prediction": 9,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.5476912306663693,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 8.215368459995538,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.13333333333333333,
+            "volume_error_um3": 383.7372586666666,
+            "diameter_error_um": 2.2313100762364844,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.35682495692968386,
+            "tp": 4,
+            "fp": 10,
+            "fn": 0,
+            "sum_iou": 3.211424612367155,
+            "detection_precision_50": 0.2857142857142857,
+            "detection_precision_75": 0.2857142857142857,
+            "volume_error_um3": 197.69484799999992,
+            "diameter_error_um": 1.022380254366837,
+            "count_error": 10,
+            "unmatched_reference": 0,
+            "unmatched_prediction": 10,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.2694542131683545,
+            "tp": 5,
+            "fp": 7,
+            "fn": 4,
+            "sum_iou": 2.8292692382677225,
+            "detection_precision_50": 0.4166666666666667,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1364.4081151999999,
+            "diameter_error_um": 4.73480589557128,
+            "count_error": 3,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 7,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.45404506607499007,
+            "tp": 5,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 3.6323605285999205,
+            "detection_precision_50": 0.625,
+            "detection_precision_75": 0.25,
+            "volume_error_um3": 425.7523712,
+            "diameter_error_um": 1.7664868579266109,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.012927627826864008,
+            "tp": 1,
+            "fp": 34,
+            "fn": 47,
+            "sum_iou": 0.5364965548148564,
+            "detection_precision_50": 0.02857142857142857,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 72.3374080000001,
+            "diameter_error_um": 7.9122518270227555,
+            "count_error": 13,
+            "unmatched_reference": 47,
+            "unmatched_prediction": 34,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      },
+      "E8": {
+        "pq": 0.35235367615335966,
+        "specimen_pq": {
+          "raw-304066688-152033408": 0.24990646480170473,
+          "raw-241409784-120704956": 0.5476912306663693,
+          "raw-118053248-59026688": 0.44538194330301856,
+          "raw-314932928-157466528": 0.29781781455449713,
+          "raw-147498368-73749248": 0.5588246967076801,
+          "raw-469762176-234881152": 0.014499906886888009
+        },
+        "images": [
+          {
+            "image_id": "F46_112",
+            "specimen_id": "raw-304066688-152033408",
+            "pq": 0.24990646480170473,
+            "tp": 11,
+            "fp": 8,
+            "fn": 22,
+            "sum_iou": 6.497568084844323,
+            "detection_precision_50": 0.5789473684210527,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1076.7465658181818,
+            "diameter_error_um": 5.154770792212118,
+            "count_error": 14,
+            "unmatched_reference": 22,
+            "unmatched_prediction": 8,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "H4_015",
+            "specimen_id": "raw-241409784-120704956",
+            "pq": 0.5476912306663693,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "sum_iou": 8.215368459995538,
+            "detection_precision_50": 0.8,
+            "detection_precision_75": 0.13333333333333333,
+            "volume_error_um3": 383.7372586666666,
+            "diameter_error_um": 2.2313100762364844,
+            "count_error": 0,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 3,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "T1_005",
+            "specimen_id": "raw-118053248-59026688",
+            "pq": 0.44538194330301856,
+            "tp": 3,
+            "fp": 4,
+            "fn": 1,
+            "sum_iou": 2.449600688166602,
+            "detection_precision_50": 0.42857142857142855,
+            "detection_precision_75": 0.42857142857142855,
+            "volume_error_um3": 214.12795733333328,
+            "diameter_error_um": 0.630551987262912,
+            "count_error": 3,
+            "unmatched_reference": 1,
+            "unmatched_prediction": 4,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "F28_005",
+            "specimen_id": "raw-314932928-157466528",
+            "pq": 0.29781781455449713,
+            "tp": 5,
+            "fp": 5,
+            "fn": 4,
+            "sum_iou": 2.8292692382677225,
+            "detection_precision_50": 0.5,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 1364.4081151999999,
+            "diameter_error_um": 4.73480589557128,
+            "count_error": 1,
+            "unmatched_reference": 4,
+            "unmatched_prediction": 5,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "M14_014",
+            "specimen_id": "raw-147498368-73749248",
+            "pq": 0.5588246967076801,
+            "tp": 5,
+            "fp": 0,
+            "fn": 3,
+            "sum_iou": 3.6323605285999205,
+            "detection_precision_50": 1.0,
+            "detection_precision_75": 0.4,
+            "volume_error_um3": 425.7523712,
+            "diameter_error_um": 1.7664868579266109,
+            "count_error": 3,
+            "unmatched_reference": 3,
+            "unmatched_prediction": 0,
+            "split": 0,
+            "merge": 0
+          },
+          {
+            "image_id": "O_636",
+            "specimen_id": "raw-469762176-234881152",
+            "pq": 0.014499906886888009,
+            "tp": 1,
+            "fp": 25,
+            "fn": 47,
+            "sum_iou": 0.5364965548148564,
+            "detection_precision_50": 0.038461538461538464,
+            "detection_precision_75": 0.0,
+            "volume_error_um3": 72.3374080000001,
+            "diameter_error_um": 7.9122518270227555,
+            "count_error": 22,
+            "unmatched_reference": 47,
+            "unmatched_prediction": 25,
+            "split": 0,
+            "merge": 0
+          }
+        ]
+      }
+    },
+    "paired": {
+      "E4_minus_E2": {
+        "mean": -0.0017162724525899287,
+        "bootstrap_95_ci": [
+          -0.005148817357769786,
+          0.0
+        ]
+      },
+      "E4_minus_E0": {
+        "mean": -0.004818813316292784,
+        "bootstrap_95_ci": [
+          -0.011353899085175497,
+          0.0
+        ]
+      }
+    },
+    "error_enrichment_auroc": null,
+    "risk_coverage": [
+      {
+        "coverage": 0.007575757575757576,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.015151515151515152,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.022727272727272728,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.030303030303030304,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.03787878787878788,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.045454545454545456,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.05303030303030303,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06060606060606061,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.06818181818181818,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.07575757575757576,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.08333333333333333,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09090909090909091,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.09848484848484848,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.10606060606060606,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.11363636363636363,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12121212121212122,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.12878787878787878,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.13636363636363635,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.14393939393939395,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.15151515151515152,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1590909090909091,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.16666666666666666,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.17424242424242425,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.18181818181818182,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.1893939393939394,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.19696969696969696,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.20454545454545456,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.21212121212121213,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.2196969696969697,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.22727272727272727,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.23484848484848486,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.24242424242424243,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.25,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.25757575757575757,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.26515151515151514,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.2727272727272727,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.2803030303030303,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.2878787878787879,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.29545454545454547,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.30303030303030304,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3106060606060606,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3181818181818182,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.32575757575757575,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3333333333333333,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3409090909090909,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3484848484848485,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3560606060606061,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.36363636363636365,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3712121212121212,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3787878787878788,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.38636363636363635,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.3939393939393939,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4015151515151515,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4090909090909091,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4166666666666667,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.42424242424242425,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4318181818181818,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4393939393939394,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.44696969696969696,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.45454545454545453,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4621212121212121,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4696969696969697,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.4772727272727273,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.48484848484848486,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.49242424242424243,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5075757575757576,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5151515151515151,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5227272727272727,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5303030303030303,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5378787878787878,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5454545454545454,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.553030303030303,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5606060606060606,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5681818181818182,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5757575757575758,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5833333333333334,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5909090909090909,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.5984848484848485,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6060606060606061,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6136363636363636,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6212121212121212,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6287878787878788,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6363636363636364,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6439393939393939,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6515151515151515,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6590909090909091,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6666666666666666,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6742424242424242,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6818181818181818,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.6893939393939394,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.696969696969697,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7045454545454546,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7121212121212122,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7196969696969697,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7272727272727273,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7348484848484849,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7424242424242424,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.75,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7575757575757576,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7651515151515151,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7727272727272727,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7803030303030303,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7878787878787878,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.7954545454545454,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.803030303030303,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8106060606060606,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8181818181818182,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8257575757575758,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8333333333333334,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8409090909090909,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8484848484848485,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8560606060606061,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8636363636363636,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8712121212121212,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8787878787878788,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8863636363636364,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.8939393939393939,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9015151515151515,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9090909090909091,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9166666666666666,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9242424242424242,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9318181818181818,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9393939393939394,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.946969696969697,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9545454545454546,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9621212121212122,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9696969696969697,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9772727272727273,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9848484848484849,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 0.9924242424242424,
+        "error_rate": 1.0
+      },
+      {
+        "coverage": 1.0,
+        "error_rate": 1.0
+      }
+    ]
+  }
+}

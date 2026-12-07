@@ -1,0 +1,23 @@
+{
+  "slug": "segmenter-calibrated-w11k",
+  "title": "Calibrated E1 to E8 benchmark, scorers trained on 51 frames for 11000 steps, three validation frames (jobs 177 to 181)",
+  "generated_at": "2026-12-07T03:47:56Z",
+  "git_revision": "45d075f30330ddd71e092d10657ed83d1789b795-dirty",
+  "command": [
+    "omnimorphic.cli evaluate --engineering-only --calibrate-actions --diagnostics (scorers of job 169); one B300, about 1 h 45 min, 28 GB peak"
+  ],
+  "config": {
+    "scorer_train_frames": "51",
+    "scorer_steps": "11000",
+    "validation_frames": "F30_006,M3_006,F19_071",
+    "calibration": "per_action_offsets_fitted_on_validation_only",
+    "seed": "0",
+    "test_frames": "F46_112,H4_015,T1_005,F28_005,M14_014,O_636"
+  },
+  "source": "artifacts/segmenter-wide-calibration/metrics-cal-scorers-w11k.json",
+  "source_sha256": "b9d5e9226dd42dc90bd740e56d1eb87f09c44595dc9c042060f6af964b6e6c0e",
+  "source_bytes": 74635,
+  "package_version": "0.0.0.post1.dev2",
+  "python_version": "3.12.10",
+  "kind": "evaluation"
+}

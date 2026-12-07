@@ -673,3 +673,115 @@ def test_diagnostics_say_the_51_frame_scorers_may_have_been_undertrained():
     assert "may have been undertrained" in section
     assert "probably undertrained" not in section
     assert "abstain margins" in section and "51-frame" in section
+
+
+def _test_frame_figures(tmp_path: Path) -> Path:
+    figures = _figures(tmp_path)
+    spec = json.loads((figures / "diff-figure.json").read_text())
+    spec.update(
+        frame="T1_005",
+        shape_zyx=[30, 200, 240],
+        full_shape_zyx=[60, 900, 1000],
+        crop_zyx=[[10, 40], [100, 300], [200, 440]],
+        role="test",
+    )
+    (figures / "diff-figure.json").write_text(json.dumps(spec))
+    return figures
+
+
+def test_figure_section_describes_a_cropped_test_frame_honestly(tmp_path):
+    section = summary.figure_section(_test_frame_figures(tmp_path))
+    assert "T1_005" in section and "test frame" in section
+    assert "30 by 200 by 240" in section and "60 by 900 by 1,000" in section
+    assert "whole frame" in section  # PQ is for the whole frame
+    assert "voxel counts" in section and "crop" in section
+    assert "exploratory" in section and "not held-out" in section
+    assert "development crop" not in section
+
+
+def test_figure_section_keeps_the_development_wording_without_a_crop(tmp_path):
+    section = summary.figure_section(_figures(tmp_path))
+    assert "One development crop, H9_002 (not held-out)" in section
+
+
+def _longer(e4=0.209, low=-0.266, high=0.031, mean=-0.101):
+    run = _all_scorers(low, high, mean)
+    run["test"]["methods"]["E4"]["pq"] = e4
+    return run
+
+
+def _section_with_longer(**kwargs):
+    return summary.wide_segmenter_section(
+        _wide_candidates(),
+        _wide_final(),
+        _dw_metrics(-0.042, 0.036),
+        _wide_scorers(),
+        _all_scorers(),
+        diagnostics=(DIAG9, DIAG51, TRAINING),
+        longer=_longer(**kwargs),
+    )
+
+
+def test_longer_training_is_reported_as_tested_not_as_untested():
+    section = _section_with_longer()
+    assert "11,000 steps" in section and "job 169" in section
+    assert "0.209" in section and "[-0.266, +0.031]" in section
+    assert "roughly 11,000 steps) is untested" not in section
+    assert "did not rescue" in section
+
+
+def test_longer_training_wording_follows_its_interval():
+    worse = _section_with_longer(low=-0.3, high=-0.1, mean=-0.2)
+    assert "worse than doing nothing" in worse
+    better = _section_with_longer(e4=0.4, low=0.05, high=0.15, mean=0.1)
+    assert "beat doing nothing" in better and "did not rescue" not in better
+    flat = _section_with_longer()
+    assert "not distinguishable from no change" in flat
+
+
+def test_without_a_longer_run_the_older_wording_is_unchanged():
+    section = summary.wide_segmenter_section(
+        _wide_candidates(),
+        _wide_final(),
+        _dw_metrics(-0.042, 0.036),
+        _wide_scorers(),
+        _all_scorers(),
+        diagnostics=(DIAG9, DIAG51, TRAINING),
+    )
+    assert "roughly 11,000 steps) is untested" in section
+
+
+def test_headline_reports_the_longer_run_when_there_is_one():
+    text = summary.part2_headline(
+        0.157,
+        _dw_metrics(-0.042, 0.036),
+        _wide_scorers(),
+        _wide_candidates(),
+        _all_scorers(),
+        longer=_longer(),
+    )
+    assert "11,000 steps" in text and "0.209" in text
+    assert "not proof that more data cannot help" not in text
+
+
+def test_figure_section_says_when_the_raw_layer_is_shown_at_reduced_resolution(
+    tmp_path,
+):
+    figures = _test_frame_figures(tmp_path)
+    spec = json.loads((figures / "diff-figure.json").read_text())
+    spec["raw_display"] = {"display_stride_zyx": [1, 2, 2]}
+    (figures / "diff-figure.json").write_text(json.dumps(spec))
+    assert "half resolution in x and y" in summary.figure_section(figures)
+    (tmp_path / "other").mkdir()
+    plain = summary.figure_section(_figures(tmp_path / "other"))
+    assert "half resolution" not in plain
+
+
+def test_figure_section_shows_the_note_about_how_the_frame_was_chosen(tmp_path):
+    figures = _test_frame_figures(tmp_path)
+    spec = json.loads((figures / "diff-figure.json").read_text())
+    spec["note"] = "Chosen as the middle frame <by rule>."
+    (figures / "diff-figure.json").write_text(json.dumps(spec))
+    section = summary.figure_section(figures)
+    assert "Chosen as the middle frame &lt;by rule&gt;." in section
+    assert "<by rule>" not in section
