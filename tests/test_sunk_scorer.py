@@ -73,4 +73,26 @@ def test_scorer_batch_rejects_unapproved_nodes(tmp_path, node):
         timeout=10,
     )
     assert result.returncode != 0
-    assert (missing in result.stderr) == (node != "b300-unapproved")
+    if node == "b300-unapproved":
+        assert "approved B300 node" in result.stderr
+    else:
+        # The node guard passes, so the next refusal is the argument-count guard.
+        assert "Pass: run staged-dir runtime staged-dir segmenter." in result.stderr
+
+
+@pytest.mark.parametrize("node", ["b300-135-019", "b300-137-137"])
+def test_scorer_batch_reports_the_next_missing_input_on_an_approved_node(
+    tmp_path, node
+):
+    prefix = ["bash", str(ROOT / "scripts/sunk-scorer.sh")]
+    missing = str(tmp_path / "missing")
+    env = {**os.environ, "SLURM_JOB_ID": "123", "SLURMD_NODENAME": node}
+    result = subprocess.run(
+        [*prefix, missing, missing, missing, missing],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode != 0
+    assert "run directory" in result.stderr

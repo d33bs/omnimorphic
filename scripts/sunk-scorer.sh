@@ -10,19 +10,19 @@ case ${SLURMD_NODENAME:-} in
     b300-135-019|b300-137-137) ;;
     *) printf 'The scorer refit must run on an approved B300 node.\n' >&2; exit 1 ;;
 esac
-[[ $# == 4 ]]
-cd -- "$1"
+[[ $# == 4 ]] || { printf 'Pass: run staged-dir runtime staged-dir segmenter.\n' >&2; exit 1; }
+cd -- "$1" || { printf 'The run directory %s does not exist.\n' "$1" >&2; exit 1; }
 runtime=$2
 staged=$3
 segmenter=$4
 fetched="$(dirname -- "$(dirname -- "$segmenter")")/data"
-[[ -d "$fetched" ]]
+[[ -d "$fetched" ]] || { printf 'The fetched data directory %s is missing.\n' "$fetched" >&2; exit 1; }
 python="$runtime/.venv/bin/python"
-[[ -x "$python" ]]
+[[ -x "$python" ]] || { printf 'The runtime python %s is missing.\n' "$python" >&2; exit 1; }
 sha256sum -c payload.sha256
 cmp compute-uv.lock "$runtime/uv.lock"
 (cd -- "$staged" && sha256sum -c "$1/staged-input.sha256")
-[[ -s "$segmenter" ]]
+[[ -s "$segmenter" ]] || { printf 'The segmenter weights %s are missing.\n' "$segmenter" >&2; exit 1; }
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH="$PWD/src"
 refit() { "$python" -u scripts/scorer_refit.py "$@"; }
