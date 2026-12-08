@@ -202,7 +202,10 @@ def test_image_consistency_reports_local_results_from_run_snapshot():
     assert "Random grow would also pass" in section
     assert "not whole-volume improvement" in section
     assert "not independent embryos" in section
-    assert 'href="image-consistency.json"' in section
+    assert (
+        'href="https://github.com/d33bs/omnimorphic/blob/main/reports/'
+        'image-consistency.json"' in section
+    )
 
 
 def _part2_metrics(tmp_path):

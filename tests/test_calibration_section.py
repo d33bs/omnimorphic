@@ -249,7 +249,8 @@ def test_story_reports_calibrated_evidence_and_what_it_accepted():
 def test_story_is_exploratory_and_names_the_open_limits():
     text = _story()
     assert "exploratory" in text and "provisional" in text
-    assert "not held-out" in text
+    # The story defers its caveats to the section below the figures.
+    assert "caveats sit below the figures" in text
 
 
 def test_story_quotes_the_part_two_scorer_numbers_so_the_page_agrees_with_itself():
@@ -303,10 +304,15 @@ def test_when_scorer_runs_disagree_each_run_is_named_with_its_own_reading():
 
 
 def test_story_says_what_the_learned_renderer_did_against_the_analytic_one():
-    same = _story(e6_cal=UP)
-    assert "was not distinguishable from" in same
-    better = _story(e6_cal=[0.9] * 6)
-    assert "beat" in better
+    # The story keeps only the headline: learned scoring did not beat doing
+    # nothing. The per-run learned-renderer verdicts live in Part 3's section
+    # (tested separately), so the numeric E6/E8 soup stays out of the intro.
+    with_up = _story(e6_cal=UP)
+    assert "did not beat doing nothing" in with_up
+    assert "0.900" not in with_up
+    with_down = _story(e6_cal=DOWN)
+    assert "did not beat doing nothing" in with_down
+    assert "0.001" not in with_down
 
 
 def test_scorer_bullets_say_on_how_many_frames_a_scorer_was_worse():

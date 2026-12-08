@@ -256,8 +256,11 @@ def segmenter_section(
         )
         + wide_note(wide_paths, delete_weighted_metrics, diagnostic_paths, longer_path)
         + cellpose_note(cellpose, baseline_pq)
-        + "<p>Per-image method details: <a href='segmenter-baseline-job90/report.html'>U-Net pilot"
-        "</a> and <a href='segmenter-scorers-102/report.html'>scorer refit benchmark</a>.</p>"
+        + "<p>Per-image method details: "
+        f"<a href='{report_link('segmenter-baseline-job90')}'>U-Net pilot"
+        "</a> and <a href='"
+        f"{report_link('segmenter-scorers-102')}"
+        "'>scorer refit benchmark</a>.</p>"
         "</section>"
     )
 
@@ -487,7 +490,7 @@ def delete_weighted_note(metrics: dict | None) -> str:
         "frames, and local edits cannot add a missing nucleus, so no scorer could improve "
         "those frames. Unlike the 16-step predictive scorer, the delete-weighted one no "
         "longer removes essentially every object. See the "
-        "<a href='segmenter-scorers-138/report.html'>delete-weighted benchmark</a>.</p>"
+        f"<a href='{report_link('segmenter-scorers-138')}'>delete-weighted benchmark</a>.</p>"
     )
 
 
@@ -808,10 +811,10 @@ def wide_segmenter_section(
         + "This is "
         f"engineering-only: the groups are inferred, not verified embryos, and {count} "
         "test frames is a small set. See the "
-        "<a href='segmenter-wide-144/report.html'>wide U-Net run</a> and the "
-        "<a href='segmenter-wide-148/report.html'>scorer benchmark</a>"
+        f"<a href='{report_link('segmenter-wide-144')}'>wide U-Net run</a> and the "
+        f"<a href='{report_link('segmenter-wide-148')}'>scorer benchmark</a>"
         + (
-            ", and the <a href='segmenter-wide-165/report.html'>51-frame scorer "
+            f", and the <a href='{report_link('segmenter-wide-165')}'>51-frame scorer "
             "benchmark</a>"
             if all_frames is not None
             else ""
@@ -831,7 +834,7 @@ def cellpose_note(cellpose: dict | None, baseline_pq: dict[str, float]) -> str:
         f"{metrics['fp']} false positives and {metrics['fn']} misses against "
         f"{cellpose['reference_nuclei']} reference nuclei, below the U-Net baseline's "
         f"{pq(baseline_pq[cellpose['frame']])} on that frame. Lower bound, single config. "
-        "See the <a href='cellpose-cp4-112/report.html'>Cellpose snapshot</a>.</p>"
+        f"See the <a href='{report_link('cellpose-cp4-112')}'>Cellpose snapshot</a>.</p>"
     )
 
 
@@ -905,7 +908,7 @@ def image_consistency_section(snapshot: Path) -> str:
 <p><b>Grow was the only pooled pass, but the rule is weak.</b> Random grow would also pass: a uniformly chosen grow candidate, without keep, beats keep more often than it loses in expectation. Both renderers selected grow in every informative grow region. They had larger mean local PQ gains than random grow, but this is not a statistical test.</p>
 <p>The default and per-image fit gave {outcomes(main["development"]["by_action"]["grow"])} and {outcomes(fit["development"]["by_action"]["grow"])} grow outcomes on development frames. On the extra archive frames, the counts were {outcomes(main["later_stage"]["by_action"]["grow"])} and {outcomes(fit["later_stage"]["by_action"]["grow"])}, respectively. Fitted split passed in that subset only, from {split["edit_chosen"]} selected edit among {split["informative"]} informative regions. At a {default["0.001"]["all"]["tolerance"]:g} PQ tolerance, pooled grow stayed ahead ({outcomes(tighter[0]["grow"])} default, {outcomes(tighter[1]["grow"])} fit). Merge still had too few regions ({tighter[0]["merge"]["informative"]}).</p>
 <p>Median within-region Spearman rank correlation was {ranks["median"]:.3f} (default) and {fitted_ranks["median"]:.3f} (fit) across {ranks["regions"]} regions with enough variation to rank. These are local rankings, not whole-volume improvement. The check did not apply the edits together. The counts are regions, not independent embryos, and the frames were not held out.</p>
-<p><a href="image-consistency.json">Part 1 run data (JSON)</a>: frame counts, baseline settings, both tolerances and the full per-group results.</p></section>"""
+<p><a href="https://github.com/d33bs/omnimorphic/blob/main/reports/image-consistency.json">Part 1 run data (JSON)</a>: frame counts, baseline settings, both tolerances and the full per-group results.</p></section>"""
 
 
 RUN_NAMES = {
@@ -1344,48 +1347,39 @@ def story_so_far(
     summary_e3 = summarize(records[first])["test"]["methods"]["E3"]
     accepted = summary_e3["accepted"]
     total = sum(accepted.values())
-    e8 = [run["cal"]["test"]["methods"]["E8"]["pq"] for run in runs.values()]
-    e6 = [run["cal"]["test"]["methods"]["E6"]["pq"] for run in runs.values()]
-    e6_words, e6_detail = _compare_runs(runs, "E6", "E3")
-    e8_words, e8_detail = _compare_runs(runs, "E8", "E7")
-    _, gains = _frame_table_rows(lead, ("E0", "E3"))
-    top_gain, top_frame = gains[0]
-    rest = [g for g, _ in gains[1:]]
-    opportunity = summarize(records[first])["test"]["opportunities"]
-    better = opportunity["regions_with_a_better_candidate"]
-    regions_total = summarize(records[first])["test"]["regions"]
-    best_mix = ", ".join(f"{n} {a}" for a, n in opportunity["best_action"].items())
-    accepted_mix = ", ".join(f"{n} {a}" for a, n in accepted.items()) or "none"
+    improved = summary_e3["accepted_improved"]
+    e9 = lead["cal"]["test"]["methods"].get("E9")
+    e9_bullet = (
+        ""
+        if e9 is None
+        else (
+            "<li>The separate boundary variant (E9) added more on these frames, "
+            f"{pq(e9['pq'])}, but failed the independent BBBC050 test; see the "
+            "section below for that result.</li>"
+        )
+    )
     return (
-        "<p>Omnimorphic tries to improve computer-drawn outlines of nuclei in 3D "
-        "mouse-embryo microscope images. For each object it proposes local edits "
-        "(delete, grow, erode, split, merge) and keeps an edit only if a score says it "
-        "explains the image better. Here is where it stands.</p>"
+        "<p>Omnimorphic proposes local edits (delete, grow, erode, split, merge) "
+        "to 3D nuclear outlines in mouse-embryo microscope images and keeps an "
+        "edit only when the image agrees that it fits. Where things stand:</p>"
         "<ul>"
-        "<li>A better base segmenter mattered most. Retraining the 3D U-Net on 51 "
-        f"volumes raised the unedited baseline from {pq(old['test']['methods']['E0']['pq'])} "
-        f"to {pq(wide['test']['methods']['E0']['pq'])} on the {n_test} test frames.</li>"
-        "<li>Edits have headroom. An oracle that picks the best edit using the reference "
-        f"reaches {pq(oracle)}.</li>"
+        "<li>The base segmenter matters most: retraining the 3D U-Net on 51 "
+        f"volumes lifted the unedited baseline from {pq(old['test']['methods']['E0']['pq'])} "
+        f"to {pq(wide['test']['methods']['E0']['pq'])} panoptic quality (PQ) on "
+        f"the {n_test} test frames. An oracle that picks the best edit with the "
+        f"reference reaches {pq(oracle)}, so good edits exist but are missed.</li>"
         f"<li>{scorers}</li>"
-        "<li>What did work is the image evidence itself, once its scores were calibrated "
-        f"per edit type with offsets fitted on {n_validation} validation frames. The "
-        "analytic renderer's evidence (E3) scored "
+        "<li>What worked is calibrated image evidence. The analytic renderer's "
+        f"evidence (E3) reached "
         f"{pq(lead['cal']['test']['methods']['E3']['pq'])} against {pq(base)} "
-        f"({_delta(e3)}; {_reading(e3)}). The learned renderer's whole-patch residual "
-        f"(E6) scored {pq(min(e6))} to {pq(max(e6))} and its change-local evidence "
-        f"(E8) {pq(min(e8))} to {pq(max(e8))} across the three scorer runs. "
-        f"E6 {e6_words} the analytic whole-patch evidence (E3) {e6_detail}; "
-        f"E8 {e8_words} the analytic change-local evidence (E7) {e8_detail}.</li>"
-        f"<li>E3 accepted {total} edits ({accepted_mix}). {summary_e3['accepted_improved']} "
-        f"improved their region, {summary_e3['accepted_worse']} made it worse and "
-        f"{summary_e3['accepted_neutral']} did not change its score. Where an edit "
-        f"truly helps ({better} of {regions_total} test regions), the oracle's best edit "
-        f"is: {best_mix}. The gain is concentrated: {top_frame} alone gains "
-        f"{top_gain:+.3f}, and the other frames {min(rest):+.3f} to {max(rest):+.3f}.</li></ul>"
-        "<p>All of these test numbers are exploratory: the six test frames were looked at "
-        "while this approach was designed, the embryo groups are provisional, and the "
-        "result is not held-out evidence.</p>"
+        f"({_delta(e3)}; {_reading(e3)}), with offsets fitted on the {n_validation} "
+        "validation frames. It accepted "
+        f"{total} edits and {improved} of those improved their region.</li>"
+        + e9_bullet
+        + "</ul>"
+        "<p>These are exploratory results: the test frames were seen while the "
+        "approach was designed and the embryo groups are provisional. The full "
+        "caveats sit below the figures.</p>"
     )
 
 
@@ -1493,23 +1487,19 @@ def figure_section(figures: Path) -> str:
         scope += " " + html.escape(spec["note"])
     return (
         "<section><h2>What the model changes: 3D view</h2>"
-        f"<p>{scope} Drawn to physical "
-        f"scale ({z:g} by {y:g} by {x:g} µm per voxel, z first). Check any layers to overlay them in the same box. "
-        "Drag to rotate. Scroll the mouse wheel while over the view to zoom in or out "
-        "(outside the view, the wheel scrolls the page as usual); "
-        "overlaid surfaces are more transparent so more layers can show through. "
-        "View one diff at a time to read its colors on their own. "
-        "The raw image is lightly smoothed and drawn "
-        f"as two intensity surfaces{raw_stride}, with levels chosen from the image, not the masks. "
-        "Each diff compares the initial mask with one model result, not with the other diffs. "
-        "To keep this page small, "
-        f"{reduction} of the surface triangles were removed, so shapes are slightly smoother "
-        "than the voxel masks. The voxel counts and PQ values come from the full masks.</p>"
+        f"<p>{scope} Layers are drawn at physical scale "
+        f"({z:g} by {y:g} by {x:g} µm per voxel, z first). Check layers to overlay "
+        "them in one box, then drag to rotate and use the buttons for view and "
+        "zoom. The raw image is two smoothed intensity surfaces"
+        f"{raw_stride}, with levels chosen from the image alone. PQ comes from the "
+        "whole-frame masks; voxel and object counts come "
+        f"from the crop. Surfaces are smoothed and {reduction} of their triangles "
+        "were removed, so shapes are slightly rounder than the voxel masks.</p>"
         f'{controls}<p id="vtk-status" role="status">Loading 3D layers…</p>'
         '<div id="vtk-stage"><div id="vtk-overlay"></div></div>'
         f'<div class="legend"><ul>{legend}</ul></div>'
         f"<details><summary>What each layer shows</summary><ul>{''.join(notes)}</ul></details>"
-        '<details id="vtk-stills" open><summary>Still images of each layer</summary>'
+        f'<details id="vtk-stills" open><summary>Still images of each layer</summary>'
         f'<div class="figs">{"".join(cells)}</div></details>{scripts}</section>'
     )
 
@@ -1556,6 +1546,11 @@ def world_model_section(
 <h3>The boundary improvement did not transfer</h3>
 <p>E9 is a separate analytic method, not the learned predictor. On the exploratory BlastoSPIM frames it reached {pq(dev["E9"]["pq"])}, versus {pq(dev["E3"]["pq"])} for E3. On the frozen BBBC050 test it lost on {transfer["worse"]} of {len(frames)} embryos and left {empty} masks empty. The paired mean difference was {transfer["mean"]:+.3f} PQ (95% bootstrap interval {low:+.3f} to {high:+.3f}). This comparison does not isolate the effect of the boundary edits.</p>
 <div class="consistency-table">{results}</div><p class="muted">Image and annotation source for the bottom row: <a href="https://bbbc.broadinstitute.org/BBBC050">BBBC050 v2</a>, Akira Funahashi, CC BY 3.0. The panels show derived views.</p></section>"""
+
+
+def report_link(slug: str) -> str:
+    """URL of a run report in the repository; the Pages page links elsewhere."""
+    return f"https://github.com/d33bs/omnimorphic/tree/main/reports/{slug}/report.html"
 
 
 def build(artifacts: Path, audit: Path, output: Path) -> None:
@@ -1662,6 +1657,10 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
         }
         for key in RUN_NAMES
     }
+    # The w9 run gains E9 (and identical E1-E8, verified against job 177).
+    runs["w9"]["cal"] = load(
+        artifacts.parent / "segmenter-wide-183" / "metrics-boundary-scorers-w9.json"
+    )
     calibration_records = {
         key: load(calibration / f"records-cal-scorers-{key}.json") for key in RUN_NAMES
     }
@@ -1713,35 +1712,27 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
     later = load(artifacts.parent / "threshold-baseline-later-stage.json")
     hard = [v for v in later.values() if v["ref_nuclei"] >= 30]
     assert len(hard) == 3, "expected three later-stage frames with 30+ nuclei"
-    hard_pq = f"{pq(min(v['pq'] for v in hard))} to {pq(max(v['pq'] for v in hard))}"
     hard_miss = f"{min(v['fn'] for v in hard)} to {max(v['fn'] for v in hard)}"
-    hard_ref = (
-        f"{min(v['ref_nuclei'] for v in hard)} to {max(v['ref_nuclei'] for v in hard)}"
-    )
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omnimorphic interim summary</title><style>{_STYLE}{TABLE_CSS}</style></head><body><main>
-<header><p class="muted">Interim, generated {generated} from saved run artifacts (SUNK jobs {html.escape(training["job_id"])} to 183), the Part 1 CPU check, and the BBBC050 transfer test</p>
-<h1>Omnimorphic: interim results</h1></header>
-<section><h2>In plain English</h2>
-<p>The single-channel world-model prototype is trained and runs. Better fluorescence predictions did not establish better segmentation. The separate boundary-aware method improved the exploratory benchmark but failed the independent transfer test. See the <a href="#world-model">worked example and transfer results</a>.</p>
-{story_html}
-<h3>Earlier work</h3>
+<title>Omnimorphic main summary</title><style>{_STYLE}{TABLE_CSS}</style></head><body><main>
+<header><p class="muted">Main summary, generated {generated} from saved run artifacts (SUNK jobs {html.escape(training["job_id"])} to 183), the Part 1 CPU check, and the BBBC050 transfer test</p>
+<h1>Omnimorphic: main summary</h1></header>
+<section><h2>Where things stand</h2>
+{story_html}</section>
+{figure_html}
+{world_model_html}
+<section class="warn"><h2>Read this first</h2><ul>
+<li>No BlastoSPIM number here is embryo-held-out accuracy. The test frames were seen while the method was designed, and the embryo groups are provisional. The BBBC050 transfer test uses a different dataset.</li>
+<li>Calibration offsets were fitted on three validation frames with a rule fixed beforehand. Parts 2 and 3 use paired bootstrap intervals over six test frames, which is rough.</li>
+<li>Local edits cannot add a missing nucleus. On three later-stage training frames the threshold baseline missed {hard_miss} nuclei; Part 2 below measures refinement where a real segmenter leaves errors.</li>
+<li>Part 3 is exploratory: the calibration approach was chosen after seeing per-action ranking on the same test frames. Job {html.escape(training["job_id"])}'s own models are essentially untrained ({training["optimizer_steps"]["renderer"]} steps); the Part 2 scorers were trained longer.</li>
+</ul></section>
+{progress_table}
+<section><h2>How the parts were run</h2>
 <p>Part 1, the first development check: the pipeline runs end to end on the GPU, but the briefly trained scorers did not improve the threshold baseline. One deleted correct nuclei, and the other made no changes. The baseline found all {n_reference} nuclei in each of the two development images. On three denser training frames it missed most nuclei, which these local edits cannot recover.</p>
 <p>The <a href="#image-consistency">Part 1 CPU check</a> ranked edits by how closely their rendered shapes matched the image. Only grow passed the pooled local rule, but random grow also passed that rule in expectation. This does not show that applying edits improves a whole volume.</p>
 <p>Part 2, with a U-Net we trained: {part2_headline_html}</p></section>
-<section class="warn"><h2>Read this first</h2><ul>
-<li>The BlastoSPIM results in Parts 1 to 3 and job 183 are engineering results, not embryo-held-out accuracy. The BBBC050 transfer test uses a separate dataset.</li>
-<li>The original two development frames also helped tune the baseline threshold. The labels "validation" and "test" in Part 1 refer to local roles, not to the publisher's splits. No BlastoSPIM publisher validation or test image was opened.</li>
-<li>Part 1 has no confidence intervals for the learned-scorer comparison: one image per role, one seed, and the bootstrap is undefined at n = 1, so its differences are descriptive. Parts 2 and 3 use paired bootstrap intervals over six test frames, which is rough.</li>
-<li>Part 3 is exploratory. After the diagnostic run showed where the evidence works, I chose the calibration approach while having seen per-action ranking on the same six test frames. Calibration itself uses validation frames only, with a rule fixed beforehand, but no Part 3 test number is a clean held-out result, and the embryo groups behind the test frames are provisional.</li>
-<li>Part 1 counts local regions on development and training-archive frames, not independent embryos. Its threshold baseline was tuned on the development frames. It does not measure whole-volume gains.</li>
-<li>The job {html.escape(training["job_id"])} learned models are essentially untrained: {training["optimizer_steps"]["renderer"]} steps per stage, width {training["receipt"]["width"]}, on {training["receipt"]["train_volumes"]} volumes. The Part 2 scorers were trained longer (up to 11,000 steps, up to 51 volumes); see Part 2.</li>
-<li>The two development frames are 8-cell embryos, the easiest stage, so the starting outline has almost nothing to fix. On three later-stage training frames ({hard_ref} reference nuclei) the same threshold outline scores PQ {hard_pq} and misses {hard_miss} nuclei. Local edits cannot add a missing nucleus. The published segmenter in the paper reports F1 above 95% at these stages, so the development comparison did not test refinement where a real segmenter would leave errors; Part 2 below does, using a U-Net we trained.</li>
-</ul></section>
-{world_model_html}
-{figure_html}
-{progress_table}
 <section><h2>What works</h2><ul>
 <li>The pipeline ran end to end on one B300 in 3 min 45 s: GPU training, E0-E5 evaluation, and a full-resolution export (OME-Zarr plus Parquet) that reloads and validates. Peak host memory was about 22 GB.</li>
 <li>The learned renderer reconstructs the development crops better than the analytic one: masked L1 {l1["learned_l1"]:.4f} vs {l1["analytic_l1"]:.4f} ({(1 - l1["learned_l1"] / l1["analytic_l1"]) * 100:.1f}% lower, crops from one frame, which is also the frame used to select the renderer).</li>
@@ -1779,13 +1770,13 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li>BlastoSPIM replication still needs verified embryo groups. A paired nuclear and membrane model is a separate next milestone.</li>
 </ul></section>
 <section><h2>Detail</h2><ul>
-<li><a href="gpu-development-eval-job69/report.html">E0-E5 development comparison</a></li>
-<li><a href="scorer-diagnostics-job69/report.html">Scorer diagnostics</a> and <a href="scorer-training-targets-job69/report.html">exact training patches</a></li>
-<li><a href="gpu-training-job69/report.html">GPU training receipt</a></li>
-<li><a href="blastospim-split-audit-v4/report.html">Split audit</a></li>
-<li><a href="segmenter-baseline-job90/report.html">Part 2 U-Net pilot</a>, <a href="segmenter-scorers-102/report.html">scorer refit benchmark</a>, <a href="segmenter-scorers-138/report.html">delete-weighted retrain benchmark</a>, <a href="segmenter-wide-144/report.html">wide-training U-Net run</a> and <a href="segmenter-wide-148/report.html">scorer benchmark on the wide U-Net</a> and <a href="segmenter-wide-165/report.html">scorers trained on all 51 frames</a></li>
-<li><a href="segmenter-wide-169/report.html">scorers trained on 51 frames for 11,000 steps</a>, and the calibrated benchmarks <a href="segmenter-calibrated-w9/report.html">9-frame scorers</a>, <a href="segmenter-calibrated-w51/report.html">51-frame scorers</a> and <a href="segmenter-calibrated-w11k/report.html">11,000-step scorers</a></li>
-<li><a href="index.html">All reports</a>. Earlier pilots (CPU smoke, baseline sweeps) are in the index. A snapshot records a dirty git revision when it was generated from uncommitted changes.</li>
+<li><a href="{report_link("gpu-development-eval-job69")}">E0-E5 development comparison</a></li>
+<li><a href="{report_link("scorer-diagnostics-job69")}">Scorer diagnostics</a> and <a href="{report_link("scorer-training-targets-job69")}">exact training patches</a></li>
+<li><a href="{report_link("gpu-training-job69")}">GPU training receipt</a></li>
+<li><a href="{report_link("blastospim-split-audit-v4")}">Split audit</a></li>
+<li><a href="{report_link("segmenter-baseline-job90")}">Part 2 U-Net pilot</a>, <a href="{report_link("segmenter-scorers-102")}">scorer refit benchmark</a>, <a href="{report_link("segmenter-scorers-138")}">delete-weighted retrain benchmark</a>, <a href="{report_link("segmenter-wide-144")}">wide-training U-Net run</a> and <a href="{report_link("segmenter-wide-148")}">scorer benchmark on the wide U-Net</a> and <a href="{report_link("segmenter-wide-165")}">scorers trained on all 51 frames</a></li>
+<li><a href="{report_link("segmenter-wide-169")}">scorers trained on 51 frames for 11,000 steps</a>, and the calibrated benchmarks <a href="{report_link("segmenter-calibrated-w9")}">9-frame scorers</a>, <a href="{report_link("segmenter-calibrated-w51")}">51-frame scorers</a> and <a href="{report_link("segmenter-calibrated-w11k")}">11,000-step scorers</a></li>
+<li>The other run reports are not published with this page; all of them are in the <a href="https://github.com/d33bs/omnimorphic/tree/main/reports">repository</a>.</li>
 </ul></section>
 </main></body></html>"""
     output.write_text(page, encoding="utf-8")

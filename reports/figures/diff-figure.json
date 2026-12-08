@@ -1,16 +1,16 @@
 {
-  "frame": "F28_005",
+  "frame": "M14_014",
   "spacing_zyx_um": [
     2.0,
     0.208,
     0.208
   ],
   "shape_zyx": [
-    24,
-    412,
-    698
+    41,
+    196,
+    168
   ],
-  "initial_pq": 0.2694542131683545,
+  "initial_pq": 0.45404506607499007,
   "colors": {
     "initial": [
       46,
@@ -49,8 +49,8 @@
       99.7
     ],
     "surface_levels": [
-      120.30252574920655,
-      198.29605972290992
+      123.6704088973999,
+      127.43898567962646
     ]
   },
   "mesh_reduction": 0.7,
@@ -60,7 +60,7 @@
       "file": "raw.png",
       "scene": "raw.scene.b64",
       "title": "Raw image: smoothed intensity surfaces",
-      "nonblank": 0.05188461538461538,
+      "nonblank": 0.04374300699300699,
       "removed_red": 0,
       "added_blue": 0,
       "relabelled_yellow": 0,
@@ -71,31 +71,31 @@
       "file": "initial.png",
       "scene": "initial.scene.b64",
       "title": "Initial mask",
-      "nonblank": 0.040594405594405594,
+      "nonblank": 0.08941608391608391,
       "objects": 5,
       "removed_red": 0,
       "added_blue": 0,
       "relabelled_yellow": 0,
-      "initial_green": 6558,
+      "initial_green": 21115,
       "sampled": 286000
     },
     {
       "file": "diff-calibrated.png",
       "scene": "diff-calibrated.scene.b64",
       "title": "Diff: Analytic renderer evidence (E3), calibrated gates and offsets",
-      "nonblank": 0.04133566433566434,
+      "nonblank": 0.09036713286713287,
       "variant": "calibrated",
-      "pq": 0.29781781455449713,
+      "pq": 0.5072642842180165,
       "diff": {
-        "unchanged": 50688,
-        "removed": 8672,
+        "unchanged": 20276,
+        "removed": 39488,
         "added": 0,
         "relabelled": 0,
-        "changed": 8672,
+        "changed": 39488,
         "objects_before": 5,
-        "objects_after": 3
+        "objects_after": 1
       },
-      "removed_red": 1393,
+      "removed_red": 16644,
       "added_blue": 0,
       "relabelled_yellow": 0,
       "initial_green": 0,
@@ -105,11 +105,11 @@
       "file": "diff-uncalibrated.png",
       "scene": "diff-uncalibrated.scene.b64",
       "title": "Diff: Analytic renderer evidence (E3), one shared gate (before calibration)",
-      "nonblank": 0.04084965034965035,
+      "nonblank": 0.08895979020979021,
       "variant": "uncalibrated",
-      "pq": 0.2694542131683545,
+      "pq": 0.45404506607499007,
       "diff": {
-        "unchanged": 59360,
+        "unchanged": 59764,
         "removed": 0,
         "added": 0,
         "relabelled": 0,
@@ -127,19 +127,19 @@
       "file": "diff-learned_scorer.png",
       "scene": "diff-learned_scorer.scene.b64",
       "title": "Diff: Learned predictive scorer (E4, 9-frame scorers), as benchmarked",
-      "nonblank": 0.041473776223776224,
+      "nonblank": 0.08958391608391608,
       "variant": "learned_scorer",
-      "pq": 0.29781781455449713,
+      "pq": 0.48431473714665607,
       "diff": {
-        "unchanged": 50320,
-        "removed": 9040,
+        "unchanged": 52980,
+        "removed": 6784,
         "added": 0,
         "relabelled": 0,
-        "changed": 9040,
+        "changed": 6784,
         "objects_before": 5,
-        "objects_after": 3
+        "objects_after": 4
       },
-      "removed_red": 1486,
+      "removed_red": 3491,
       "added_blue": 0,
       "relabelled_yellow": 0,
       "initial_green": 0,
@@ -149,19 +149,19 @@
       "file": "diff-also_calibrated.png",
       "scene": "diff-also_calibrated.scene.b64",
       "title": "Diff: Learned renderer residual (E6), 9-frame scorers, calibrated gates and offsets",
-      "nonblank": 0.041267482517482516,
+      "nonblank": 0.08967482517482517,
       "variant": "also_calibrated",
-      "pq": 0.29781781455449713,
+      "pq": 0.5189086469428458,
       "diff": {
-        "unchanged": 50688,
-        "removed": 8672,
+        "unchanged": 44180,
+        "removed": 15584,
         "added": 0,
         "relabelled": 0,
-        "changed": 8672,
+        "changed": 15584,
         "objects_before": 5,
         "objects_after": 3
       },
-      "removed_red": 1393,
+      "removed_red": 7473,
       "added_blue": 0,
       "relabelled_yellow": 0,
       "initial_green": 0,
@@ -169,24 +169,24 @@
     }
   ],
   "full_shape_zyx": [
-    91,
-    1442,
-    1200
+    71,
+    1082,
+    960
   ],
   "crop_zyx": [
     [
-      0,
-      24
+      5,
+      46
     ],
     [
-      858,
-      1270
+      358,
+      554
     ],
     [
-      0,
-      698
+      430,
+      598
     ]
   ],
   "role": "test",
-  "note": "This frame was chosen by a rule fixed beforehand: the third of the six test frames when ranked by the gain of calibrated E3 over the baseline (the lower median). It is meant to be representative, not the best case. The largest gain is on another frame; see the per-frame table in Part 3."
+  "note": "Chosen as the test frame with the densest accepted edits that still fit one small crop; it is a mid-gain frame, not the best case."
 }

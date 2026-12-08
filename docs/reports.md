@@ -43,7 +43,7 @@ These are development-stage, engineering results, not held-out accuracy. See [`d
 
 ## Publish the reports on GitHub Pages
 
-`.github/workflows/publish-report.yml` rebuilds `reports/summary.html` on every push that changes `reports/` or the report scripts, checks it against the committed page, and deploys it at `https://d33bs.github.io/omnimorphic/`. The build inputs live in gitignored `artifacts/`, so the workflow pins them in a public release asset instead of storing them in Git.
+`.github/workflows/publish-report.yml` rebuilds `reports/summary.html` on every push that changes `reports/` or the report scripts, copies it to the site root as `index.html`, and deploys it as `https://d33bs.github.io/omnimorphic/`. The other run reports under `reports/` stay in the repository only; the published page links to them in GitHub. The build inputs live in gitignored `artifacts/`, so the workflow pins them in a public release asset instead of storing them in Git.
 
 The pinned bundle lives in `scripts/report_inputs.json`: a tag, asset URL, byte count, archive checksum, and one checksum per input file. To repin after new runs land:
 
