@@ -4,6 +4,23 @@ from pathlib import Path
 WORKFLOW = Path(__file__).parents[1] / ".github/workflows/publish-report.yml"
 
 
+def test_pages_links_the_repository_and_the_model_hub():
+    spec = importlib.util.spec_from_file_location(
+        "bis", Path(__file__).parents[1] / "scripts/build_interim_summary.py"
+    )
+    assert spec is not None and spec.loader is not None
+    summary = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(summary)
+    source = (
+        Path(__file__)
+        .parents[1]
+        .joinpath("scripts/build_interim_summary.py")
+        .read_text()
+    )
+    assert 'href="https://github.com/d33bs/omnimorphic"' in source
+    assert 'href="https://huggingface.co/d33bs/omnimorphic"' in source
+
+
 def test_pages_serves_one_summary_instead_of_the_reports():
     text = WORKFLOW.read_text()
     assert "cp reports/summary.html _site/index.html" in text

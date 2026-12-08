@@ -1717,7 +1717,8 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnimorphic main summary</title><style>{_STYLE}{TABLE_CSS}</style></head><body><main>
 <header><p class="muted">Main summary, generated {generated} from saved run artifacts (SUNK jobs {html.escape(training["job_id"])} to 183), the Part 1 CPU check, and the BBBC050 transfer test</p>
-<h1>Omnimorphic: main summary</h1></header>
+<h1>Omnimorphic: main summary</h1>
+<p class="muted"><a href="https://github.com/d33bs/omnimorphic">Source on GitHub</a> · <a href="https://huggingface.co/d33bs/omnimorphic">Trained weights on Hugging Face</a></p></header>
 <section><h2>Where things stand</h2>
 {story_html}</section>
 {figure_html}
