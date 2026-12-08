@@ -22,7 +22,9 @@ from omnimorphic.segmenter import (
     upsample_labels,
 )
 from omnimorphic.segmenter_pilot import pilot_rows, require_segmenter_sunk_cuda
-from omnimorphic.unet import load_segmenter, predict_volume
+
+# omnimorphic.unet imports torch, so keep that import inside predict(); the
+# helper subcommands run in torch-free environments.
 
 SPACING = (2.0, 0.208, 0.208)
 DEFAULT_PATCH = (24, 96, 96)
@@ -46,6 +48,8 @@ def _locate(data_dirs: list[Path], name: str) -> Path:
 
 def predict(args: argparse.Namespace, rows: list[dict]) -> None:
     """Segment every staged frame and save baseline masks, ledger and manifests."""
+    from omnimorphic.unet import load_segmenter, predict_volume
+
     args.output.mkdir(parents=True, exist_ok=False)
     device = "cuda" if args.gpu else "cpu"
     if args.gpu:

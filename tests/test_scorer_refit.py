@@ -510,6 +510,36 @@ def _train_manifest(folder, names):
     return path
 
 
+def test_limit_train_runs_without_torch():
+    # The helper subcommands never touch torch; only predict needs the network.
+    # A fresh interpreter that refuses to import torch mirrors the torch-free
+    # CI job, which failed at exactly this import of the script's module.
+    done = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "\n".join(
+                (
+                    "import sys, importlib.abc",
+                    "class Blocker(importlib.abc.MetaPathFinder):",
+                    "    def find_spec(self, name, path=None, target=None):",
+                    "        if name == 'torch' or name.startswith('torch.'):",
+                    "            raise ModuleNotFoundError('torch is blocked', name=name)",
+                    "sys.meta_path.insert(0, Blocker())",
+                    "import importlib.util as _util",
+                    f"_spec = _util.spec_from_file_location('scorer_refit', {str(ROOT / 'scripts/scorer_refit.py')!r})",
+                    "_module = _util.module_from_spec(_spec)",
+                    "_spec.loader.exec_module(_module)",
+                )
+            ),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert done.returncode == 0, done.stderr
+
+
 def _limit(source, output, count):
     return subprocess.run(
         [
