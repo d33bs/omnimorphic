@@ -1,0 +1,220 @@
+{
+  "revision": "f41a4a4055d2990326fbb953a7f1fd832015bf85",
+  "generated": "2026-12-08T04:36:42Z",
+  "scope": "JSON result, record, and receipt files from the published SUNK runs; no microscope images. Derived from the public BlastoSPIM 1.0 training archive (CC0) and CC BY 3.0 BBBC050 test results.",
+  "extraction_root": ".",
+  "archive_sha256": "bdbf0d7abc4748cde75f36e79e407825b92646a509088e71137d73215f8c16c7",
+  "archive_bytes": 582885,
+  "files": [
+    {
+      "path": "artifacts/boundary-bbbc050/results-frozen.json",
+      "bytes": 4945,
+      "sha256": "2fe5a751cb9c95aa4e56f54718b06354c41d84e74abdbd78d055ec5153c1ac69"
+    },
+    {
+      "path": "artifacts/cellpose-job-112/metrics.json",
+      "bytes": 974,
+      "sha256": "99ecff28aa01f7dfb0098c7baa58c5dbd64e7c4d6524ebb5ebed2df6dce05b01"
+    },
+    {
+      "path": "artifacts/segmenter-baseline-job90/pilot/metrics.json",
+      "bytes": 16182,
+      "sha256": "33da2fc0fdd79a32c6a33091eb1f8d8d172c523542c181289b8949ef4a10fee3"
+    },
+    {
+      "path": "artifacts/segmenter-scorers-102/scorer-metrics.json",
+      "bytes": 33953,
+      "sha256": "d24c0662603fe915ced32c8203044e15fca740025257b1a78b4f139515c54f5e"
+    },
+    {
+      "path": "artifacts/segmenter-scorers-138/scorer-metrics.json",
+      "bytes": 62960,
+      "sha256": "052410f95f4d9e2eea35563ca79e2cd2c752b67b2137b7814e773b25a88a641c"
+    },
+    {
+      "path": "artifacts/segmenter-wide-144/candidates/candidates-summary.json",
+      "bytes": 1955,
+      "sha256": "eac7e08697a8839c87e9b27c1c9d71e0bd702ab2158a90e861158b47021330fc"
+    },
+    {
+      "path": "artifacts/segmenter-wide-144/final/final/metrics.json",
+      "bytes": 28443,
+      "sha256": "62c0a7b3e266a7857f1e828236df52eb9dc8e1b0bfacf2f528f069efb922fbd6"
+    },
+    {
+      "path": "artifacts/segmenter-wide-148/scorer-metrics.json",
+      "bytes": 43053,
+      "sha256": "7942aa99d22dd13dff499f65b75085643f19d7b457010c8be59e6874547e9fce"
+    },
+    {
+      "path": "artifacts/segmenter-wide-148/scorers.safetensors.training.json",
+      "bytes": 229,
+      "sha256": "aa405f0ad8ec5a3e11bc3b4755baa59bcdb6d557eabc5fc243875d639d6586cd"
+    },
+    {
+      "path": "artifacts/segmenter-wide-165/scorer-metrics.json",
+      "bytes": 43296,
+      "sha256": "107dd5a71ef37fb8cc496ff3c1803e917d922c3cad9d16954531327d6ca0ba44"
+    },
+    {
+      "path": "artifacts/segmenter-wide-165/scorers.safetensors.training.json",
+      "bytes": 230,
+      "sha256": "d93bfc1f2ed9130aea04b0a8faa36767b72b40756f9b2fe8ce3f66492a757a4a"
+    },
+    {
+      "path": "artifacts/segmenter-wide-167/records-scorers-51.json",
+      "bytes": 263403,
+      "sha256": "a846a71503950ee8e11320723c2f5d838aedf95824cdfdc519e2fad53e957e51"
+    },
+    {
+      "path": "artifacts/segmenter-wide-167/records-scorers-9.json",
+      "bytes": 263802,
+      "sha256": "fd4475dd3e6eab5f80b7ba8d2c7eba2eff0da8821a61068f1d741e3248e8c929"
+    },
+    {
+      "path": "artifacts/segmenter-wide-169/scorer-metrics.json",
+      "bytes": 43273,
+      "sha256": "7e81ec2608c20352a0646c2bf0ef2bc1a0b13a79d13669b830509ee7929a87dd"
+    },
+    {
+      "path": "artifacts/segmenter-wide-183/metrics-boundary-scorers-w9.json",
+      "bytes": 81439,
+      "sha256": "93f24559dcbb50059015fc291e065fd7c2abba9b5f2bd4a0cbc38a7a07103745"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/metrics-cal-scorers-w11k.json",
+      "bytes": 74635,
+      "sha256": "b9d5e9226dd42dc90bd740e56d1eb87f09c44595dc9c042060f6af964b6e6c0e"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/metrics-cal-scorers-w51.json",
+      "bytes": 74691,
+      "sha256": "11cd8721c1f9787cf10163fa93751bdca1f8de3a998712f2fc740d2a3df49a4c"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/metrics-cal-scorers-w9.json",
+      "bytes": 74775,
+      "sha256": "84981d88c54b5e84a294530f683adf218a0959b00b4103c85c3878a270f1d113"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/metrics-scorers-w11k.json",
+      "bytes": 73813,
+      "sha256": "2cddea933295922a2915854fccdfc70b22266603d87ee5e5508a0bd5193a3508"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/metrics-scorers-w51.json",
+      "bytes": 73874,
+      "sha256": "4fa19c49d145ca10c645a0a5a349cbeebbcafcc96fc1608cb5292cfe6507eb88"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/metrics-scorers-w9.json",
+      "bytes": 73788,
+      "sha256": "ffc8fa30f5461b980de0e91ce695881c6099536b9e6e0a5416885e2f5f56d5ce"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/records-cal-scorers-w11k.json",
+      "bytes": 466700,
+      "sha256": "b9ff964b07ff1a3c884fb44d8b7cc615ad27364f5503e5b1185838b8e410eada"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/records-cal-scorers-w51.json",
+      "bytes": 465774,
+      "sha256": "833d4cdeee9cdad79a90877e7a26a6508f756d3f48bf61999cb06ced91fb3b2e"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/records-cal-scorers-w9.json",
+      "bytes": 466367,
+      "sha256": "8c064091550ac9a1a808ef4fca772982dd0381e17ece2f881bdc14f465b6d22a"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/renderer-scorers-w11k.json",
+      "bytes": 529,
+      "sha256": "45694a3bc572bad54f6fdcd0b2a7f4a8a69238aae216d3b63a40c27f85879fbc"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/renderer-scorers-w51.json",
+      "bytes": 529,
+      "sha256": "c51e5f9dc57b40e26ab939933461ea8c3d48bffd3d31d59f6ab99fdcfaafb296"
+    },
+    {
+      "path": "artifacts/segmenter-wide-calibration/renderer-scorers-w9.json",
+      "bytes": 531,
+      "sha256": "05261a46791334206d285a7c468d5b4baad175794a20bbf8f8f6400ee54f2ece"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/checkpoint.pt",
+      "bytes": 122595,
+      "sha256": "137a35c5cdc96c171bb7b5f493fa23bdea394c200876d20976fa8c43fa80f152"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/example-H9_002/run.json",
+      "bytes": 1415,
+      "sha256": "f8a7104ece9a1e5ac77b1ee4b8766f064793adef21425f77f57a20724f2c7def"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/weights.safetensors",
+      "bytes": 24388,
+      "sha256": "cca897f69330d5b053a6d6d16cd34c3269c22b8179db95ba1cec57e06422367e"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/development-metrics.json",
+      "bytes": 11347,
+      "sha256": "cdaf6f9da8581d544fcc43da71cb9e2275309b606bf0381cec25a67e18f8131a"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/remote.sha256",
+      "bytes": 146673,
+      "sha256": "e28f5596d636df66b4de8654233936dffad9b10a1a91ef257a5163df6347148e"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/sacct.txt",
+      "bytes": 285,
+      "sha256": "3850314d502c7b54e78b3f93d07c58e43a94de100e804a5bff4c4482d5b58cfe"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/storage.json",
+      "bytes": 114,
+      "sha256": "fe82801cc8fc3f2e634af62b6dd2520c6bc398032b6ef1d83081ada1ed6a84dc"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/verified-training.json",
+      "bytes": 716,
+      "sha256": "a84b0d148a09fe9787aa966cc245d7e10274110b24bf7302ff0c5344309d5283"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69/verified.json",
+      "bytes": 1471,
+      "sha256": "36a267e2aba79d3fee0ba50c3edef9b6e22d744154f1e6aad7f554343195a344"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69-audit/failure-diagnostics.json",
+      "bytes": 67218,
+      "sha256": "268d50f5c1a50292c6e92114c7a588d426141f27380edc31062f1385461b6b57"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69-audit/split-audit.json",
+      "bytes": 5020,
+      "sha256": "c1303c75c2ced51cc063d4e3209c2549c0e348ff5b9f298b545de96ebaedd254"
+    },
+    {
+      "path": "artifacts/sunk-train-pilot-69-audit/training-targets.json",
+      "bytes": 13195,
+      "sha256": "e5fc00728c8242d90be6df6e4c81b5e8f0d3240a30e1df98ef673f9f1a057850"
+    },
+    {
+      "path": "artifacts/threshold-baseline-later-stage.json",
+      "bytes": 691,
+      "sha256": "adf369dbeb9f6b99a131dc7d67e61f3586cff8fe554e8684e5c303f5052217dd"
+    },
+    {
+      "path": "artifacts/world-model-148/inference-verified.json",
+      "bytes": 878,
+      "sha256": "36f1e58cb518fdadb00bcd3fdbc79a0d142f58ad2f7c82e960a4eba1bfe90907"
+    }
+  ],
+  "release": {
+    "tag": "report-inputs-f41a4a4055d2",
+    "asset_name": "omnimorphic-report-inputs.tar.gz",
+    "url": "https://github.com/d33bs/omnimorphic/releases/download/report-inputs-f41a4a4055d2/omnimorphic-report-inputs.tar.gz"
+  }
+}

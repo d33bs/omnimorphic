@@ -39,4 +39,19 @@ See [Trained observation model](world-model.md) for the saved weights and a runn
 - `segmenter-baseline-job90`: the U-Net baseline pilot on one B300 (4 min 41 s). Four provisional held-out frames, one per inferred embryo group. The reference-guided local oracle improved PQ on all four (group-weighted mean +0.157), with the strongest gains where the model found real nuclei (H4_015 0.375 → 0.678, T1_005 0.072 → 0.304) and only local repair where the unedited model found none (F30_006, F46_112). Read-back verification passed (`verified.json`, weights SHA-256 `7c2ebfec…`). Feasibility only: one frame per group, groups inferred from file metadata, and a weak segmenter can inflate apparent headroom.
 
 
-These are development-stage, engineering results, not held-out accuracy. See [`docs/data.md`](data.md) for the archive audit, [`docs/blastospim-split-and-failures.md`](blastospim-split-and-failures.md) for the split audit and scorer diagnostics, and [`docs/sunk.md`](sunk.md) for the SUNK runs. Regenerate `reports/summary.html` with `scripts/build_interim_summary.py` after changing the job 69 artifacts.
+These are development-stage, engineering results, not held-out accuracy. See [`docs/data.md`](data.md) for the archive audit, [`docs/blastospim-split-and-failures.md`](blastospim-split-and-failures.md) for the split audit and scorer diagnostics, and [`docs/sunk.md`](sunk.md) for the SUNK runs. Regenerate `reports/summary.html` with `scripts/build_interim_summary.py` after changing the job 69 artifacts. If you rebuild a page you intend to commit, rebuild it from a committed, clean tree (see the Pages section below) and commit that page.
+
+## Publish the reports on GitHub Pages
+
+`.github/workflows/publish-report.yml` rebuilds `reports/summary.html` on every push that changes `reports/` or the report scripts, checks it against the committed page, and deploys it at `https://d33bs.github.io/omnimorphic/`. The build inputs live in gitignored `artifacts/`, so the workflow pins them in a public release asset instead of storing them in Git.
+
+The pinned bundle lives in `scripts/report_inputs.json`: a tag, asset URL, byte count, archive checksum, and one checksum per input file. To repin after new runs land:
+
+1. Regenerate the pages you want to publish (including any new figures; the figure pipeline runs on a machine with the raw inputs, not in CI).
+2. Commit everything, then run the page's build once from that committed, clean tree, and commit the regenerated page. CI refuses a page whose provenance shows it was built from a dirty tree.
+3. Run `uv run --frozen python scripts/collect_report_inputs.py collect --archive artifacts/report-inputs/report-inputs.tar.gz`. It writes the archive and a manifest beside it.
+4. Copy the manifest's archive checksum, byte count, and file list into `scripts/report_inputs.json`, set a new `release.tag` and `release.url`, and commit that file.
+5. Create the release: `gh release create <tag> artifacts/report-inputs/report-inputs.tar.gz --title <tag> --notes "Pinned report inputs; see scripts/report_inputs.json"`. Publishing this asset is public data publication.
+6. Download the asset from its release URL and run `collect_report_inputs.py verify` against the committed manifest before pushing.
+
+One-time repository setup (Settings/API changes, not code): upload the pinned release asset, set Settings → Pages → Build and deployment → Source to "GitHub Actions", and check the `github-pages` environment rules (a selected-branches rule on `main` is enough). Until the Pages source is switched, `deploy-pages` cannot publish, so the first run will build and verify successfully but fail at deployment.
