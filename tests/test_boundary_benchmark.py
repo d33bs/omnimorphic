@@ -1,4 +1,5 @@
 import json
+import sys
 from types import MappingProxyType
 
 import numpy as np
@@ -70,6 +71,24 @@ def _manifest(tmp_path, baseline_radius=11, true_radius=8, brightness=0.8):
 
 def _run(path, **kwargs):
     return run_benchmark(path, Bundle(), engineering_only=True, **kwargs)
+
+
+def test_benchmark_imports_without_torch():
+    import subprocess
+
+    # A fresh interpreter that refuses to import torch mirrors the torch-free
+    # CI job: collection there failed exactly here, at benchmark's import.
+    code = (
+        "import sys, importlib.abc\n"
+        "class Blocker(importlib.abc.MetaPathFinder):\n"
+        "    def find_spec(self, name, path=None, target=None):\n"
+        "        if name == 'torch' or name.startswith('torch.'):\n"
+        "            raise ModuleNotFoundError('torch is blocked', name=name)\n"
+        "sys.meta_path.insert(0, Blocker())\n"
+        "import omnimorphic.benchmark\n"
+    )
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
 
 
 def test_boundary_method_is_absent_unless_requested(tmp_path):

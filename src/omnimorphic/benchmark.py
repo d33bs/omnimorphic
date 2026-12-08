@@ -8,6 +8,7 @@ import time
 from collections import defaultdict
 from collections.abc import Callable
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
@@ -21,7 +22,9 @@ from .calibrate import (
 )
 from .candidates import generate_candidates
 from .data import load_manifest, prepare_image
-from .learning import LearnedBundle
+
+if TYPE_CHECKING:
+    from .learning import LearnedBundle
 from .metrics import instance_metrics, morphology
 from .refine import (
     BOUNDARY_HALO,
