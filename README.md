@@ -37,7 +37,7 @@ uv run --locked --extra learning omnimorphic evaluate --manifest splits.json \
   --weights runs/pilot.safetensors --output runs/pilot-metrics.json
 ```
 
-The smoke weights only test training, serialization, and inference. No scientifically validated weights are shipped. The trained single-channel prototype is on [Hugging Face](https://huggingface.co/d33bs/omnimorphic) with its [model card](docs/model-card.md); better image prediction has not been shown to improve segmentation. See the [model card](docs/model-card.md), [data notes](docs/data.md), [HTML reports](docs/reports.md), [output contract](docs/artifacts.md), and [SUNK runbook](docs/sunk.md). The research plan is [Omnimorphic-PLAN.md](Omnimorphic-PLAN.md).
+The smoke weights only test training, serialization, and inference. No scientifically validated weights are shipped. The trained single-channel prototype is on [Hugging Face](https://huggingface.co/d33bs/omnimorphic) with its [model card](docs/model-card.md); better image prediction has not been shown to improve segmentation. See the [model card](docs/model-card.md), [data notes](docs/data.md), [HTML reports](docs/reports.md), [output contract](docs/artifacts.md), and [SUNK runbook](docs/sunk.md).
 
 ## Development
 

@@ -64,7 +64,7 @@ def git_state() -> str:
 
 
 def progress_section(artifacts: Path, training: dict, native: dict) -> str:
-    """Status of each release-checklist item in Omnimorphic-PLAN.md, from evidence on disk."""
+    """Status of each release-checklist item, from evidence on disk."""
     need = [
         "weights.safetensors",
         "checkpoint.pt",
@@ -150,9 +150,9 @@ def progress_section(artifacts: Path, training: dict, native: dict) -> str:
         for item, state, note in rows
     )
     return (
-        "<section><h2>Progress against the plan</h2>"
-        "<p>Release checklist from <code>Omnimorphic-PLAN.md</code>, section 10. Status is "
-        "judged from files on disk and cluster records, not from memory.</p>"
+        "<section><h2>Progress against the release checklist</h2>"
+        "<p>Status is judged from files on disk and cluster records, not from "
+        "memory.</p>"
         "<table class='plan'><thead><tr><th>Item</th><th>Status</th><th>Evidence and gaps</th>"
         f"</tr></thead><tbody>{body}</tbody></table></section>"
     )
