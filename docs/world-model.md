@@ -4,7 +4,7 @@ Omnimorphic has a trained prototype for one fluorescence channel. It predicts wh
 
 ## Weights and evidence
 
-CoreWeave job 148 trained the renderer and both scorers for 2,000 steps each on nine annotated BlastoSPIM volumes. The checksum-verified local copy is `artifacts/world-model-148/scorers.safetensors`. The same directory holds the training receipt, checksum, and a real-crop example. These artifacts are local and are not in Git.
+CoreWeave job 148 trained the renderer and both scorers for 2,000 steps each on nine annotated BlastoSPIM volumes. The weights are published at [d33bs/omnimorphic on Hugging Face](https://huggingface.co/d33bs/omnimorphic) with the training receipt, validation-fitted calibrations, and checksums. The checksum-verified local copy is `artifacts/world-model-148/scorers.safetensors`. The same directory holds the training receipt, checksum, and a real-crop example. These artifacts are local and are not in Git.
 
 On three validation frames, mean absolute error fell from 0.163 with the analytic renderer to 0.134 with the learned renderer. Better image prediction did not establish better segmentation. On six evaluation frames, the predictive scorer (E4) reached 0.324 mean panoptic quality, compared with 0.309 without edits. The paired 95% bootstrap interval for the difference was −0.012 to +0.039. The embryo groups are provisional, so these are engineering results, not independent accuracy estimates.
 
