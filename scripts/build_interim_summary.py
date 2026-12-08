@@ -1548,6 +1548,32 @@ def world_model_section(
 <div class="consistency-table">{results}</div><p class="muted">Image and annotation source for the bottom row: <a href="https://bbbc.broadinstitute.org/BBBC050">BBBC050 v2</a>, Akira Funahashi, CC BY 3.0. The panels show derived views.</p></section>"""
 
 
+METHOD_KEY = (
+    "E0 keeps the baseline.",
+    "E1 scores edits with a fixed rule.",
+    "E2 scores edits with a direct scorer that sees only the mask.",
+    "E3 scores edits by how well a rendered image explains the real image.",
+    "E4 predicts the image first, then ranks the edits.",
+    "E5 picks the best edit with the reference labels; an upper bound, not a method.",
+    "E6 scores the whole patch like E3, with the learned renderer.",
+    "E7 scores only the edited area with the analytic renderer.",
+    "E8 scores only the edited area with the learned renderer.",
+    "E9 adds boundary moves (trim and extend) to E3's scoring.",
+)
+
+
+def method_key_section() -> str:
+    """One line per method label, so the E# names stay defined in one place."""
+    items = "".join(
+        f"<li><b>{name.split(' ', 1)[0]}</b> — {name.split(' ', 1)[1]}</li>"
+        for name in METHOD_KEY
+    )
+    return (
+        '<details class="method-key"><summary>What the method labels (E0 to E9) mean</summary>'
+        f"<ul>{items}</ul></details>"
+    )
+
+
 def report_link(slug: str) -> str:
     """URL of a run report in the repository; the Pages page links elsewhere."""
     return f"https://github.com/d33bs/omnimorphic/tree/main/reports/{slug}/report.html"
@@ -1688,6 +1714,7 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
         runs,
         calibration_records,
     )
+    method_key = method_key_section()
     part2_gain = load(
         artifacts.parent / "segmenter-baseline-job90" / "pilot" / "metrics.json"
     )["mean_oracle_gain"]
@@ -1720,7 +1747,8 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <h1>Omnimorphic: main summary</h1>
 <p class="muted"><a href="https://github.com/d33bs/omnimorphic">Source on GitHub</a> · <a href="https://huggingface.co/d33bs/omnimorphic">Trained weights on Hugging Face</a></p></header>
 <section><h2>Where things stand</h2>
-{story_html}</section>
+{story_html}
+{method_key}</section>
 {figure_html}
 {world_model_html}
 <section class="warn"><h2>Read this first</h2><ul>
