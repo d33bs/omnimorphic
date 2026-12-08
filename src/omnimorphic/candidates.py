@@ -22,12 +22,13 @@ class Region:
 
 
 def _roi(
-    points: np.ndarray, shape: tuple[int, ...], halo: int = 2
+    points: np.ndarray, shape: tuple[int, ...], halo: int | tuple[int, int, int] = 2
 ) -> tuple[slice, slice, slice]:
+    halos = (halo,) * 3 if isinstance(halo, int) else tuple(halo)
     return tuple(
         slice(
-            max(0, int(points[:, axis].min()) - halo),
-            min(shape[axis], int(points[:, axis].max()) + halo + 1),
+            max(0, int(points[:, axis].min()) - halos[axis]),
+            min(shape[axis], int(points[:, axis].max()) + halos[axis] + 1),
         )
         for axis in range(3)
     )
@@ -38,8 +39,17 @@ def generate_candidates(
     spacing: tuple[float, float, float],
     *,
     max_roi_voxels: int = 8_000_000,
+    halo: int | tuple[int, int, int] = 2,
+    boundary_offsets_um: tuple[float, ...] = (),
 ) -> tuple[Region, ...]:
-    """Propose local edits; omit regions whose halo ROI exceeds max_roi_voxels."""
+    """Propose local edits; omit regions whose halo ROI exceeds max_roi_voxels.
+
+    ``halo`` is the margin around each object, in voxels, per axis. When
+    ``boundary_offsets_um`` is given, each object also gets a ``trim`` and an
+    ``extend`` candidate per distance, which move the whole boundary by that many
+    micrometers (not voxels). Trims only remove voxels; extensions only take
+    background, never another object's voxels.
+    """
     labels = np.asarray(labels, dtype=np.uint32)
     if max_roi_voxels < 1:
         raise ValueError("max_roi_voxels must be positive")
@@ -64,7 +74,7 @@ def generate_candidates(
         corners = np.array(
             [corner for label_id in label_ids for corner in bounds[label_id]]
         )
-        return _roi(corners, labels.shape)
+        return _roi(corners, labels.shape, halo)
 
     def fits(roi: tuple[slice, slice, slice]) -> bool:
         return int(np.prod([part.stop - part.start for part in roi])) <= max_roi_voxels
@@ -155,5 +165,29 @@ def generate_candidates(
                     ),
                 )
             )
+        if boundary_offsets_um:
+            signed = distance - ndi.distance_transform_edt(~mask, sampling=spacing)
+            keep_mask = mask
+            seen: set[tuple[str, bytes]] = set()
+            for offset in sorted(set(boundary_offsets_um)):
+                if offset <= 0:
+                    raise ValueError("boundary offsets must be positive distances")
+                for action, moved in (
+                    ("trim", signed >= offset),
+                    ("extend", (signed >= -offset) & ((local == 0) | mask)),
+                ):
+                    if not moved.any() or np.array_equal(moved, keep_mask):
+                        continue
+                    # Offsets that move the same voxels would tie and force an abstain.
+                    key = (action, moved.tobytes())
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    edited = local.copy()
+                    edited[mask] = 0
+                    edited[moved] = label_id
+                    candidates.append(
+                        Candidate(f"r{label_id}:{action}-{offset}", action, edited)
+                    )
         regions.append(Region(f"r{label_id}", roi, tuple(candidates)))
     return tuple(regions)

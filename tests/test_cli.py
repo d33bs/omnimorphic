@@ -98,6 +98,51 @@ def test_train_evaluate_segment_cli_tiny(monkeypatch, tmp_path):
     records = json.loads(records_path.read_text())
     assert records and {r["split"] for r in records} == {"validation", "test"}
     assert records[0]["candidates"][0]["action"] == "keep"
+    boundary = tmp_path / "boundary.json"
+    boundary_records = tmp_path / "boundary-records.json"
+    trigger(
+        [
+            "evaluate",
+            "--manifest",
+            str(manifest),
+            "--weights",
+            str(weights),
+            "--engineering-only",
+            "--boundary-offsets",
+            "--boundary-diagnostics",
+            str(boundary_records),
+            "--output",
+            str(boundary),
+        ]
+    )
+    with_boundary = json.loads(boundary.read_text())
+    assert "E9" in with_boundary["test"]["methods"]
+    for method in (f"E{i}" for i in range(9)):
+        assert (
+            with_boundary["test"]["methods"][method]["images"]
+            == metrics["test"]["methods"][method]["images"]
+        )
+    assert json.loads(boundary_records.read_text())
+    replay = tmp_path / "frozen-report.json"
+    trigger(
+        [
+            "evaluate",
+            "--manifest",
+            str(manifest),
+            "--weights",
+            str(weights),
+            "--engineering-only",
+            "--boundary-offsets",
+            "--frozen-calibration",
+            str(boundary),
+            "--output",
+            str(replay),
+        ]
+    )
+    frozen_metrics = json.loads(replay.read_text())
+    assert frozen_metrics["validation"] is None
+    assert frozen_metrics["test"] == with_boundary["test"]
+    assert frozen_metrics["settings"] == with_boundary["settings"]
     output = tmp_path / "segment"
     trigger(
         [

@@ -21,7 +21,13 @@ from .candidates import generate_candidates
 from .data import array_checksum, prepare_image, prepare_labels
 from .io import HYPOTHESES, LINEAGE, OBJECTS, SENSITIVITY, Result
 from .metrics import morphology
-from .refine import local_evidence, select_candidates
+from .refine import (
+    BOUNDARY_HALO,
+    BOUNDARY_OFFSETS_UM,
+    boundary_evidence,
+    local_evidence,
+    select_candidates,
+)
 from .render import AnalyticRenderer
 
 if TYPE_CHECKING:
@@ -180,7 +186,14 @@ def _collect(image_id, regions, selection, scores, residuals, spacing):
 # the image where it edits, with the analytic and the learned renderer.
 LOCAL_METHODS = ("analytic-local", "observation")
 LEARNED_METHODS = ("direct", "predictive", "observation")
-METHODS = ("analytic", "analytic-local", "direct", "predictive", "observation")
+METHODS = (
+    "analytic",
+    "analytic-local",
+    "direct",
+    "predictive",
+    "observation",
+    "boundary",
+)
 
 
 class Omnimorphic:
@@ -211,6 +224,7 @@ class Omnimorphic:
         self.renderer = renderer or AnalyticRenderer()
         self.bundle = bundle
         self.weights_checksum = None
+        self.calibration_checksum: str | None = None
 
     @classmethod
     def from_pretrained(cls, path, *, device="cpu", method="predictive", **options):
@@ -237,6 +251,8 @@ class Omnimorphic:
         include_evidence=False,
     ):
         """Predict one volume and retain all local alternatives and their scores."""
+        if self.method == "boundary" and voxel_size_um is None:
+            raise ValueError("Boundary edits need voxel sizes in micrometers")
         start = time.perf_counter()
         original, normalized, spacing, norm = prepare_image(
             image, axes=axes, voxel_size_um=voxel_size_um
@@ -256,9 +272,24 @@ class Omnimorphic:
             if initial_labels is None
             else prepare_labels(initial_labels, original.shape)
         )
-        regions = generate_candidates(baseline, spacing)
+        boundary = self.method == "boundary"
+        regions = (
+            generate_candidates(
+                baseline,
+                spacing,
+                halo=BOUNDARY_HALO,
+                boundary_offsets_um=BOUNDARY_OFFSETS_UM,
+            )
+            if boundary
+            else generate_candidates(baseline, spacing)
+        )
         scores, residuals, evidence = self._score(
-            regions, normalized, spacing, include_evidence
+            regions,
+            normalized,
+            spacing,
+            include_evidence,
+            unclipped=original if boundary else None,
+            intensity_range=float(norm["high"] - norm["low"]) or 1.0,
         )
         selection = select_candidates(
             baseline,
@@ -319,6 +350,23 @@ class Omnimorphic:
                 "ambiguity_margin": self.ambiguity_margin,
                 "action_bias": dict(self.action_bias),
                 "passes": 1,
+                **(
+                    {
+                        "analytic_renderer": {
+                            "foreground": self.renderer.foreground,
+                            "background": self.renderer.background,
+                            "sigma_um": self.renderer.sigma_um,
+                            **(
+                                {"fit_split": "train"}
+                                if self.calibration_checksum
+                                else {}
+                            ),
+                        },
+                        "calibration_sha256": self.calibration_checksum,
+                    }
+                    if boundary
+                    else {}
+                ),
             },
             "seed": None,
             "normalization": norm,
@@ -344,7 +392,16 @@ class Omnimorphic:
             provenance,
         )
 
-    def _score(self, regions, image, spacing, include_evidence):
+    def _score(
+        self,
+        regions,
+        image,
+        spacing,
+        include_evidence,
+        *,
+        unclipped=None,
+        intensity_range=1.0,
+    ):
         scores, residuals, evidence = {}, {}, {}
         render = (
             self.bundle.render
@@ -354,7 +411,20 @@ class Omnimorphic:
         for region in regions:
             observed = image[region.roi]
             keys = _titles(region.candidates)
-            if self.method in LOCAL_METHODS:
+            if self.method == "boundary":
+                scores.update(
+                    boundary_evidence(
+                        region,
+                        observed,
+                        spacing,
+                        self.renderer,
+                        unclipped=None
+                        if unclipped is None
+                        else np.asarray(unclipped[region.roi], dtype=np.float32),
+                        intensity_range=intensity_range,
+                    )
+                )
+            elif self.method in LOCAL_METHODS:
                 gains = local_evidence(
                     region, observed, lambda labels: render(labels, spacing)
                 )
@@ -371,7 +441,7 @@ class Omnimorphic:
                         if val is not None
                     )
             if (
-                self.method == "analytic"
+                self.method in ("analytic", "boundary")
                 or self.method in LOCAL_METHODS
                 or include_evidence
             ):
@@ -381,7 +451,7 @@ class Omnimorphic:
                     if self.method == "analytic":
                         residuals[key] = float(np.abs(residual).mean(dtype=np.float64))
                         scores[key] = -residuals[key]
-                    elif self.method in LOCAL_METHODS:
+                    elif self.method == "boundary" or self.method in LOCAL_METHODS:
                         residuals[key] = float(np.abs(residual).mean(dtype=np.float64))
                     if include_evidence:
                         evidence[key] = (

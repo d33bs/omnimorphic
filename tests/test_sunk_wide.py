@@ -16,6 +16,7 @@ SCRIPT_ARGS = {
     "diagnose": 7,
     "calibrate": 5,
     "validation3": 6,
+    "boundary": 5,
 }
 
 
@@ -242,3 +243,18 @@ def test_launcher_accepts_a_job_script_name_with_a_digit(tmp_path):
     )
     assert result.returncode == 0, result.stderr[-200:]
     assert "sunk-wide-validation3.sh" in log.read_text()
+
+
+def test_boundary_script_runs_one_calibrated_benchmark_with_boundary_moves():
+    text = (ROOT / "scripts" / "sunk-wide-boundary.sh").read_text()
+    assert "--calibrate-actions" in text and "--boundary-offsets" in text
+    assert "--boundary-diagnostics" in text and "--diagnostics" in text
+    assert "metrics-boundary-$label.json" in text
+    assert "^[a-z0-9-]+$" in text
+    assert "sha256sum -c payload.sha256" in text
+    assert "outputs.sha256" in text
+
+
+def test_boundary_script_takes_a_single_label_and_weights_pair():
+    text = (ROOT / "scripts" / "sunk-wide-boundary.sh").read_text()
+    assert "[[ $# -eq 5 ]]" in text

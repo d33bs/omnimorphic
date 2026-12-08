@@ -1,5 +1,6 @@
 """Local analytic scoring and conflict-aware edit selection."""
 
+import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
@@ -8,6 +9,14 @@ from scipy import ndimage as ndi
 
 from .candidates import Region
 from .render import AnalyticRenderer
+
+# Boundary moves are sized in micrometers, against an image blur of about one
+# micrometer. The margin keeps three blur widths of context around the largest move.
+BOUNDARY_OFFSETS_UM = (0.5, 1.0, 1.5, 2.0)
+BOUNDARY_HALO = (2, 24, 24)
+# An object whose brightness differs from its surroundings by less than this
+# fraction of the image's 1st-to-99th percentile range gives no usable edge.
+MIN_CONTRAST = 0.02
 
 
 @dataclass
@@ -62,6 +71,75 @@ def local_evidence(
         scores[candidate.hypothesis_id] = float(
             (keep_residual[zone] - residual[zone]).mean()
         )
+    return scores
+
+
+def boundary_evidence(
+    region: Region,
+    observed: np.ndarray,
+    spacing: tuple[float, float, float],
+    renderer: AnalyticRenderer | None = None,
+    *,
+    unclipped: np.ndarray | None = None,
+    intensity_range: float = 1.0,
+) -> dict[str, float]:
+    """Whole-patch evidence for every edit, plus a brightness-free test of boundary moves.
+
+    Every candidate except ``trim`` and ``extend`` gets the same score as
+    ``refine_region``, so deletes and the other edits are judged exactly as before.
+    A boundary move is judged on an image rescaled so that this object's own
+    interior reads 1 and the nearby background reads 0. Its score is the keep
+    option's score plus how much less the rescaled image disagrees with the
+    render when the boundary is moved. Objects differ in brightness, so a single
+    global brightness would otherwise count dimness as a boundary error.
+
+    ``observed`` is the image the renderer was fitted to, which is usually clipped
+    at a percentile. Clipping flattens bright objects and moves their apparent
+    edge outward, so boundary moves are judged on ``unclipped`` when it is given.
+    ``intensity_range`` is the span that ``MIN_CONTRAST`` is a fraction of, in the
+    units of whichever image is used for the boundary test.
+    """
+    renderer = renderer or AnalyticRenderer()
+    scores, _ = refine_region(region, observed, spacing, renderer)
+    keep = region.candidates[0]
+    moves = [c for c in region.candidates if c.action in ("trim", "extend")]
+    label = re.fullmatch(r"r(\d+)", region.region_id)
+    if not moves or label is None:
+        return scores
+    edge_image = observed if unclipped is None else unclipped
+    mask = keep.labels == int(label.group(1))
+    signed = ndi.distance_transform_edt(mask, sampling=spacing) - (
+        ndi.distance_transform_edt(~mask, sampling=spacing)
+    )
+    background = keep.labels == 0
+    inner = mask & (signed >= 2.0)
+    ring = background & (signed <= -3.0) & (signed >= -6.0)
+    if inner.sum() < 50 or ring.sum() < 50:
+        inner = mask & (signed >= 1.0)
+        ring = background & (signed <= -2.0)
+    if not inner.any() or not ring.any():
+        gaps = dict.fromkeys((c.hypothesis_id for c in moves), 0.0)
+    else:
+        foreground = float(edge_image[inner].mean())
+        floor = float(np.median(edge_image[ring]))
+        if foreground - floor < MIN_CONTRAST * intensity_range:
+            gaps = dict.fromkeys((c.hypothesis_id for c in moves), 0.0)
+        else:
+            scaled = np.clip((edge_image - floor) / (foreground - floor), 0, 1.5)
+            unit = AnalyticRenderer(
+                sigma_um=renderer.sigma_um,
+                foreground=1.0,
+                background=0.0,
+                interface_attenuation=renderer.interface_attenuation,
+            )
+
+            def residual(labels: np.ndarray) -> float:
+                return float(np.mean(np.abs(unit(labels, spacing) - scaled)))
+
+            before = residual(keep.labels)
+            gaps = {c.hypothesis_id: before - residual(c.labels) for c in moves}
+    for identifier, gap in gaps.items():
+        scores[identifier] = scores[keep.hypothesis_id] + gap
     return scores
 
 

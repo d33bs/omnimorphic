@@ -10,19 +10,35 @@ from pathlib import Path
 from . import Omnimorphic
 from .baseline import watershed_labels
 from .data import load_manifest, prepare_image, read_volume
+from .model import METHODS
 
 
 def _segment(args):
     options = {}
+    boundary = args.method == "boundary"
+    if boundary and (args.weights or args.device != "cpu"):
+        raise ValueError("Boundary scoring runs on CPU without learned weights")
+    if boundary and args.calibration is None:
+        raise ValueError(
+            "Boundary scoring needs an E9 benchmark report via --calibration"
+        )
     for name in ("threshold", "ambiguity_margin"):
         if getattr(args, name) is not None:
             options[name] = getattr(args, name)
     if args.calibration is not None:
-        from .calibrate import load_calibration
+        from .calibrate import load_calibration, load_fitted_renderer
 
         if options:
             raise ValueError("--calibration already sets the threshold and margin")
-        options = load_calibration(args.calibration, args.calibration_method)
+        method = args.calibration_method
+        if boundary and method not in (None, "E9"):
+            raise ValueError("Boundary scoring requires E9 calibration")
+        options = load_calibration(args.calibration, "E9" if boundary else method)
+        if boundary:
+            document = json.loads(args.calibration.read_text())
+            if not isinstance(document, dict) or "settings" not in document:
+                raise ValueError("Boundary scoring needs an E9 benchmark report")
+            options["renderer"] = load_fitted_renderer(document)
     elif args.calibration_method is not None:
         raise ValueError("--calibration-method needs --calibration")
     if args.weights:
@@ -34,6 +50,11 @@ def _segment(args):
         )
     else:
         model = Omnimorphic(method=args.method or "analytic", **options)
+    if boundary and args.calibration is not None:
+        with args.calibration.open("rb") as stream:
+            model.calibration_checksum = hashlib.file_digest(
+                stream, "sha256"
+            ).hexdigest()
     if args.device != "cpu" and model.method in ("analytic", "analytic-local"):
         raise ValueError(
             "Analytic segmentation runs on CPU; use learned weights for CUDA"
@@ -132,6 +153,11 @@ def _evaluate(args):
     bundle = LearnedBundle.load(args.weights, device=args.device)
     started = time.perf_counter()
     records = [] if args.diagnostics is not None else None
+    if args.boundary_diagnostics is not None and not args.boundary_offsets:
+        raise ValueError("--boundary-diagnostics needs --boundary-offsets")
+    if args.boundary_diagnostics is not None and args.boundary_diagnostics.exists():
+        raise FileExistsError(args.boundary_diagnostics)
+    boundary_records = [] if args.boundary_diagnostics is not None else None
 
     def progress(message: str) -> None:
         elapsed = time.perf_counter() - started
@@ -145,6 +171,9 @@ def _evaluate(args):
         progress=progress,
         diagnostics=records,
         calibrate_actions=args.calibrate_actions,
+        boundary_offsets=args.boundary_offsets,
+        boundary_diagnostics=boundary_records,
+        frozen_calibration=args.frozen_calibration,
     )
     with args.output.open("x") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
@@ -152,6 +181,10 @@ def _evaluate(args):
     if records is not None:
         with args.diagnostics.open("x") as stream:
             json.dump(records, stream, allow_nan=False)
+            stream.write("\n")
+    if boundary_records is not None:
+        with args.boundary_diagnostics.open("x") as stream:
+            json.dump(boundary_records, stream, allow_nan=False)
             stream.write("\n")
     return args.output
 
@@ -210,7 +243,7 @@ def _parser():
     segment.add_argument("--weights", type=Path)
     segment.add_argument(
         "--method",
-        choices=("analytic", "analytic-local", "direct", "predictive", "observation"),
+        choices=METHODS,
     )
     segment.add_argument(
         "--calibration",
@@ -264,10 +297,26 @@ def _parser():
         type=Path,
         help="also write one record per region: candidates, truth, scores, decisions",
     )
-    evaluate.add_argument(
+    calibration = evaluate.add_mutually_exclusive_group()
+    calibration.add_argument(
         "--calibrate-actions",
         action="store_true",
         help="fit one score offset per action type on validation frames only",
+    )
+    calibration.add_argument(
+        "--frozen-calibration",
+        type=Path,
+        help="reuse renderer and settings from a benchmark report; score test only",
+    )
+    evaluate.add_argument(
+        "--boundary-offsets",
+        action="store_true",
+        help="also score E9: edits plus trim and extend moves of the boundary",
+    )
+    evaluate.add_argument(
+        "--boundary-diagnostics",
+        type=Path,
+        help="write E9's per-candidate records (needs --boundary-offsets)",
     )
     evaluate.set_defaults(run=_evaluate)
     check = commands.add_parser(

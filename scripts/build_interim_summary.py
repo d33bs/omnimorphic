@@ -41,6 +41,8 @@ TABLE_CSS = (
     ".controls button{background:#223541;color:#e5ecec;border:1px solid #334551;"
     "border-radius:6px;padding:.3rem .7rem;cursor:pointer}"
     ".controls button:hover{border-color:#9ee5da}.figs figcaption{font-size:.9rem;color:#afc1c5;margin-top:.3rem}"
+    ".world-model-example{margin:1rem 0}.world-model-example img{width:100%;height:auto}"
+    ".world-model-example figcaption{color:#afc1c5;margin-top:.5rem}"
     ".legend ul{list-style:none;padding:0;margin:0}"
     ".sw{display:inline-block;width:1rem;height:1rem;border-radius:3px;margin-right:.5rem;"
     "vertical-align:-.15rem}"
@@ -92,9 +94,9 @@ def progress_section(artifacts: Path, training: dict, native: dict) -> str:
         (
             "Inference weights, config, preprocessing, checksum, model card",
             "partial",
-            f"Engineering weights from job 69 (SHA-256 {sha[:12]}...), a training receipt, "
-            "normalization recorded in the weight file, and a model card. Not done: no weights "
-            "trained long enough to validate, and the model card has no measured performance.",
+            f"Job 69 engineering weights (SHA-256 {sha[:12]}...) and a training receipt. "
+            "Job 148 produced the trained single-channel prototype and a verified real-image example. "
+            "Neither bundle has an independent segmentation gain.",
         ),
         (
             "End-to-end example: image to segmentation, alternatives, evidence",
@@ -1512,6 +1514,50 @@ def figure_section(figures: Path) -> str:
     )
 
 
+def world_model_section(
+    model: dict,
+    reconstruction: dict,
+    development: dict,
+    external: dict,
+    example: dict,
+    figure: Path,
+) -> str:
+    """Separate learned image prediction from the analytic transfer result."""
+    dev = development["test"]["methods"]
+    learned_low, learned_high = development["test"]["paired"]["E4_minus_E0"][
+        "bootstrap_95_ci"
+    ]
+    val = reconstruction["validation"]
+    transfer = external["paired_E9_minus_E3"]
+    low, high = transfer["bootstrap_95_ci"]
+    frames = external["rows"]
+    empty = sum(
+        r["methods"]["E9"]["tp"] + r["methods"]["E9"]["fp"] == 0 for r in frames
+    )
+    methods = ("E0", "E3", "E9")
+    rows = [
+        [
+            r["image_id"],
+            *(pq(r["methods"][m]["pq"]) for m in methods),
+            str(r["E9_accepted_actions"].get("delete", 0)),
+        ]
+        for r in frames
+    ]
+    rows.append(["Mean", *(pq(external["mean_pq"][m]) for m in methods), ""])
+    results = table(
+        ["Frame", "No edits (E0)", "Analytic (E3)", "Boundary (E9)", "E9 deletes"], rows
+    )
+    image = base64.b64encode(figure.read_bytes()).decode()
+    return f"""<section id="world-model"><h2>World-model prototype: trained, but not a proven improvement</h2>
+<p>Job {model["training_job"]} trained the image predictor for {model["renderer_steps"]:,} steps. It predicts a single fluorescence channel from a proposed nucleus mask. It does not predict a second channel or changes over time.</p>
+<p>On the validation crops, mean absolute image error was {pq(val["learned_l1"])} with the learned predictor and {pq(val["analytic_l1"])} with the fixed analytic predictor. Lower image error did not establish better segmentation. Panoptic quality (PQ) measures how well masks find and outline nuclei, with higher scores better. The learned scorer (E4) reached {pq(dev["E4"]["pq"])} versus {pq(dev["E0"]["pq"])} with no edits. The paired 95% interval for the difference was {learned_low:+.3f} to {learned_high:+.3f}.</p>
+<figure class="world-model-example"><img src="data:image/png;base64,{image}" alt="Matched image slices showing observed and predicted fluorescence, followed by a separate transfer failure: the starting outlines and E3 retain nuclei, while E9 leaves an empty mask.">
+<figcaption>Top: {html.escape(model["frame"])} crop, slice {example["slice_z"]} in the candidate patch. The accepted proposal <code>{html.escape(example["hypothesis"])}</code> removes the outlined starting object. The images come from a saved learned-model run, not an independent accuracy test. Bottom: BBBC050 <code>{html.escape(example.get("external_frame", "Emb2_t251"))}</code>, an example of the separate E9 transfer failure. The outlines mark this slice. Scores below use the full stack.</figcaption></figure>
+<h3>The boundary improvement did not transfer</h3>
+<p>E9 is a separate analytic method, not the learned predictor. On the exploratory BlastoSPIM frames it reached {pq(dev["E9"]["pq"])}, versus {pq(dev["E3"]["pq"])} for E3. On the frozen BBBC050 test it lost on {transfer["worse"]} of {len(frames)} embryos and left {empty} masks empty. The paired mean difference was {transfer["mean"]:+.3f} PQ (95% bootstrap interval {low:+.3f} to {high:+.3f}). This comparison does not isolate the effect of the boundary edits.</p>
+<div class="consistency-table">{results}</div><p class="muted">Image and annotation source for the bottom row: <a href="https://bbbc.broadinstitute.org/BBBC050">BBBC050 v2</a>, Akira Funahashi, CC BY 3.0. The panels show derived views.</p></section>"""
+
+
 def build(artifacts: Path, audit: Path, output: Path) -> None:
     dev = load(artifacts / "development-metrics.json")
     training = load(artifacts / "verified-training.json")
@@ -1625,6 +1671,17 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
         "w11k": load(artifacts.parent / "segmenter-wide-169" / "scorer-metrics.json"),
     }
     part3_html = calibration_section(runs, calibration_records, scorer_runs)
+    model_figure = output.parent / "figures" / "world-model-example.png"
+    world_model_html = world_model_section(
+        load(artifacts.parent / "world-model-148" / "inference-verified.json"),
+        runs["w9"]["renderer"],
+        load(
+            artifacts.parent / "segmenter-wide-183" / "metrics-boundary-scorers-w9.json"
+        ),
+        load(artifacts.parent / "boundary-bbbc050" / "results-frozen.json"),
+        load(model_figure.with_suffix(".json")),
+        model_figure,
+    )
     story_html = story_so_far(
         load(artifacts.parent / "segmenter-scorers-138" / "scorer-metrics.json"),
         scorer_runs["w9"],
@@ -1664,23 +1721,25 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnimorphic interim summary</title><style>{_STYLE}{TABLE_CSS}</style></head><body><main>
-<header><p class="muted">Interim, generated {generated} from saved run artifacts (SUNK jobs {html.escape(training["job_id"])} to 181) and the Part 1 CPU check</p>
+<header><p class="muted">Interim, generated {generated} from saved run artifacts (SUNK jobs {html.escape(training["job_id"])} to 183), the Part 1 CPU check, and the BBBC050 transfer test</p>
 <h1>Omnimorphic: interim results</h1></header>
 <section><h2>In plain English</h2>
+<p>The single-channel world-model prototype is trained and runs. Better fluorescence predictions did not establish better segmentation. The separate boundary-aware method improved the exploratory benchmark but failed the independent transfer test. See the <a href="#world-model">worked example and transfer results</a>.</p>
 {story_html}
 <h3>Earlier work</h3>
 <p>Part 1, the first development check: the pipeline runs end to end on the GPU, but the briefly trained scorers did not improve the threshold baseline. One deleted correct nuclei, and the other made no changes. The baseline found all {n_reference} nuclei in each of the two development images. On three denser training frames it missed most nuclei, which these local edits cannot recover.</p>
 <p>The <a href="#image-consistency">Part 1 CPU check</a> ranked edits by how closely their rendered shapes matched the image. Only grow passed the pooled local rule, but random grow also passed that rule in expectation. This does not show that applying edits improves a whole volume.</p>
 <p>Part 2, with a U-Net we trained: {part2_headline_html}</p></section>
 <section class="warn"><h2>Read this first</h2><ul>
-<li>This is an engineering pilot. Nothing here is held-out accuracy. The two evaluation frames were also among the three frames used to tune the baseline threshold.</li>
-<li>"validation" and "test" below are role labels I gave to two development frames (n = 1 image each). They are not the publisher's splits. No publisher validation or test image was opened.</li>
+<li>The BlastoSPIM results in Parts 1 to 3 and job 183 are engineering results, not embryo-held-out accuracy. The BBBC050 transfer test uses a separate dataset.</li>
+<li>The original two development frames also helped tune the baseline threshold. The labels "validation" and "test" in Part 1 refer to local roles, not to the publisher's splits. No BlastoSPIM publisher validation or test image was opened.</li>
 <li>Part 1 has no confidence intervals for the learned-scorer comparison: one image per role, one seed, and the bootstrap is undefined at n = 1, so its differences are descriptive. Parts 2 and 3 use paired bootstrap intervals over six test frames, which is rough.</li>
 <li>Part 3 is exploratory. After the diagnostic run showed where the evidence works, I chose the calibration approach while having seen per-action ranking on the same six test frames. Calibration itself uses validation frames only, with a rule fixed beforehand, but no Part 3 test number is a clean held-out result, and the embryo groups behind the test frames are provisional.</li>
 <li>Part 1 counts local regions on development and training-archive frames, not independent embryos. Its threshold baseline was tuned on the development frames. It does not measure whole-volume gains.</li>
 <li>The job {html.escape(training["job_id"])} learned models are essentially untrained: {training["optimizer_steps"]["renderer"]} steps per stage, width {training["receipt"]["width"]}, on {training["receipt"]["train_volumes"]} volumes. The Part 2 scorers were trained longer (up to 11,000 steps, up to 51 volumes); see Part 2.</li>
 <li>The two development frames are 8-cell embryos, the easiest stage, so the starting outline has almost nothing to fix. On three later-stage training frames ({hard_ref} reference nuclei) the same threshold outline scores PQ {hard_pq} and misses {hard_miss} nuclei. Local edits cannot add a missing nucleus. The published segmenter in the paper reports F1 above 95% at these stages, so the development comparison did not test refinement where a real segmenter would leave errors; Part 2 below does, using a U-Net we trained.</li>
 </ul></section>
+{world_model_html}
 {figure_html}
 {progress_table}
 <section><h2>What works</h2><ul>
@@ -1710,14 +1769,14 @@ def build(artifacts: Path, audit: Path, output: Path) -> None:
 <li>The embryo-level split is unresolved. The paper reports 31 embryos across 573 images in 55 public series keys, and the public archives split frames of one acquisition across train, validation and test. The publisher's own split is image-level.</li>
 <li>Two public-metadata groups match the paper's sequence lengths of 89 and 100 frames: {", ".join(f"{c['frames']} frames ({c['series'][0]}-{c['series'][-1]})" for c in candidates)}. These are inferred links, not verified embryo IDs. The previous provisional allocation split both groups.</li>
 <li>11 series I already opened for engineering must stay out of any held-out set. Seven of them had been assigned to validation or test in the old allocation.</li>
-<li>A scientific claim needs a series-to-embryo map from the data owners or an explicit decision to accept an image-level split.</li>
+<li>An embryo-held-out BlastoSPIM claim needs verified embryo identities. An image-level split cannot establish that embryos are independent.</li>
 </ul></section>
 <section><h2>Next</h2><ul>
 <li>The Part 2 U-Net was retrained on 51 volumes and the unedited baseline nearly tripled on the test frames. The learned scorers are not shown to help at any scale tried: 9 frames, 51 frames, and 51 frames for 11,000 steps (Part 2).</li>
 <li>Part 2 is measured: headroom exists (+{pq(part2_gain)} mean oracle gain across the four held-out evaluation frames), but no tested learned scorer captures it.</li>
 <li>Open in Part 3: grows and erodes. The counts in its edit table show how many of each the oracle would take and how many the evidence accepted. Not yet checked: whether the erode ranking comes from a boundary mismatch between the baseline masks and the renderer, and whether a second pass (new candidates after the confident deletes are accepted) helps.</li>
-<li>A scientific claim still needs verified embryo groups. The current groups come from file sizes and time ranges.</li>
-<li>Part 3 should be re-measured on frames that were not used while designing the approach, once the embryo groups are verified, before any held-out claim.</li>
+<li>Keep E9 opt-in. Test boundary moves with the same delete rule as E3 before attributing any gain or loss to the new proposals.</li>
+<li>BlastoSPIM replication still needs verified embryo groups. A paired nuclear and membrane model is a separate next milestone.</li>
 </ul></section>
 <section><h2>Detail</h2><ul>
 <li><a href="gpu-development-eval-job69/report.html">E0-E5 development comparison</a></li>

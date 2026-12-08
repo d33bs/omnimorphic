@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import time
 from collections import defaultdict
 from collections.abc import Callable
@@ -12,17 +13,32 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import rankdata
 
-from .calibrate import fit_action_biases
+from .calibrate import (
+    ACTIONS,
+    fit_action_biases,
+    load_fitted_renderer,
+    validate_action_bias,
+)
 from .candidates import generate_candidates
 from .data import load_manifest, prepare_image
 from .learning import LearnedBundle
 from .metrics import instance_metrics, morphology
-from .refine import local_evidence, refine_region, select_candidates
+from .refine import (
+    BOUNDARY_HALO,
+    BOUNDARY_OFFSETS_UM,
+    boundary_evidence,
+    local_evidence,
+    refine_region,
+    select_candidates,
+)
 from .render import AnalyticRenderer
 
 METHODS = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8")
 # E5 scores are the reference itself, so the oracle is never calibrated.
 ORACLE = "E5"
+# E9 only exists when boundary offsets are asked for; it has its own candidates.
+BOUNDARY = "E9"
+BOUNDARY_ACTIONS = (*ACTIONS, "trim", "extend")
 GRID = (0.0, 0.01, 0.05, 0.1)
 
 
@@ -128,6 +144,90 @@ def _auc(y, score):
     )
 
 
+def _view(method, regions, scores, extra):
+    """The regions and scores a method works on; E9 has its own candidate set."""
+    if method == BOUNDARY:
+        boundary_regions, boundary_scores, _ = extra
+        return boundary_regions, boundary_scores[BOUNDARY]
+    return regions, scores.get(method)
+
+
+def _boundary_set(
+    baseline,
+    image,
+    reference,
+    valid,
+    spacing,
+    renderer,
+    *,
+    with_truth,
+    unclipped=None,
+    intensity_range=1.0,
+):
+    """Candidates with boundary moves, E9's scores and, when asked, their truth PQ."""
+    regions = generate_candidates(
+        baseline,
+        spacing,
+        halo=BOUNDARY_HALO,
+        boundary_offsets_um=BOUNDARY_OFFSETS_UM,
+    )
+    scores, truth = {}, {}
+    for region in regions:
+        values = boundary_evidence(
+            region,
+            image[region.roi],
+            spacing,
+            renderer,
+            unclipped=None if unclipped is None else unclipped[region.roi],
+            intensity_range=intensity_range,
+        )
+        if not np.all(np.isfinite(list(values.values()))):
+            raise ValueError("candidate scores must be finite and aligned")
+        scores.update({k: float(v) for k, v in values.items()})
+        if with_truth:
+            for candidate in region.candidates:
+                truth[candidate.hypothesis_id] = float(
+                    instance_metrics(
+                        reference[region.roi],
+                        candidate.labels,
+                        valid=valid[region.roi],
+                    )["pq"]
+                )
+    return regions, {BOUNDARY: scores}, truth
+
+
+def _read_frozen_calibration(
+    path: Path, methods: tuple[str, ...]
+) -> tuple[AnalyticRenderer, dict]:
+    doc = json.loads(path.read_text())
+    if not isinstance(doc, dict) or not isinstance(doc.get("settings"), dict):
+        raise ValueError("frozen calibration needs benchmark settings")
+    settings = doc["settings"]
+    if set(settings) != set(methods[1:]):
+        raise ValueError("frozen calibration does not match the requested methods")
+    for method, gates in settings.items():
+        if not isinstance(gates, dict) or set(gates) - {
+            "threshold",
+            "ambiguity_margin",
+            "action_bias",
+        }:
+            raise ValueError(f"invalid frozen settings for {method}")
+        for name in ("threshold", "ambiguity_margin"):
+            value = gates.get(name)
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, int | float)
+                or not math.isfinite(value)
+                or value < 0
+            ):
+                raise ValueError(f"invalid frozen {name} for {method}")
+        bias = validate_action_bias(gates.get("action_bias"))
+        actions = BOUNDARY_ACTIONS if method == BOUNDARY else ACTIONS
+        if set(bias) - set(actions) or (method == ORACLE and bias):
+            raise ValueError(f"invalid frozen action offsets for {method}")
+    return load_fitted_renderer(doc), settings
+
+
 def run_benchmark(
     manifest: Path,
     bundle: LearnedBundle,
@@ -137,6 +237,9 @@ def run_benchmark(
     progress: Callable[[str], None] | None = None,
     diagnostics: list | None = None,
     calibrate_actions: bool = False,
+    boundary_offsets: bool = False,
+    boundary_diagnostics: list | None = None,
+    frozen_calibration: Path | None = None,
 ) -> dict:
     """Evaluate six methods on locked splits. E5 uses local truth only offline.
 
@@ -148,8 +251,24 @@ def run_benchmark(
     ``calibrate_actions`` also fits one score offset per action type for E1 to
     E4 on the validation frames only (see ``calibrate``); the test frames never
     influence it.
+
+    ``boundary_offsets`` adds one more method, E9, with its own candidate set:
+    the usual edits plus ``trim`` and ``extend`` moves of the whole boundary by
+    fixed distances in micrometers (see ``refine.boundary_evidence``). It leaves
+    E1 to E8 exactly as they are. ``boundary_diagnostics`` receives E9's
+    per-candidate records, in the same shape as ``diagnostics``.
+    ``frozen_calibration`` loads renderer and gate settings from a previous
+    report and evaluates only test rows. The manifest still records all splits.
     """
     report = progress or (lambda _message: None)
+    methods_run = (*METHODS, BOUNDARY) if boundary_offsets else METHODS
+    if frozen_calibration is not None and calibrate_actions:
+        raise ValueError("cannot refit action offsets with frozen calibration")
+    frozen = (
+        _read_frozen_calibration(frozen_calibration, methods_run)
+        if frozen_calibration is not None
+        else None
+    )
     manifest = Path(manifest)
     document = (
         json.loads(manifest.read_text()) if manifest.suffix.lower() != ".csv" else None
@@ -175,28 +294,34 @@ def run_benchmark(
         raise ValueError(
             "scientific benchmark requires explicit valid masks in every row"
         )
-    renderer = AnalyticRenderer()
-    train_images, train_masks = [], []
-    for row in splits["train"]:
-        image, labels, _, valid = row.load()
-        _, image, _, _ = prepare_image(image, voxel_size_um=row.voxel_size_um)
-        assert labels is not None
-        mask = np.ones(image.shape, bool) if valid is None else valid
-        train_images.append(image[mask])
-        train_masks.append((labels[mask] > 0))
-    observed = np.concatenate(train_images)
-    occupied = np.concatenate(train_masks)
-    if occupied.any():
-        renderer.foreground = float(observed[occupied].mean())
-    if (~occupied).any():
-        renderer.background = float(observed[~occupied].mean())
+    settings: dict = {}
+    if frozen is not None:
+        renderer, settings = frozen
+    else:
+        renderer = AnalyticRenderer()
+        train_images, train_masks = [], []
+        for row in splits["train"]:
+            image, labels, _, valid = row.load()
+            _, image, _, _ = prepare_image(image, voxel_size_um=row.voxel_size_um)
+            assert labels is not None
+            mask = np.ones(image.shape, bool) if valid is None else valid
+            train_images.append(image[mask])
+            train_masks.append((labels[mask] > 0))
+        observed = np.concatenate(train_images)
+        occupied = np.concatenate(train_masks)
+        if occupied.any():
+            renderer.foreground = float(observed[occupied].mean())
+        if (~occupied).any():
+            renderer.background = float(observed[~occupied].mean())
 
     def prepare(split):
         volumes = []
         for row in splits[split]:
             started = time.perf_counter()
             raw, reference, baseline, valid = row.load()
-            _, image, spacing, _ = prepare_image(raw, voxel_size_um=row.voxel_size_um)
+            unclipped, image, spacing, info = prepare_image(
+                raw, voxel_size_um=row.voxel_size_um
+            )
             assert reference is not None and baseline is not None
             valid = np.ones(image.shape, bool) if valid is None else valid
             if not valid.any():
@@ -247,8 +372,31 @@ def run_benchmark(
                             strict=True,
                         )
                     )
+            extra = None
+            if boundary_offsets:
+                extra = _boundary_set(
+                    baseline,
+                    image,
+                    reference,
+                    valid,
+                    spacing,
+                    renderer,
+                    unclipped=np.asarray(unclipped, dtype=np.float32),
+                    intensity_range=float(info["high"] - info["low"]) or 1.0,
+                    with_truth=boundary_diagnostics is not None,
+                )
             volumes.append(
-                (row, image, reference, baseline, valid, spacing, regions, scores)
+                (
+                    row,
+                    image,
+                    reference,
+                    baseline,
+                    valid,
+                    spacing,
+                    regions,
+                    scores,
+                    extra,
+                )
             )
             report(
                 f"scored {split} {row.image_id}: {len(regions)} regions in "
@@ -256,66 +404,73 @@ def run_benchmark(
             )
         return volumes
 
-    validation = prepare("validation")
-    gates_started = time.perf_counter()
+    def fit_settings():
+        validation = prepare("validation")
+        gates_started = time.perf_counter()
 
-    def validation_pq(method, threshold, margin, bias=None):
-        per_specimen = defaultdict(list)
-        for row, _, ref, base, valid, spacing, regions, scores in validation:
-            selected = select_candidates(
-                base,
-                regions,
-                scores[method],
-                threshold=threshold,
-                ambiguity_margin=margin,
-                action_bias=bias,
-            )
-            per_specimen[row.specimen_id].append(
-                _measure(ref, selected.labels, valid, spacing)["pq"]
-            )
-        return float(np.mean([np.mean(v) for v in per_specimen.values()]))
-
-    settings = {}
-    for method in METHODS[1:]:
-        choices = [
-            (validation_pq(method, threshold, margin), threshold, margin)
-            for threshold in GRID
-            for margin in GRID
-        ]
-        _, threshold, margin = max(choices, key=lambda x: (x[0], -x[1], -x[2]))
-        settings[method] = {"threshold": threshold, "ambiguity_margin": margin}
-    report(f"chose gates on validation in {time.perf_counter() - gates_started:.1f} s")
-    if calibrate_actions:
-        calibration_started = time.perf_counter()
-
-        def fit(method):
-            gate = settings[method]
-            return fit_action_biases(
-                lambda bias: validation_pq(
-                    method, gate["threshold"], gate["ambiguity_margin"], bias
+        def validation_pq(method, threshold, margin, bias=None):
+            per_specimen = defaultdict(list)
+            for row, _, ref, base, valid, spacing, regions, scores, extra in validation:
+                use_regions, use_scores = _view(method, regions, scores, extra)
+                selected = select_candidates(
+                    base,
+                    use_regions,
+                    use_scores,
+                    threshold=threshold,
+                    ambiguity_margin=margin,
+                    action_bias=bias,
                 )
-            )
+                per_specimen[row.specimen_id].append(
+                    _measure(ref, selected.labels, valid, spacing)["pq"]
+                )
+            return float(np.mean([np.mean(v) for v in per_specimen.values()]))
 
-        for method in METHODS[1:]:
-            if method != ORACLE:
-                settings[method]["action_bias"] = fit(method)
+        fitted = {}
+        for method in methods_run[1:]:
+            choices = [
+                (validation_pq(method, threshold, margin), threshold, margin)
+                for threshold in GRID
+                for margin in GRID
+            ]
+            _, threshold, margin = max(choices, key=lambda x: (x[0], -x[1], -x[2]))
+            fitted[method] = {"threshold": threshold, "ambiguity_margin": margin}
         report(
-            "fitted action offsets on validation in "
-            f"{time.perf_counter() - calibration_started:.1f} s"
+            f"chose gates on validation in {time.perf_counter() - gates_started:.1f} s"
         )
+        if calibrate_actions:
+            calibration_started = time.perf_counter()
+
+            def fit(method):
+                gate = fitted[method]
+                return fit_action_biases(
+                    lambda bias: validation_pq(
+                        method, gate["threshold"], gate["ambiguity_margin"], bias
+                    ),
+                    actions=BOUNDARY_ACTIONS if method == BOUNDARY else ACTIONS,
+                )
+
+            for method in methods_run[1:]:
+                if method != ORACLE:
+                    fitted[method]["action_bias"] = fit(method)
+            report(
+                "fitted action offsets on validation in "
+                f"{time.perf_counter() - calibration_started:.1f} s"
+            )
+        return validation, fitted
 
     def evaluate(volumes, role):
-        per_method = {m: defaultdict(list) for m in METHODS}
-        details = {m: [] for m in METHODS}
+        per_method = {m: defaultdict(list) for m in methods_run}
+        details = {m: [] for m in methods_run}
         errors, uncertainties = [], []
-        for row, _, ref, base, valid, spacing, regions, scores in volumes:
+        for row, _, ref, base, valid, spacing, regions, scores, extra in volumes:
             chosen_by_method = {}
-            for method in METHODS:
+            for method in methods_run:
+                method_regions, method_scores = _view(method, regions, scores, extra)
                 selected = (
                     None
                     if method == "E0"
                     else select_candidates(
-                        base, regions, scores[method], **settings[method]
+                        base, method_regions, method_scores, **settings[method]
                     )
                 )
                 output = base if selected is None else selected.labels
@@ -325,7 +480,7 @@ def run_benchmark(
                 per_method[method][row.specimen_id].append(metrics)
                 actions = {"split": 0, "merge": 0}
                 if selected is not None:
-                    for region in regions:
+                    for region in method_regions:
                         chosen = selected.chosen[region.region_id]
                         for candidate in region.candidates:
                             if (
@@ -361,6 +516,34 @@ def run_benchmark(
                         **actions,
                     }
                 )
+            if boundary_diagnostics is not None and extra is not None:
+                boundary_regions, boundary_scores, truth = extra
+                for region in boundary_regions:
+                    boundary_diagnostics.append(
+                        {
+                            "split": role,
+                            "image_id": row.image_id,
+                            "region_id": region.region_id,
+                            "candidates": [
+                                {
+                                    "id": c.hypothesis_id,
+                                    "action": c.action,
+                                    "truth_pq": truth[c.hypothesis_id],
+                                    "scores": {
+                                        BOUNDARY: boundary_scores[BOUNDARY][
+                                            c.hypothesis_id
+                                        ]
+                                    },
+                                    "decisions": {
+                                        BOUNDARY: chosen_by_method[
+                                            BOUNDARY
+                                        ].decisions.get(c.hypothesis_id)
+                                    },
+                                }
+                                for c in region.candidates
+                            ],
+                        }
+                    )
             if diagnostics is not None:
                 for region in regions:
                     diagnostics.append(
@@ -390,7 +573,7 @@ def run_benchmark(
                     )
         summary = {}
         specimen_pq = {}
-        for method in METHODS:
+        for method in methods_run:
             specimen_pq[method] = {
                 sid: float(np.mean([x["pq"] for x in values]))
                 for sid, values in per_method[method].items()
@@ -435,9 +618,14 @@ def run_benchmark(
             "risk_coverage": risk,
         }
 
-    started = time.perf_counter()
-    validation_report = evaluate(validation, "validation")
-    report(f"evaluated validation in {time.perf_counter() - started:.1f} s")
+    validation_report = None
+    if frozen is None:
+        validation, settings = fit_settings()
+        started = time.perf_counter()
+        validation_report = evaluate(validation, "validation")
+        report(f"evaluated validation in {time.perf_counter() - started:.1f} s")
+    else:
+        report("using frozen renderer and decision settings; scoring test only")
     test_volumes = prepare("test")
     started = time.perf_counter()
     test_report = evaluate(test_volumes, "test")
@@ -454,6 +642,14 @@ def run_benchmark(
         },
         "method_notes": {
             "E5": "Offline local proposal oracle, not a global theoretical bound.",
+            **(
+                {
+                    BOUNDARY: "Analytic whole-patch evidence with trim and extend "
+                    "moves of the boundary, judged on a per-object brightness scale."
+                }
+                if boundary_offsets
+                else {}
+            ),
             "precision": "detection_precision_50/75 are fixed-set IoU Jaccard precision, not ranked AP.",
         },
         "validation": validation_report,

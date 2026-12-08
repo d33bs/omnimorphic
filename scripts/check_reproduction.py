@@ -6,12 +6,20 @@ import math
 from pathlib import Path
 
 
-def mismatches(earlier: dict, rerun: dict, tolerance: float = 1e-9) -> list[str]:
+def mismatches(
+    earlier: dict,
+    rerun: dict,
+    tolerance: float = 1e-9,
+    allow_extra: tuple[str, ...] = (),
+) -> list[str]:
+    """Differences between two runs; ``allow_extra`` names methods only the rerun has."""
     problems = []
-    if earlier["settings"] != rerun["settings"]:
-        problems.append(
-            f"settings differ: {earlier['settings']} vs {rerun['settings']}"
-        )
+    for name in allow_extra:
+        if name not in rerun["settings"]:
+            problems.append(f"{name} is not in the rerun, so it cannot be an extra")
+    kept = {k: v for k, v in rerun["settings"].items() if k not in allow_extra}
+    if earlier["settings"] != kept:
+        problems.append(f"settings differ: {earlier['settings']} vs {kept}")
     for role in ("validation", "test"):
         for method, entry in earlier[role]["methods"].items():
             other = rerun[role]["methods"][method]
@@ -24,9 +32,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--earlier", type=Path, required=True)
     parser.add_argument("--rerun", type=Path, required=True)
+    parser.add_argument(
+        "--allow-extra",
+        action="append",
+        default=[],
+        help="a method the rerun adds on purpose; everything else must still match",
+    )
     args = parser.parse_args()
     problems = mismatches(
-        json.loads(args.earlier.read_text()), json.loads(args.rerun.read_text())
+        json.loads(args.earlier.read_text()),
+        json.loads(args.rerun.read_text()),
+        allow_extra=tuple(args.allow_extra),
     )
     if problems:
         parser.exit(1, "Not reproduced:\n" + "\n".join(problems) + "\n")

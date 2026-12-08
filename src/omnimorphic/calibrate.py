@@ -14,6 +14,8 @@ import math
 from collections.abc import Callable, Mapping
 from pathlib import Path
 
+from .render import AnalyticRenderer
+
 ACTIONS = ("delete", "grow", "erode", "merge", "split")
 BIAS_GRID = (-0.05, 0.0, 0.025, 0.05, 0.1)
 MIN_GAIN = 0.01
@@ -98,3 +100,22 @@ def load_calibration(path: Path, method: str | None = None) -> dict:
         "ambiguity_margin": float(document["ambiguity_margin"]),
         "action_bias": validate_action_bias(document.get("action_bias", {})),
     }
+
+
+def load_fitted_renderer(document: dict) -> AnalyticRenderer:
+    """Restore the analytic renderer from a benchmark report without fitting."""
+    renderer = document.get("analytic_renderer")
+    if not isinstance(renderer, dict) or renderer.get("fit_split") != "train":
+        raise ValueError("frozen renderer must be fitted on training data")
+    data: dict[str, float] = {}
+    for name in ("background", "foreground", "sigma_um"):
+        value = renderer.get(name)
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int | float)
+            or not math.isfinite(value)
+            or not (value > 0 if name == "sigma_um" else 0 <= value <= 1)
+        ):
+            raise ValueError(f"invalid frozen renderer {name}")
+        data[name] = float(value)
+    return AnalyticRenderer(**data)
